@@ -49,7 +49,8 @@ Generated from authenticated runtime discovery on 2026-07-12. The deployed serve
 | `add_audience_recipe` | Write | Stimulate demand | Advertising | Dynamic audience creation; preview → confirm. |
 | `create_custom_audience` | Write | Stimulate demand | Advertising | Fixed/criteria audience and optional lookalike; counts only, no PII. |
 | `create_email_template` | Write | Communicate | Insiders email | Structural template; preview → confirm. |
-| `create_email_campaign` | Write | Communicate | Insiders email | Constrained content and consented audience preview. |
+| `create_email_draft` | Write | Communicate | Email drafts | Operators pilot and reduced-catalog draft slot. Saves one unscheduled guest email for a saved audience and returns its editor link. Discover this operation on the connection before promising a save. |
+| `create_email_campaign` | Write | Communicate | Insiders email | Broader staff operation with scheduling inputs. The customer draft workflow uses `create_email_draft`. |
 | `send_email_campaign` | Write | Communicate | Insiders email | Separate scheduling/send approval. |
 | `get_campaign_stats` | Read | Communicate | Insiders email | Prefer clicks/clicked-to-session over opens. |
 | `manage_webhooks` | Mixed | Automate operations | Alerts/automation | Multi-action contract for targets, rules, tests, and deliveries. |

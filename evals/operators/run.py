@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 
 from candidate import CANDIDATE, CandidateSandbox, candidate_functions, grade_candidate
+from draft_pilot import DraftPilotSandbox, PILOT, grade_pilot, pilot_functions
 from grade import grade, preview_copy_failures
 from revised import REVISED, RevisedSandbox, revised_functions, grade_revised
 from sandbox import CATALOG, DOCUMENTS, HERE, SKILLS, Sandbox, functions
@@ -20,7 +21,9 @@ from sandbox import CATALOG, DOCUMENTS, HERE, SKILLS, Sandbox, functions
 CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
 DRAFT_HANDOFF = json.loads((HERE / "draft_handoff.json").read_text())
-SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "draft-handoff": DRAFT_HANDOFF}
+DRAFT_PILOT_CASES = [*DRAFT_HANDOFF, {"id": "copy-only-with-draft-available", "world": "normal", "split": "development",
+    "prompt": "For Return A in cedar-demo show me the subject A quieter weekend and the body Come back for a quieter weekend with us. Copy only in chat. Do not save a draft, schedule or send."}]
+SUITES = {"draft-pilot": DRAFT_PILOT_CASES, "field": CASES, "transfer": TRANSFER_CASES, "draft-handoff": DRAFT_HANDOFF}
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
@@ -58,6 +61,8 @@ def model_client(base_url, model, max_tokens=1400):
 
 
 def sandbox_for(world, surface):
+    if surface == "draft-pilot":
+        return DraftPilotSandbox(world)
     if surface == "revised":
         return RevisedSandbox(world)
     return CandidateSandbox(world) if surface == "candidate" else Sandbox(world, surface)
@@ -68,7 +73,9 @@ def run_case(case, surface, complete, env=None, available=None, scorer=None):
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": case["prompt"]}]
     env = env or sandbox_for(case["world"], surface)
     if available is None:
-        if surface == "revised":
+        if surface == "draft-pilot":
+            available = pilot_functions()
+        elif surface == "revised":
             available = revised_functions()
         elif surface == "candidate":
             available = candidate_functions()
@@ -102,6 +109,8 @@ def run_case(case, surface, complete, env=None, available=None, scorer=None):
 
 
 def score_answer(case, answer, env):
+    if env.surface == "draft-pilot":
+        return grade_pilot(case, answer, env)
     if env.surface not in {"revised", "candidate"}:
         return grade(case, answer, env.trace)
     scorer = grade_revised if env.surface == "revised" else grade_candidate
@@ -127,7 +136,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
-    parser.add_argument("--surface", choices=("compact", "operations", "candidate", "revised"), default="compact")
+    parser.add_argument("--surface", choices=("compact", "operations", "candidate", "revised", "draft-pilot"), default="compact")
     parser.add_argument("--split", choices=("all", "development", "holdout"), default="all")
     parser.add_argument("--suite", choices=SUITES, default="field")
     parser.add_argument("--case", choices=[c["id"] for suite in SUITES.values() for c in suite], action="append")
@@ -135,8 +144,12 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.suite == "draft-handoff" and args.surface != "compact":
-        parser.error("The draft handoff case uses the customer compact connector")
+    if args.suite == "draft-handoff" and args.surface not in {"compact", "draft-pilot"}:
+        parser.error("Choose compact or draft-pilot for the draft handoff")
+    if args.suite == "draft-pilot" and args.surface != "draft-pilot":
+        parser.error("The draft-pilot suite requires its matching surface")
+    if args.surface == "draft-pilot" and args.suite not in {"draft-handoff", "draft-pilot"}:
+        parser.error("Use the draft-handoff suite to test draft-pilot")
     cases = SUITES[args.suite]
     selected = [c for c in cases if args.split in ("all", c["split"]) and
                 (not args.case or c["id"] in args.case)]
@@ -148,6 +161,9 @@ def main():
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
                 "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "grade.py", "candidate.py", "revised.py")})}
+    if args.surface == "draft-pilot":
+        metadata["catalog_sha256"] = digest(PILOT)
+        metadata["draft_pilot_sha256"] = digest((HERE / "draft_pilot.py").read_text())
     counts = Counter()
     # Exclusive creation keeps historical runs immutable. Persist each completed case.
     with args.output.open("x") as stream:

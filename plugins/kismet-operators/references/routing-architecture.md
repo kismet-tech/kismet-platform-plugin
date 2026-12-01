@@ -128,6 +128,8 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 
 ### Insiders email
 
+For a guest email the operator wants to open and review, route to **Prepare email drafts**. The reduced catalog uses one existing `create_email_draft` slot. Saving returns a review link. Copy-only work stays in chat. A subsequent delivery request requires a separately available delivery operation and explicit authorization.
+
 **Positive triggers**
 
 - Member newsletter, campaign copy, template, property-card email, scheduling, sending, or campaign results.

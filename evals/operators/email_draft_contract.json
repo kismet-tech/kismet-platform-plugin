@@ -1,0 +1,42 @@
+{
+  "description": "Save one unscheduled guest email campaign and return its draft ID and reviewUrl. When asked to build a saved draft for review, use this operation with the saved audience name or ID, subject and guest-facing body. This call persists a draft immediately. For copy-only requests, show the text in chat. Scheduling and sending require separate operations.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "collection_slug": {
+        "type": "string",
+        "minLength": 1
+      },
+      "audience": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160,
+        "description": "Use the exact saved audience name from the request, or an ID returned by list_audiences."
+      },
+      "subject": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "body": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 32000,
+        "description": "Guest-facing plain text. Line breaks separate paragraphs."
+      },
+      "request_id": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Optional stable ID for a distinct draft. Reuse on retries. Without it identical saves return the same draft."
+      }
+    },
+    "required": [
+      "collection_slug",
+      "audience",
+      "subject",
+      "body"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}
