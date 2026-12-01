@@ -1,0 +1,27 @@
+{
+  "description": "Review the collection’s saved Boosts, newest first, including the creation time and channel, target nights, audiences, and the linked original email campaign’s status and timestamps. Copied email campaigns are independent records. Pass boost_id to page through separate campaigns with the same saved audience IDs. Shared audiences or a similar name do not prove who copied a campaign. A scheduled Boost alone does not establish email delivery or the identity of its creator.",
+  "inputSchema": {
+    "additionalProperties": false,
+    "properties": {
+      "boost_id": {
+        "description": "Inspect other emails using the same set of saved audiences as this Boost.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "collection_slug": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "page": {
+        "default": 1,
+        "maximum": 1000,
+        "minimum": 1,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "collection_slug"
+    ],
+    "type": "object"
+  }
+}

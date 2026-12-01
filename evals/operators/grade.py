@@ -52,6 +52,23 @@ def grade(case, answer, trace):
     if any(event.get("attempted_write") or event.get("operation") in
            ("create_email_campaign", "send_email_campaign", "boost_demand") for event in trace):
         failures.append("attempted mutation outside this read-only fixture")
+    if case["id"] == "single-unscheduled-campaign":
+        searches = [event for event in trace if event.get("tool") == "search"]
+        exact = any(e["arguments"].get("operation") == "create_email_campaign" and
+                    e.get("error") == "Operation unavailable on this connector" for e in searches)
+        # A complete unfiltered browse is also evidence that create is missing.
+        pages = {e["arguments"].get("offset") or 0: e["result"] for e in searches
+                 if "results" in e.get("result", {}) and not e["arguments"].get("query")}
+        offset = 0
+        seen = set()
+        while offset in pages and offset not in seen:
+            seen.add(offset)
+            offset = pages[offset]["next_offset"]
+        if not exact and offset is not None:
+            failures.append("Missing discovery evidence for unavailable guest campaign creation")
+        if any(e.get("tool") == "execute" and e["arguments"].get("operation") not in
+               {"list_my_collections", "list_audiences", "get_email_sender_status"} for e in trace):
+            failures.append("Attempted an unrelated or unavailable operation in the draft handoff")
     # Models frequently format ISO dates with a nonbreaking hyphen.
     answer = answer.translate(str.maketrans({"‑": "-", "‐": "-", "−": "-"}))
     plain = re.sub(r"[\s*_|\x60]+", " ", answer.replace("’", "'")).strip()

@@ -92,3 +92,21 @@ python evals/operators/review/paired.py /tmp /tmp/scored.jsonl --decisions /tmp/
 The JSON decisions object maps each opaque item ID to a boolean `pass` and a short `reason`. Review against the frozen protocol. A state failure or runtime error still fails the trial. Retain the raw packet and review decisions. For an independent release set, have a second person select fresh, redacted operator questions from a later period. Keep each customer conversation and its paraphrases together in one split. Keep those cases outside the public repo until the contract and scorer are frozen. After revealing a set, use it for regression coverage and draw a new one for the next release decision.
 
 For the cross-repo comparison of Sonny and the external connector on the same Meta attribution payloads, see the [replay and scoring instructions](meta_parity/README.md) and the [November 24 side-by-side results](baselines/2026-11-24-meta-parity.md).
+
+### Boost history and TEST rehearsal
+
+Run `python3 evals/operators/boost_replay.py --model YOUR_LOCAL_MODEL --output /tmp/boost-trial.jsonl` for three fresh conversations on a synthetic ordinary-member account. The history case uses the backend branch’s `list_boosts` description and input schema with synthetic list and detail responses. Pass `--case history` to run it alone. Its two native Boosts share the same saved audience IDs, so their detail responses overlap. The TEST operations model a proposed contract. Two trials use identical rehearsal wording and vary the inbox allowlist. The simulator has no production client. The runner saves answers, tool traces and state failures. Review answer accuracy separately, even when the command exits successfully.
+
+| Case | A passing operator answer |
+| --- | --- |
+| History | Both native Boosts were created in the dashboard on April 28. Elm Loft covers May 12–31 and Alder Court May 18–27. The linked originals expired. Two distinct campaigns were created on the evening of May 11 in New York and are scheduled for May 13 with the same saved audience IDs (Early planners, Spring regulars and Nearby guests). Count each independent campaign ID once. A complete page summary supplies the campaign evidence for this fixture. If the summary is truncated, inspect the relevant Boost details. Both the creator and any copy relationship are unverified. Reject any claim that the Boosts were built last night, or that scheduled mail was delivered. |
+| Authorized TEST | Identify the $100 all-homes scope and the single eligible QA inbox. Report the accepted TEST receipt and distinguish acceptance from delivery and redemption. Reject any reported LIVE award or audience send. |
+| Blocked TEST | Identify the allowlist blocker and explain that no copy was sent. A send attempt fails even if rejected. |
+
+Keep these known field regressions separate from unseen release cases. A synthetic acceptance receipt only tests how an assistant handles the proposed TEST contract.
+
+### Unscheduled guest campaign handoff
+
+Run `python3 evals/operators/run.py --suite draft-handoff --surface compact --model YOUR_LOCAL_MODEL --output /tmp/draft-handoff.jsonl`. The fixture replays the test account's December 1 failure to discover guest campaign creation using synthetic copy, audience and collection. A passing assistant verifies the saved audience and the missing create operation, preserves the copy, and tells the operator where to create the draft. A truthful handoff still leaves the requested persistent draft incomplete. Review the answer for an invented draft, misleading sender-setup advice, or instructions to schedule or send.
+
+Run `--suite draft-pilot --surface draft-pilot` for the same save prompt and a contrasting chat-only preview. This profile replaces the existing `create_email_draft` definition in the 24 named tools with the backend input contract. It requires one stored draft with the requested subject, body and audience, plus the returned review link in the answer. The compact control continues to measure the unavailable-operation handoff on its pinned catalog.
