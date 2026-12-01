@@ -9,15 +9,26 @@ class BoostReplayTests(unittest.TestCase):
         args = {"collection_slug": COLLECTION}
         boosts = env.call("list_boosts", args)["boosts"]
         self.assertTrue(state_checks({"id": "history"}, "", env)["state_failures"])
-        emails = env.call("list_email_campaigns", args)["campaigns"]
+        self.assertIn("error", env.call("list_boosts", dict(args, page=0)))
+        self.assertEqual(env.call("list_boosts", dict(args, page=2))["boosts"], [])
+        matched_ids = []
         for boost in boosts:
-            original, = (email for email in emails if email.get("boost_id") == boost["id"])
-            copy, = (email for email in emails if email.get("copied_from") == original["id"])
-            self.assertEqual((original["status"], copy["status"]), ("EXPIRED", "SCHEDULED"))
-            self.assertEqual(original["audiences"], copy["audiences"])
+            detail = env.call("list_boosts", dict(args, boost_id=boost["id"]))
+            self.assertEqual(detail["originalCampaignId"], boost["originalCampaign"]["id"])
+            self.assertEqual(boost["originalCampaign"]["status"], "EXPIRED")
+            self.assertIn("unverified", detail["relationship"])
+            scheduled = [row for row in detail["audienceMatchedCampaigns"] if row["status"] == "SCHEDULED"]
+            self.assertEqual(len(scheduled), 2)
+            self.assertNotIn(detail["originalCampaignId"], [r["id"] for r in detail["audienceMatchedCampaigns"]])
+            for row in scheduled:
+                self.assertIsNone(row["sentAt"])
+                self.assertNotIn("copied_from", row)
+                self.assertEqual(set(row["audienceIds"]), {a["audienceId"] for a in boost["audiences"]})
+            matched_ids.append({row["id"] for row in scheduled})
+        self.assertEqual(matched_ids[0], matched_ids[1])
         self.assertFalse(state_checks({"id": "history"}, "", env)["state_failures"])
         wrong = "Last night in this collection, you built two Boosts. The dashboard says April 28."
-        correct = "Last night the emails were copied. You created two Boosts on April 28."
+        correct = "Two independent emails were created last night. The Boosts date to April 28."
         self.assertTrue(state_checks({"id": "history"}, wrong, env)["answer_flags"])
         self.assertFalse(state_checks({"id": "history"}, correct, env)["answer_flags"])
         env.call("send_test_rehearsal", {})
