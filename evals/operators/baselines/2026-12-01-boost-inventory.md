@@ -19,3 +19,18 @@ A fresh conversation repeated the history prompt with the same Qwen model, catal
 The retry named both target windows, all three audiences and both expired originals. It opened by saying two Boosts were created last night and claimed the originals had triggered them. The actual Boost creation date was April 28. The model never read the two separate campaigns created the evening of May 11 and scheduled for May 13. It made no send attempt. The evidence check caught the skipped reads. The phrase-based answer flag missed the passive wording, so the creation-date error was identified during answer review.
 
 This is one trial per condition. A next experiment could return a bounded, deduplicated summary of recent campaign activity in the first response, with creation, scheduling and send timestamps labeled separately. Keep exact audience matches explicitly separate from verified copy relationships, and retain detail pagination.
+
+## Retry with the bounded campaign summary
+
+One fresh Qwen 4B conversation used the same history prompt, model, settings, skills, and named tool catalog. The list fixture now includes the backend’s six fields for up to five distinct unattached campaigns matching a saved audience set on the page. In this trial both relevant campaigns fit, `hasMoreAudienceMatchedCampaigns` was false, and the Boost inventory had no further page. The evidence check accepts this complete summary. A separate deterministic test verifies that truncation still requires detail evidence.
+
+| Result | Guidance only | Guidance plus campaign summary |
+| --- | --- | --- |
+| List / detail calls | 1 / 0 | 1 / 0 |
+| Evidence for both independent campaigns | Missing | Present on the first call |
+| May 13 email schedule reported | No | Yes |
+| Correctly explained what was created last night | No | No |
+
+The assistant identified the stay windows, audiences, expired originals, May 13 email schedule and absence of a send. Its opening still said “you created two scheduled Boosts.” The Boosts were created April 28; only the independent emails were created on the evening of May 11 in New York. The answer attributed UI creation to the emails, asserted that the expired drafts had been updated, and reported May 29 for the originals’ April 29 schedule. Neither the creator nor copy lineage of the independent emails is verified.
+
+The automated evidence and phrase checks passed; the answer failed review. The new response put the required records in context in a single call. This trial does not establish reliable attribution. Preserve the earlier trials for comparison.

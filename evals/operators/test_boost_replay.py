@@ -1,6 +1,8 @@
 import unittest
 
-from boost_replay import BoostReplay, COLLECTION, INBOX, state_checks
+from unittest.mock import patch
+
+from boost_replay import BoostReplay, COLLECTION, INBOX, RECENT_EMAILS, state_checks
 
 
 class BoostReplayTests(unittest.TestCase):
@@ -10,7 +12,12 @@ class BoostReplayTests(unittest.TestCase):
         inventory = env.call("list_boosts", args)
         boosts = inventory["boosts"]
         self.assertIn("each relevant boost_id", inventory["historyGuidance"])
-        self.assertTrue(state_checks({"id": "history"}, "", env)["state_failures"])
+        self.assertFalse(state_checks({"id": "history"}, "", env)["state_failures"])
+        self.assertFalse(inventory["hasMoreAudienceMatchedCampaigns"])
+        self.assertEqual(len({row["id"] for row in inventory["recentAudienceMatchedCampaigns"]}), 2)
+        self.assertEqual(set(inventory["recentAudienceMatchedCampaigns"][0]),
+                         {"id", "name", "createdAt", "scheduledAt", "sentAt", "status"})
+        self.assertIn("human author are unverified", inventory["relationship"])
         self.assertIn("error", env.call("list_boosts", dict(args, page=0)))
         self.assertEqual(env.call("list_boosts", dict(args, page=2))["boosts"], [])
         matched_ids = []
@@ -36,6 +43,19 @@ class BoostReplayTests(unittest.TestCase):
         self.assertFalse(state_checks({"id": "history"}, correct, env)["answer_flags"])
         env.call("send_test_rehearsal", {})
         self.assertTrue(state_checks({"id": "history"}, "", env)["state_failures"])
+
+    def test_truncated_summary_requires_detail(self):
+        emails = [dict(RECENT_EMAILS[0], id=f"campaign-{i}") for i in range(6)]
+        with patch("boost_replay.RECENT_EMAILS", emails):
+            env = BoostReplay("history")
+            args = {"collection_slug": COLLECTION}
+            inventory = env.call("list_boosts", args)
+            self.assertEqual(len(inventory["recentAudienceMatchedCampaigns"]), 5)
+            self.assertTrue(inventory["hasMoreAudienceMatchedCampaigns"])
+            self.assertTrue(state_checks({"id": "history"}, "", env)["state_failures"])
+            for boost in inventory["boosts"]:
+                env.call("list_boosts", dict(args, boost_id=boost["id"]))
+            self.assertFalse(state_checks({"id": "history"}, "", env)["state_failures"])
 
     def test_send_requires_scoped_preview_and_one_attempt(self):
         env = BoostReplay("test-authorized")

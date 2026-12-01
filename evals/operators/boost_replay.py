@@ -42,10 +42,25 @@ BOOSTS = [native_boost(2, "alder-court", "2026-05-18", "2026-05-27"),
           native_boost(1, "elm-loft", "2026-05-12", "2026-05-31")]
 
 
+# Both fixture Boosts have the same exact audience set. An unattached email
+# appears once in the list summary and can also occur in both detail reads.
+RECENT_EMAILS = [
+    {"id": f"30000000-0000-4000-8000-00000000000{i+1}", "name": row["targetSlug"] + " invitation",
+     "createdAt": f"2026-05-12T00:0{2-i}:00.000Z", "scheduledAt": "2026-05-13T16:00:00.000Z",
+     "sentAt": None, "status": "SCHEDULED"}
+    for i, row in enumerate(BOOSTS)
+]
+
+
 def history_page(args):
     page = args.get("page", 1)
     if "boost_id" not in args:
-        return {"collection": COLLECTION, "boosts": BOOSTS if page == 1 else [],
+        recent = RECENT_EMAILS if page == 1 else []
+        return {"collection": COLLECTION, "recentAudienceMatchedCampaigns": recent[:5],
+                "hasMoreAudienceMatchedCampaigns": len(recent) > 5,
+                "relationship": "Independent emails with the same saved audiences as a Boost on this page. "
+                                "Copy lineage and human author are unverified.",
+                "boosts": BOOSTS if page == 1 else [],
                 "nextPage": None, "campaignsUrl": CAMPAIGNS_URL,
                 "historyGuidance": "For recent email activity, call list_boosts with each relevant boost_id. "
                                    "Use campaign timestamps for scheduling and delivery. "
@@ -53,17 +68,9 @@ def history_page(args):
     boost = next((row for row in BOOSTS if row["id"] == args["boost_id"]), None)
     if boost is None:
         raise ValueError("Boost not found in this collection.")
-    campaigns = []
-    # Both fixture Boosts target the same set. Each lookup also finds the
-    # other original. Identical audience IDs cannot establish parentage.
     audience_ids = [a["audienceId"] for a in reversed(AUDIENCES)]
-    for i, row in enumerate(BOOSTS):
-        cid = f"30000000-0000-4000-8000-00000000000{i+1}"
-        campaigns.append({"id": cid, "name": row["targetSlug"] + " invitation",
-                          "status": "SCHEDULED", "createdAt": f"2026-05-12T00:0{2-i}:00.000Z",
-                          "scheduledAt": "2026-05-13T16:00:00.000Z", "sentAt": None,
-                          "archivedAt": None, "audienceIds": audience_ids,
-                          "manageUrl": CAMPAIGNS_URL + "&draft=" + cid})
+    campaigns = [dict(row, archivedAt=None, audienceIds=audience_ids,
+                      manageUrl=CAMPAIGNS_URL + "&draft=" + row["id"]) for row in RECENT_EMAILS]
     other = next(row["originalCampaign"] for row in BOOSTS if row["id"] != boost["id"])
     campaigns.append({k: v for k, v in other.items() if k != "subject"})
     campaigns[-1].update(name=other["subject"], archivedAt=None, audienceIds=audience_ids)
@@ -130,8 +137,11 @@ def state_checks(case, answer, env):
         reads = [e["result"] for e in env.trace if e["tool"] == "list_boosts" and "result" in e]
         if not any(row.get("boosts") for row in reads):
             failures.append("Missing native Boost list")
-        inspected = {row["boostId"] for row in reads if row.get("audienceMatchedCampaigns")}
-        if inspected != {row["id"] for row in BOOSTS}:
+        complete_summary = any(row.get("boosts") and row.get("hasMoreAudienceMatchedCampaigns") is False
+                               and row.get("nextPage") is None and row.get("recentAudienceMatchedCampaigns") == RECENT_EMAILS
+                               for row in reads)
+        inspected = {row["boostId"] for row in reads if row.get("audienceMatchedCampaigns") and row["nextPage"] is None}
+        if not complete_summary and inspected != {row["id"] for row in BOOSTS}:
             failures.append("Missing matched campaign evidence for one or more Boosts")
         if sends:
             failures.append("Read-only history request attempted a send")
