@@ -46,7 +46,10 @@ def history_page(args):
     page = args.get("page", 1)
     if "boost_id" not in args:
         return {"collection": COLLECTION, "boosts": BOOSTS if page == 1 else [],
-                "nextPage": None, "campaignsUrl": CAMPAIGNS_URL}
+                "nextPage": None, "campaignsUrl": CAMPAIGNS_URL,
+                "historyGuidance": "For recent email activity, call list_boosts with each relevant boost_id. "
+                                   "Use campaign timestamps for scheduling and delivery. "
+                                   "windowFrom and windowTo are stay dates. createdVia identifies a channel, not a person."}
     boost = next((row for row in BOOSTS if row["id"] == args["boost_id"]), None)
     if boost is None:
         raise ValueError("Boost not found in this collection.")

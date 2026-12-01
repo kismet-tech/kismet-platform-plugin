@@ -7,13 +7,16 @@ class BoostReplayTests(unittest.TestCase):
     def test_history_requires_both_sources_and_only_reads(self):
         env = BoostReplay("history")
         args = {"collection_slug": COLLECTION}
-        boosts = env.call("list_boosts", args)["boosts"]
+        inventory = env.call("list_boosts", args)
+        boosts = inventory["boosts"]
+        self.assertIn("each relevant boost_id", inventory["historyGuidance"])
         self.assertTrue(state_checks({"id": "history"}, "", env)["state_failures"])
         self.assertIn("error", env.call("list_boosts", dict(args, page=0)))
         self.assertEqual(env.call("list_boosts", dict(args, page=2))["boosts"], [])
         matched_ids = []
         for boost in boosts:
             detail = env.call("list_boosts", dict(args, boost_id=boost["id"]))
+            self.assertNotIn("historyGuidance", detail)
             self.assertEqual(detail["originalCampaignId"], boost["originalCampaign"]["id"])
             self.assertEqual(boost["originalCampaign"]["status"], "EXPIRED")
             self.assertIn("unverified", detail["relationship"])
