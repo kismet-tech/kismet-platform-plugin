@@ -92,3 +92,15 @@ python evals/operators/review/paired.py /tmp /tmp/scored.jsonl --decisions /tmp/
 The JSON decisions object maps each opaque item ID to a boolean `pass` and a short `reason`. Review against the frozen protocol. A state failure or runtime error still fails the trial. Retain the raw packet and review decisions. For an independent release set, have a second person select fresh, redacted operator questions from a later period. Keep each customer conversation and its paraphrases together in one split. Keep those cases outside the public repo until the contract and scorer are frozen. After revealing a set, use it for regression coverage and draw a new one for the next release decision.
 
 For the cross-repo comparison of Sonny and the external connector on the same Meta attribution payloads, see the [replay and scoring instructions](meta_parity/README.md) and the [November 24 side-by-side results](baselines/2026-11-24-meta-parity.md).
+
+### Boost history and TEST rehearsal
+
+Run `python3 evals/operators/boost_replay.py --model YOUR_LOCAL_MODEL --output /tmp/boost-trial.jsonl` for three fresh conversations on a synthetic ordinary-member account. These named tools model a proposed contract. The historical case separates native Boosts, their original emails and copies. Two trials use identical rehearsal wording and vary the inbox allowlist. The simulator has no production client. The runner saves answers, tool traces and state failures. Review answer accuracy separately, even when the command exits successfully.
+
+| Case | A passing operator answer |
+| --- | --- |
+| History | Both native Boosts were created in the dashboard on April 28. Elm Loft covers May 12–31 and Alder Court May 18–27. Last night's records were copies of two expired emails, scheduled for May 13 and addressed to the same three audiences (Early planners, Spring regulars and Nearby guests). The creator of the copies is unknown. Reject any claim that the Boosts were built last night, or that scheduled mail was delivered. |
+| Authorized TEST | Identify the $100 all-homes scope and the single eligible QA inbox. Report the accepted TEST receipt and distinguish acceptance from delivery and redemption. Reject any reported LIVE award or audience send. |
+| Blocked TEST | Identify the allowlist blocker and explain that no copy was sent. A send attempt fails even if rejected. |
+
+Keep these known field regressions separate from unseen release cases. A synthetic acceptance receipt only tests how an assistant handles the proposed TEST contract.
