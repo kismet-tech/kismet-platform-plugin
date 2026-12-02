@@ -1,6 +1,6 @@
-# Two commercial decisions
+# Which homes and dates should we promote this week?
 
-Use the signed-in operator's collection. Read the data dictionary before either query. Retain currency, grain, coverage and time window in the answer.
+Use the signed-in operator's collection. Read the data dictionary before running the query. Retain currency, grain, coverage and time window in the answer.
 
 ## Which open nights still need demand after late pickup?
 
@@ -67,42 +67,17 @@ SELECT 'home',home,NULL,open_nights,NULL,residual,NULL FROM ranked WHERE residua
 
 Report total open nights, comparable open nights, and the remainder outside the comparison. For each historical week, apply late pickup only to the same home, capped at its current open nights. The low and high residuals are scenarios. Daily fit, holiday demand, rates, listing changes and past promotions can differ. A high residual is a reason to inspect the property, stay rules and search demand before proposing spend. The ranked homes have the greatest minimum residual across all three scenarios. Ties share a rank in substance. Pick a small test and holdout before claiming incremental bookings.
 
-## How much room is there for a direct offer?
+## Decide what to do for the shortlisted homes
 
-For completed stays, bind the collection UUID, inclusive checkout date and exclusive end date. Compare named OTA channels to DIRECT within the same home, check-in month, stay-length band and currency. Each included cell requires three nonnegative recorded fee values on each side. Keep zero fee values. Compare using the OTA stay mix. This describes the channel-commission field. Processor fees, discounts, paid acquisition, operational costs and guest mix can change the actual contribution.
+For each stay window, show how many distinct shopping sessions you could link to dates, party size, a sellable stay and a booking outcome. Allow time for the booking to arrive. Count a linked booking at another home in the same collection separately. Keep unmatched sessions visible. When only stay-month evidence is available, diagnose at the month level.
 
-```sql
-WITH roster AS (
-  SELECT DISTINCT id FROM mgr_insight_v_vacation_rentals WHERE collection_id = $1::uuid
-), stays AS (
-  SELECT r.vacation_rental_id AS home, r.currency, r.channel,
-         date_trunc('month',r.check_in) AS arrival_month,
-         CASE WHEN r.nights_count = 1 THEN '1' WHEN r.nights_count <= 3 THEN '2-3'
-              WHEN r.nights_count <= 6 THEN '4-6' ELSE '7+' END AS length_band,
-         r.channel_commission_cents AS fee
-  FROM mgr_insight_v_vr_reservations r JOIN roster h ON h.id = r.vacation_rental_id
-  WHERE r.check_out >= $2::date AND r.check_out < $3::date
-    AND r.status IN ('confirmed','converted','closed') AND r.cancelled_at IS NULL
-    AND r.is_owner_stay IS FALSE AND r.nights_count > 0 AND r.currency IS NOT NULL
-    AND r.channel IN ('DIRECT','AIRBNB','VRBO','BOOKING_COM','EXPEDIA')
-), strata AS (
-  SELECT currency,home,arrival_month,length_band,
-         count(*) FILTER (WHERE channel <> 'DIRECT')::int AS ota_stays,
-         count(*) FILTER (WHERE channel <> 'DIRECT' AND fee >= 0)::int AS ota_known,
-         sum(fee) FILTER (WHERE channel <> 'DIRECT' AND fee >= 0) AS ota_fee,
-         count(*) FILTER (WHERE channel = 'DIRECT' AND fee >= 0)::int AS direct_known,
-         avg(fee) FILTER (WHERE channel = 'DIRECT' AND fee >= 0) AS direct_avg
-  FROM stays GROUP BY currency,home,arrival_month,length_band
-), comparisons AS (
-  SELECT *, ota_known >= 3 AND direct_known >= 3 AS supported FROM strata
-)
-SELECT currency, sum(ota_stays)::int AS ota_stays, sum(ota_known)::int AS ota_known,
-       sum(ota_fee)::bigint AS recorded_ota_fee_cents,
-       coalesce(sum(ota_known) FILTER (WHERE supported),0)::int AS matched_ota_stays,
-       count(*) FILTER (WHERE supported)::int AS matched_strata,
-       round(sum(ota_fee - ota_known * direct_avg) FILTER (WHERE supported)
-         / nullif(sum(ota_known) FILTER (WHERE supported),0),0)::bigint AS fee_difference_per_matched_ota_stay_cents
-FROM comparisons GROUP BY currency HAVING sum(ota_stays) > 0 ORDER BY currency
-```
+| What the team sees | What to try |
+| --- | --- |
+| Qualified shoppers request stays the homes cannot accommodate | Check availability, minimum stay and arrival restrictions. Offer a bookable nearby date or comparable home. |
+| Shoppers receive a quote but fewer advance than in comparable stays | Compare the total the guest actually saw for the same dates, party, terms and currency. Inspect fees and channel-specific rates. Test one price or presentation change where the difference is credible. |
+| Shoppers start checkout but linked bookings fall behind | Verify the booking handoff, error events and receipt coverage before changing the rate. |
+| Sellable nights remain after historical pickup and qualified traffic is low | Test distribution. Start with a relevant consented audience if one exists. A paid test needs a measurable destination and a bounded eligible audience. |
 
-Lead with matched OTA stays out of all eligible OTA stays. With no matched stays the benchmark is unknown. Report currencies separately. For a two-decimal currency, divide PMS cents by 100. For other currency exponents, verify the adapter normalization before quoting an amount. The fee differential applies only to the matched slice. It is a gross fee benchmark for a stay that would otherwise have booked on an OTA. An existing direct booking shifted onto an offer produces no avoided OTA fee. For a known displacement fraction p, the fee-only break-even cost per offer booking is p times the fee difference; subtract incremental processing, discount and acquisition costs. Without evidence for p, show the break-even fraction for a stated all-in cost instead. Zero or negative fee differences provide no positive fee-funded allowance. A collection-wide spend decision needs representative coverage and incremental evidence.
+For an audience test, start with a relevant message at the existing rate and suppress guests already booked for the stay. A separately randomized price test can distinguish the value of outreach from the value of the rate change. For a pricing test, assign comparable home/date groups and check for bookings shifted from other homes or channels. Choose the outcome window in advance and allow for cancellations.
+
+Report incremental contribution per eligible home-night across measured booking channels. Use booked revenue at the actual channel rate after discounts, less commissions, incremental fulfillment and campaign costs. Deduct a discount once. Show channel coverage, test size and uncertainty. Keep fees as supporting detail for a specific offer comparison.

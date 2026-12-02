@@ -7,7 +7,7 @@ description: Generate booking demand by diagnosing Kismet inventory, traffic, co
 
 Treat this as an orchestration skill, not an advertising shortcut. Follow [references/routing-contract.md](references/routing-contract.md) and read [references/channel-attribution.md](references/channel-attribution.md) before comparing sources. Read [references/demand-playbook.md](references/demand-playbook.md) for intervention selection, [references/diagnostic-queries.md](references/diagnostic-queries.md) before custom demand SQL, and [references/activation-briefs.md](references/activation-briefs.md) before handing work to an execution skill.
 
-For decisions about open nights after late pickup or the commission available to fund a direct offer, use [commercial Glimpses](references/commercial-glimpses.md).
+For “which homes and dates should we promote this week?”, start with [late pickup and shopping evidence](references/commercial-glimpses.md).
 
 ## Frame the outcome
 

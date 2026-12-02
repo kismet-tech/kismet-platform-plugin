@@ -65,7 +65,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--kind", choices=list(CARDS))
+    parser.add_argument("--kind", choices=list(CARDS), default="late_pickup",
+                        help="Run late pickup by default. direct_fee_room replays the retired experiment.")
     parser.add_argument("--repeat", type=int, default=2)
     args = parser.parse_args()
     if args.repeat < 1:
