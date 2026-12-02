@@ -21,3 +21,5 @@ The same six development prompts informed these revisions. The named-report cond
 ## Reproduce
 
 Run `python3 evals/operators/shopping_sql_test.py` with PostgreSQL available and `node evals/operators/commercial_cards.mjs /path/to/kismet.travel` with the companion platform dependencies. Then run `python3 evals/operators/commercial_eval.py --kind shopping_gap --model MODEL --repeat 1 --output /tmp/shopping-run.jsonl`. Add `--entry named` to explicitly request the report. Models used an 8192-token context, 1600-token response allowance and temperature 0.2.
+
+The [booking-outcome follow-up](2026-12-02-browser-booking-outcomes.md) records the fresh browser and local prompts, including the zero-receipt failure.

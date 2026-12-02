@@ -44,6 +44,10 @@ def check_shopping(database):
     results=rows(shop,"text,uuid,date,timestamptz",params)
     total=next(x for x in results if x['period']=='current' and x['section']=='all')
     assert [int(total[k]) for k in ('sessions','same_home','other_home','unlinked','cheaper_other','checkout_unlinked','priced_booked')]==[4,1,2,1,1,1,3],total
+    assert total['confirmed_collection_bookings']=='3'
+    assert total['booking_outcome_statement']=='Our collection confirmed 3 bookings. 1 booked the first home. 2 booked another of our homes. For 1 session-stay the outcome is unknown. Missing receipts cannot establish a lost booking.'
+    brief=rows("SELECT booking_outcome_statement FROM ("+shop+") AS weekly WHERE period='current' AND section='all'","text,uuid,date,timestamptz",params)
+    assert brief==[{'booking_outcome_statement':total['booking_outcome_statement']}]
     assert [int(total[k]) for k in ('dated_views','eligible_views')]==[9,8],total
     assert any(x['section']=='alternative' and 'cedar to fir' in x['label'] for x in results)
     assert next(x for x in results if x['period']=='prior' and x['section']=='all')['sessions']=='1'
@@ -51,6 +55,7 @@ def check_shopping(database):
     assert len(wants)==2 and wants[0]['destination']=='Coast' and wants[0]['requirements']=='pets'
     assert wants[0]['zero_matches']=='1' and wants[1]['unknown_matches']=='1'
     empty=rows(shop,"text,uuid,date,timestamptz",params.replace("'cedar'","'other'"))
+    assert empty[0]['booking_outcome_statement']=='No eligible session-stays were observed. Actual booking outcomes are unknown.'
     assert len(empty)==1 and empty[0]['sessions']=='0' and empty[0]['dated_views']=='0'
 
 if __name__ == "__main__":

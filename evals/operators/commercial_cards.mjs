@@ -130,6 +130,13 @@ try {
       row(15, 15, 1, 0, { section: 'channel', label: 'Tagged paid' }),
     ]),
   }
+  const holdouts = JSON.parse(
+    readFileSync(new URL('./booking-outcome-holdout.json', import.meta.url), 'utf8')
+  )
+  for (const { id, first, another, unknown } of holdouts) {
+    const total = first + another + unknown
+    cards.shopping_gap[id] = shot([row(total, total, first, another)])
+  }
   const target = new URL('./commercial_cards.json', import.meta.url)
   const snapshot = JSON.parse(readFileSync(target, 'utf8'))
   if (process.argv.includes('--write')) {

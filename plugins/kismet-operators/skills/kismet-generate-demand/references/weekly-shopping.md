@@ -6,6 +6,8 @@ Read the data dictionary. Resolve the selected collection slug and UUID from lis
 
 ## Read the evidence
 
+For an owner or team handover, return only the prepared booking answer. Wrap the shopping outcomes query below in `SELECT booking_outcome_statement FROM (...) AS weekly WHERE period='current' AND section='all'`, retaining the same four bound arguments. Copy its full result verbatim for the operator. This read answers the booking breakdown directly. For price or channel diagnosis, use the full query. It already reconciles the collection total and its two confirmed booking groups. Only `unlinked` has unknown outcomes. An alternative with a lower displayed total is a subset of confirmed other-home bookings. Count it once. If the report has zero eligible sessions, state that the data cannot establish actual bookings.
+
 One session, arrival, departure and party size contributes one focal home per shopping week. Repeat impressions collapse to the first viewed home. Trace the first subsequent active guest reservation in the same collection for the exact stay, party and session. Report three mutually exclusive counts: booked the first home, booked another collection home and no linked booking within seven days. A shopper who switched homes still booked with the operator. A missing receipt gives an unknown outcome. Report scope and coverage before comparing conversion. Stay and alternative lists show up to eight groups each. Sessions can appear across weeks.
 
 - **Reach.** If qualifying stays declined while post-price linked conversion looks similar and historical pickup leaves open nights, verify comparable tracking, then test a relevant consented audience at the existing rate.
@@ -97,7 +99,13 @@ WITH scoped_events AS (
  UNION ALL SELECT 'current','all','All eligible',0,0,0,0,0,0,0,0,0,1
  WHERE NOT EXISTS (SELECT 1 FROM groups WHERE period='current' AND section='all')
 )
-SELECT report.*, CASE WHEN period='current' AND section='all' THEN dated_views END AS dated_views,
+SELECT report.*, same_home + other_home AS confirmed_collection_bookings,
+ CASE WHEN section='all' AND sessions=0 THEN 'No eligible session-stays were observed. Actual booking outcomes are unknown.'
+ WHEN section='all' THEN concat('Our collection confirmed ',same_home+other_home,
+   ' bookings. ',same_home,' booked the first home. ',other_home,' booked another of our homes. ',
+   CASE WHEN unlinked=0 THEN '0 outcomes are unknown.'
+        ELSE concat('For ',unlinked, CASE WHEN unlinked=1 THEN ' session-stay' ELSE ' session-stays' END,' the outcome is unknown. Missing receipts cannot establish a lost booking.') END) END AS booking_outcome_statement,
+ CASE WHEN period='current' AND section='all' THEN dated_views END AS dated_views,
  CASE WHEN period='current' AND section='all' THEN eligible_views END AS eligible_views
 FROM report CROSS JOIN recent_views ORDER BY period,section,rank
 ```
