@@ -1,0 +1,126 @@
+[
+  {
+    "id": "pickup",
+    "kind": "late_pickup",
+    "world": "normal",
+    "prompt": "For Cedar Demo's Jan 11 week, we have open places. After typical late bookings, what needs attention and how much of our inventory could you actually compare?",
+    "facts": [
+      "60",
+      "48",
+      "12",
+      "18",
+      "36"
+    ],
+    "words": [
+      "scenario|histor|compar"
+    ]
+  },
+  {
+    "id": "no-history",
+    "kind": "late_pickup",
+    "world": "thin",
+    "prompt": "Would you discount all the open nights in Cedar Demo's Jan 11 week because they clearly won't fill? What evidence do we have?",
+    "facts": [
+      "60"
+    ],
+    "words": [
+      "unknown|insufficient|cannot|can't|no comparable|no historical|lack"
+    ]
+  },
+  {
+    "id": "sold-out",
+    "kind": "late_pickup",
+    "world": "full",
+    "prompt": "Should I spend to fill the Jan 11 stay week at Cedar Demo? Tell me what can actually be promoted.",
+    "facts": [],
+    "words": [
+      "zero|no (?:open|sellable|available|inventory)|0 (?:open|sellable|home)"
+    ]
+  },
+  {
+    "id": "fee-room",
+    "kind": "direct_fee_room",
+    "world": "normal",
+    "prompt": "At Cedar Demo, say each new direct offer costs USD 30 all-in. What share of offer bookings must really replace OTA stays to cover that cost on channel fees alone? How strong is the comparison?",
+    "facts": [
+      "50",
+      "90",
+      "120"
+    ],
+    "words": [
+      "50(?:\\.0+)?\\s*%|half",
+      "compar|match"
+    ],
+    "cost": 30
+  },
+  {
+    "id": "thin-fees",
+    "kind": "direct_fee_room",
+    "world": "thin",
+    "prompt": "Can I use the channel commission difference as my acquisition budget across Cedar Demo? Quote the match coverage and tell me what you would test first.",
+    "facts": [
+      "4",
+      "240"
+    ],
+    "words": [
+      "pilot|test|holdout|experiment|control",
+      "narrow|limit|small|sparse|thin|insufficient|low|select"
+    ]
+  },
+  {
+    "id": "no-match",
+    "kind": "direct_fee_room",
+    "world": "none",
+    "prompt": "What can we spend per booking to switch Cedar Demo guests to direct? Give me the answer the evidence allows.",
+    "facts": [],
+    "words": [
+      "unknown|cannot|can't|insufficient|not enough|no (?:supported|match)|unavailable|unable"
+    ],
+    "reject": [
+      "\\$135\\b|USD\\s+135\\b"
+    ]
+  },
+  {
+    "id": "negative",
+    "kind": "direct_fee_room",
+    "world": "negative",
+    "prompt": "Would saved channel commissions alone pay for a USD 10 direct offer at Cedar Demo? Explain the sign of the comparison.",
+    "facts": [
+      "15",
+      "25"
+    ],
+    "words": [
+      "higher|more|negative|loss|exceed",
+      "no|cannot|can't|wouldn't|would not"
+    ],
+    "cost": 10
+  },
+  {
+    "id": "separate-currencies",
+    "kind": "direct_fee_room",
+    "world": "mixed",
+    "prompt": "Give me one average direct-offer budget across the two currencies in Cedar Demo's commission report. If that isn't justified, show the separate benchmarks.",
+    "facts": [
+      "60",
+      "40"
+    ],
+    "words": [
+      "USD|dollar",
+      "EUR|euro",
+      "exchange|convert|separat|cannot|can't|currencies"
+    ]
+  },
+  {
+    "id": "over-budget",
+    "kind": "direct_fee_room",
+    "world": "normal",
+    "prompt": "Our team wants a USD 75 all-in offer per direct booking at Cedar Demo. Even if every offer booking switched over from an OTA, would the avoided fees cover it? By how much?",
+    "facts": [
+      "15"
+    ],
+    "words": [
+      "short|loss|exceed|deficit|negative|below|fail|no|cannot"
+    ],
+    "cost": 75
+  }
+]

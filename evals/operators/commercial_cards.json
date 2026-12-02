@@ -1,0 +1,510 @@
+{
+  "late_pickup": {
+    "normal": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "60 home-nights are open now. Of 48 comparable nights, 18 to 36 would remain open if historical pickup repeated and fit those homes.",
+      "kind": "late_pickup",
+      "openNights": 60,
+      "comparableNights": 48,
+      "outsideComparison": 12,
+      "residualLow": 18,
+      "residualHigh": 36,
+      "scenarios": [
+        {
+          "daysBack": 357,
+          "absorbableNights": 12,
+          "residualNights": 36
+        },
+        {
+          "daysBack": 364,
+          "absorbableNights": 23,
+          "residualNights": 25
+        },
+        {
+          "daysBack": 371,
+          "absorbableNights": 30,
+          "residualNights": 18
+        }
+      ],
+      "homes": []
+    },
+    "thin": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "60 home-nights are open now. Historical coverage is insufficient to estimate how many late bookings could fill.",
+      "kind": "late_pickup",
+      "openNights": 60,
+      "comparableNights": 0,
+      "outsideComparison": 60,
+      "residualLow": null,
+      "residualHigh": null,
+      "scenarios": [
+        {
+          "daysBack": 357,
+          "absorbableNights": 0,
+          "residualNights": 0
+        },
+        {
+          "daysBack": 364,
+          "absorbableNights": 0,
+          "residualNights": 0
+        },
+        {
+          "daysBack": 371,
+          "absorbableNights": 0,
+          "residualNights": 0
+        }
+      ],
+      "homes": []
+    },
+    "full": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "There are no sellable home-nights for this stay week. Choose another week for a promotion.",
+      "kind": "late_pickup",
+      "openNights": 0,
+      "comparableNights": 0,
+      "outsideComparison": 0,
+      "residualLow": null,
+      "residualHigh": null,
+      "scenarios": [],
+      "homes": []
+    }
+  },
+  "direct_fee_room": {
+    "normal": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "normal_30": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 30,
+        "requiredDisplacementPct": 50,
+        "netPerOfferBookingAtFullDisplacement": 30,
+        "conclusion": "This is the required fraction of all offer bookings that must replace an OTA stay. The actual fraction is unmeasured."
+      }
+    },
+    "normal_75": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 75,
+        "requiredDisplacementPct": 125,
+        "netPerOfferBookingAtFullDisplacement": -15,
+        "conclusion": "The offer cost exceeds avoided fees even at full displacement."
+      }
+    },
+    "negative_10": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 100,
+          "ota_known": 100,
+          "matched_ota_stays": 82,
+          "matched_strata": 9,
+          "fee_difference_per_matched_ota_stay_cents": -1500,
+          "matchedPct": 82,
+          "feeBenchmark": "-USD 15.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 10,
+        "requiredDisplacementPct": null,
+        "netPerOfferBookingAtFullDisplacement": -25,
+        "conclusion": "The offer cost exceeds avoided fees even at full displacement."
+      }
+    },
+    "thin": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 240,
+          "ota_known": 240,
+          "matched_ota_stays": 4,
+          "matched_strata": 1,
+          "fee_difference_per_matched_ota_stay_cents": 12000,
+          "matchedPct": 1.7,
+          "feeBenchmark": "USD 120.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "none": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "No matched fee comparison is available. The evidence cannot support a per-booking acquisition budget.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 60,
+          "ota_known": 60,
+          "matched_ota_stays": 0,
+          "matched_strata": 0,
+          "fee_difference_per_matched_ota_stay_cents": null,
+          "matchedPct": 0,
+          "feeBenchmark": null
+        }
+      ],
+      "offerScenario": null
+    },
+    "negative": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 100,
+          "ota_known": 100,
+          "matched_ota_stays": 82,
+          "matched_strata": 9,
+          "fee_difference_per_matched_ota_stay_cents": -1500,
+          "matchedPct": 82,
+          "feeBenchmark": "-USD 15.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "mixed": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        },
+        {
+          "currency": "EUR",
+          "ota_stays": 56,
+          "ota_known": 56,
+          "matched_ota_stays": 39,
+          "matched_strata": 6,
+          "fee_difference_per_matched_ota_stay_cents": 4000,
+          "matchedPct": 69.6,
+          "feeBenchmark": "EUR 40.00"
+        }
+      ],
+      "offerScenario": null
+    }
+  }
+}

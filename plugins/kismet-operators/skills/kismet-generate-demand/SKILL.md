@@ -7,6 +7,8 @@ description: Generate booking demand by diagnosing Kismet inventory, traffic, co
 
 Treat this as an orchestration skill, not an advertising shortcut. Follow [references/routing-contract.md](references/routing-contract.md) and read [references/channel-attribution.md](references/channel-attribution.md) before comparing sources. Read [references/demand-playbook.md](references/demand-playbook.md) for intervention selection, [references/diagnostic-queries.md](references/diagnostic-queries.md) before custom demand SQL, and [references/activation-briefs.md](references/activation-briefs.md) before handing work to an execution skill.
 
+For decisions about open nights after late pickup or the commission available to fund a direct offer, use [commercial Glimpses](references/commercial-glimpses.md).
+
 ## Frame the outcome
 
 Establish:
@@ -27,7 +29,7 @@ If the user gives no period, use the next 30 stay nights as an exploratory windo
 1. Call `list_my_collections` and retain both the requested collection slug and UUID.
 2. Inspect catalog and destination readiness with groups/properties.
 3. Call `get_data_dictionary` before custom SQL.
-4. Narrow every multi-collection analytics query with `collection_id = $n::uuid`. Auto-scope prevents unauthorized access but does not select one collection from a manager's portfolio.
+4. Select the requested collection on its active listing roster and join reservations by listing ID. A reservation’s collection ID records the PMS sync owner and can differ from the selected brand.
 5. Enumerate eligible listings from `mgr_insight_v_vacation_rentals`; left join reservations so zero-booking listings remain visible.
 6. Analyze booking outcomes separately from acquisition. Segment acquisition by source family and mode: Direct/unattributed; Google organic/paid; ChatGPT organic/paid; Meta organic/paid; and owned/email where present.
 7. Analyze bookings, host payout, lead time, traffic, property views, CTA clicks, wishlists, availability misses, and attribution within those segments.
