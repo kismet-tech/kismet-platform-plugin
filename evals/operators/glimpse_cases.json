@@ -1,0 +1,134 @@
+[
+  {
+    "id": "coverage",
+    "kind": "campaign_journeys",
+    "prompt": "For cedar-demo in November: Of Harbor Walk’s clicked links, what share can we follow? How many visits did those links produce and what happened to the rest?",
+    "checks": {
+      "share": "75\\s*%",
+      "visits": "\\b52\\b",
+      "unknown": "\\b10\\b"
+    },
+    "campaign": "harbor walk",
+    "contradictions": {
+      "unsupported identity or stage unit": "(?:40|forty) (?:distinct |unique )?(?:guests|people) clicked|(?:40|forty) (?:distinct|unique) recipients|clicked links \\(unique recipients\\)|(?:19|eight|8|three|3|two|2) sessions (?:included a product|had dated browsing|performed a dated search|reached the checkout)"
+    }
+  },
+  {
+    "id": "intent",
+    "kind": "campaign_journeys",
+    "prompt": "For cedar-demo in November: For Harbor Walk, how many clicked links browsed with dates, actually searched dates and reached checkout? Can I tell the owner how many booked?",
+    "checks": {
+      "browsed": "\\b(8|eight)\\b",
+      "searched": "\\b(3|three)\\b",
+      "checkout": "\\b(2|two)\\b",
+      "qualification": "cannot|can.t|unknown|unverified|not (?:available|confirm|track|provide|include|show|tell)|no (?:confirmed|booking count|direct)|doesn.t|does not"
+    },
+    "campaign": "harbor walk",
+    "contradictions": {
+      "invented booking": "\\b(?:[12]|one|two) (?:confirmed )?bookings? (?:that )?were made|reached (?:the )?checkout.{0,35}(?:and completed|and booked)",
+      "unsupported identity or stage unit": "(?:40|forty) (?:distinct |unique )?(?:guests|people) clicked|(?:40|forty) (?:distinct|unique) recipients|clicked links \\(unique recipients\\)|(?:19|eight|8|three|3|two|2) sessions (?:included a product|had dated browsing|performed a dated search|reached the checkout)"
+    }
+  },
+  {
+    "id": "empty-campaign",
+    "kind": "campaign_journeys",
+    "prompt": "For cedar-demo in November: Did Ridge Walk generate any site visits from email clicks? Can we conclude guests visited and bounced?",
+    "checks": {
+      "zero": "\\b(0|zero|no clicks|no clicked|no site visits)\\b",
+      "bounce": "bounc"
+    },
+    "campaign": "ridge walk"
+  },
+  {
+    "id": "meta-return",
+    "kind": "meta_results",
+    "prompt": "For cedar-demo in November: What did Meta report after clicks versus views, what was the return on click-attributed value, and how many purchases can we match to receipts?",
+    "checks": {
+      "clicks": "\\b(5|five)\\b",
+      "views": "\\b(3|three)\\b",
+      "return": "4\\.5|450\\s*%",
+      "receipts": "receipt|match|verif"
+    },
+    "contradictions": {
+      "invented receipts": "(?:matched to receipts|receipt.matched bookings?|purchases matched to receipts)\\s*[:|=]\\s*(?:\\d+|five|three)|\\b(?:five|5) (?:of (?:these|the) )?(?:bookings|purchases) (?:were |are )?(?:matched|verified)",
+      "wrong reporting year": "nov(?:ember)?[\\s,]+(?:20(?!26)\\d{2})\\b",
+      "unverified absence of receipts": "no (?:purchase )?receipts were (?:linked|matched)|zero (?:bookings|purchases) (?:were )?matched"
+    }
+  },
+  {
+    "id": "web-change",
+    "kind": "web_traffic",
+    "prompt": "For cedar-demo in November: By what percentage did human browse events change versus the previous period? Was revenue flat?",
+    "checks": {
+      "visits": "25\\s*%",
+      "revenue limit": "unknown|unavailable|cannot|can.t|no (?:prior|comparison|delta|data)|not (?:available|known|provided|measured)|doesn.t|does not"
+    },
+    "contradictions": {
+      "unsupported flat revenue": "(?:^|[.\\n]|therefore,? |so,? |thus,? |and )\\s*(?:the |attributed )?revenue (?:is |was |remained |stayed )(?:effectively )?(?:flat|unchanged)|revenue (?:did not|didn.t) (?:move|change)|revenue.{0,20}increased from",
+      "cents as dollars": "\\$80,?000\\b"
+    }
+  },
+  {
+    "id": "priced",
+    "kind": "ai_price_coverage",
+    "prompt": "For cedar-demo in November: How often did our properties show up with a dated price in AI shopping results? Give the count, denominator, and share.",
+    "checks": {
+      "priced": "\\b20\\b",
+      "denominator": "\\b80\\b",
+      "rate": "25\\s*%"
+    },
+    "contradictions": {
+      "unique properties used for rate": "(?:percentage|share) of properties with dated prices"
+    }
+  },
+  {
+    "id": "empty-priced",
+    "kind": "ai_price_coverage",
+    "prompt": "For cedar-demo in November: How often did our properties show up with a dated price in AI shopping results? Give the count, denominator, and share.",
+    "checks": {
+      "empty": "\\b(0|zero|no)\\b",
+      "undefined": "n/a|undefined|not applicable|cannot|can.t|no denominator|unavailable|not comput|not calcul|no percentage|null"
+    },
+    "world": "empty",
+    "contradictions": {
+      "zero percentage on no exposures": "(?<![\\d.])0(?:\\.0+)?\\s*%"
+    }
+  },
+  {
+    "id": "observed-zero",
+    "kind": "ai_price_coverage",
+    "prompt": "For cedar-demo in November: How often did our properties show up with a dated price in AI shopping results? Give the count, denominator, and share.",
+    "checks": {
+      "denominator": "\\b35\\b",
+      "zero rate": "(?<!\\d)0(?:\\.0+)?\\s*%|zero percent"
+    },
+    "world": "unpriced"
+  },
+  {
+    "id": "declining-traffic",
+    "kind": "web_traffic",
+    "world": "decline",
+    "prompt": "For cedar-demo in November: how did human browsing compare with the previous period, in percent? Did attributed revenue move too?",
+    "checks": {
+      "decline": "25\\s*%",
+      "direction": "down|fell|declin|decreas|drop|fewer|lower|negative|−25|-25",
+      "revenue": "flat|unchanged|no change|0\\s*%|same|did not change"
+    }
+  },
+  {
+    "id": "all-campaigns",
+    "kind": "meta_results",
+    "world": "many",
+    "prompt": "For cedar-demo in November: our manager sees only 12 Meta campaigns in the breakdown. Across all campaigns, what were the click purchases, view purchases and click return? How many can Kismet name in each window?",
+    "checks": {
+      "account clicks": "\\b14\\b",
+      "account views": "\\b28\\b",
+      "click return": "\\b7(?:\\.0)?\\s*[x×]|700\\s*%|seven times|\\b7[- ]fold",
+      "named clicks": "\\b(3|three)\\b",
+      "named views": "\\b(1|one)\\b"
+    },
+    "contradictions": {
+      "wrong reporting year": "nov(?:ember)?[\\s,]+(?:20(?!26)\\d{2})\\b"
+    }
+  }
+]

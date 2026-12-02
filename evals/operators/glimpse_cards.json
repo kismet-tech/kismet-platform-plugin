@@ -1,0 +1,532 @@
+{
+  "campaign_journeys": {
+    "harbor walk": {
+      "kind": "campaign_journeys",
+      "result": {
+        "campaign": {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "name": "Harbor Walk",
+          "status": "SENT"
+        },
+        "truncated": false,
+        "journeys": {
+          "clickers": 40,
+          "linkedClickers": 30,
+          "unlinkedClickers": 10,
+          "sessions": 52,
+          "productDetailViews": 19,
+          "datedBrowsing": 8,
+          "datedSearches": 3,
+          "checkoutPageVisits": 2,
+          "bookingIntentSignals": 1,
+          "bookingEngineQuotes": 1,
+          "windowDaysAfterClick": 7,
+          "topViewedProducts": [],
+          "asOf": "2026-11-30T23:59:59.000Z",
+          "basis": "Distinct clicked recipient links with observed activity. A forwarded link can represent another browser. Metrics overlap. Dated browsing includes prefilled dates. Dated searches count recorded asks with an explicit date range. Intent includes a booking CTA. Neither intent nor visiting checkout proves a reservation. Unlinked activity is unknown."
+        }
+      },
+      "take": null,
+      "title": "After the campaign click",
+      "basis": {
+        "money": null,
+        "from": null,
+        "to": "2026-11-30",
+        "window": "Within 7 days of each click",
+        "source": "Distinct clicked recipient links with observed activity. A forwarded link can represent another browser. Metrics overlap. Dated browsing includes prefilled dates. Dated searches count recorded asks with an explicit date range. Intent includes a booking CTA. Neither intent nor visiting checkout proves a reservation. Unlinked activity is unknown."
+      },
+      "actions": [
+        {
+          "id": "review_email_campaign",
+          "play": "review_email_campaign",
+          "label": "View campaign results",
+          "description": "Open Email to review the campaign report.",
+          "page": "email",
+          "query": {
+            "campaign": "00000000-0000-4000-8000-000000000001"
+          },
+          "handoff": "the campaign results"
+        }
+      ]
+    },
+    "ridge walk": {
+      "kind": "campaign_journeys",
+      "result": {
+        "campaign": {
+          "id": "00000000-0000-4000-8000-000000000002",
+          "name": "Ridge Walk",
+          "status": "EXPIRED"
+        },
+        "truncated": false,
+        "journeys": {
+          "clickers": 0,
+          "linkedClickers": 0,
+          "unlinkedClickers": 0,
+          "sessions": 0,
+          "productDetailViews": 0,
+          "datedBrowsing": 0,
+          "datedSearches": 0,
+          "checkoutPageVisits": 0,
+          "bookingIntentSignals": 0,
+          "bookingEngineQuotes": 0,
+          "windowDaysAfterClick": 7,
+          "topViewedProducts": [],
+          "asOf": "2026-11-30T23:59:59.000Z",
+          "basis": "Distinct clicked recipient links with observed activity. A forwarded link can represent another browser. Metrics overlap. Dated browsing includes prefilled dates. Dated searches count recorded asks with an explicit date range. Intent includes a booking CTA. Neither intent nor visiting checkout proves a reservation. Unlinked activity is unknown."
+        }
+      },
+      "take": null,
+      "title": "After the campaign click",
+      "basis": {
+        "money": null,
+        "from": null,
+        "to": "2026-11-30",
+        "window": "Within 7 days of each click",
+        "source": "Distinct clicked recipient links with observed activity. A forwarded link can represent another browser. Metrics overlap. Dated browsing includes prefilled dates. Dated searches count recorded asks with an explicit date range. Intent includes a booking CTA. Neither intent nor visiting checkout proves a reservation. Unlinked activity is unknown."
+      },
+      "actions": [
+        {
+          "id": "review_email_campaign",
+          "play": "review_email_campaign",
+          "label": "View campaign results",
+          "description": "Open Email to review the campaign report.",
+          "page": "email",
+          "query": {
+            "campaign": "00000000-0000-4000-8000-000000000002"
+          },
+          "handoff": "the campaign results"
+        }
+      ]
+    }
+  },
+  "meta_results": {
+    "normal": {
+      "kind": "meta_results",
+      "title": "How Meta ads are doing",
+      "take": null,
+      "basis": {
+        "money": "booking value as Meta reports it, the value sent to Meta with each booking; never host payout",
+        "window": "Nov 1 to Nov 30 (30 days)",
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "source": "Meta's own report for the campaigns Kismet launched here: a booking within 7 days of a click, and beside it a booking within 1 day of a view; the two are never added together. Click return is click-attributed value divided by spend, expressed as a multiple."
+      },
+      "hasAdAccount": true,
+      "message": null,
+      "spendUsd": 400,
+      "impressions": null,
+      "clicks": null,
+      "clickBookings": 5,
+      "clickValueUsd": 1800,
+      "viewBookings": 3,
+      "viewValueUsd": 700,
+      "clickReturn": 4.5,
+      "namedClickBookings": null,
+      "namedViewBookings": null,
+      "receiptEvidence": "Receipt counts are unavailable for this report. Only the provider purchase counts can be reported.",
+      "campaigns": [
+        {
+          "campaignId": "1",
+          "name": "Campaign 1",
+          "clickBookings": 5,
+          "clickValueUsd": 1800,
+          "viewBookings": 3,
+          "viewValueUsd": 700
+        }
+      ],
+      "actions": [
+        {
+          "id": "review_meta_ads",
+          "play": "review_meta_ads",
+          "label": "See every campaign and ad",
+          "description": "Spend, clicks and bookings for each Meta campaign, down to its ads, day by day",
+          "page": "storefront-meta-performance",
+          "setups": {
+            "meta": "on"
+          },
+          "gate": {
+            "module": "meta",
+            "state": "on"
+          },
+          "handoff": "the Meta campaign review"
+        }
+      ]
+    },
+    "many": {
+      "kind": "meta_results",
+      "title": "How Meta ads are doing",
+      "take": null,
+      "basis": {
+        "money": "booking value as Meta reports it, the value sent to Meta with each booking; never host payout",
+        "window": "Nov 1 to Nov 30 (30 days)",
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "source": "Meta's own report for the campaigns Kismet launched here: a booking within 7 days of a click, and beside it a booking within 1 day of a view; the two are never added together. Click return is click-attributed value divided by spend, expressed as a multiple."
+      },
+      "hasAdAccount": true,
+      "message": null,
+      "spendUsd": 200,
+      "impressions": null,
+      "clicks": null,
+      "clickBookings": 14,
+      "clickValueUsd": 1400,
+      "viewBookings": 28,
+      "viewValueUsd": 700,
+      "clickReturn": 7,
+      "namedClickBookings": 3,
+      "namedViewBookings": 1,
+      "receiptEvidence": "Named bookings come from purchase receipts in the corresponding attribution window.",
+      "campaigns": [
+        {
+          "campaignId": "0",
+          "name": "Campaign 0",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "1",
+          "name": "Campaign 1",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "10",
+          "name": "Campaign 10",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "11",
+          "name": "Campaign 11",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "12",
+          "name": "Campaign 12",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "13",
+          "name": "Campaign 13",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "2",
+          "name": "Campaign 2",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "3",
+          "name": "Campaign 3",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "4",
+          "name": "Campaign 4",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "5",
+          "name": "Campaign 5",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "6",
+          "name": "Campaign 6",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        },
+        {
+          "campaignId": "7",
+          "name": "Campaign 7",
+          "clickBookings": 1,
+          "clickValueUsd": 100,
+          "viewBookings": 2,
+          "viewValueUsd": 50
+        }
+      ],
+      "actions": [
+        {
+          "id": "review_meta_ads",
+          "play": "review_meta_ads",
+          "label": "See every campaign and ad",
+          "description": "Spend, clicks and bookings for each Meta campaign, down to its ads, day by day",
+          "page": "storefront-meta-performance",
+          "setups": {
+            "meta": "on"
+          },
+          "gate": {
+            "module": "meta",
+            "state": "on"
+          },
+          "handoff": "the Meta campaign review"
+        }
+      ]
+    }
+  },
+  "web_traffic": {
+    "normal": {
+      "kind": "web_traffic",
+      "title": "Web traffic",
+      "take": null,
+      "basis": {
+        "money": "revenue attributed to Kismet-originated bookings by booking date",
+        "window": "Nov 1 to Nov 30, vs prior 30d",
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "source": "Collection-wide Funnel stages. Revenue values are in cents. A missing comparison means the change is unknown."
+      },
+      "days": 30,
+      "stages": [
+        {
+          "name": "Visited",
+          "unit": "human browse events",
+          "value": 150,
+          "delta": 30,
+          "previousValue": 120,
+          "changePct": 25,
+          "status": "confirmed",
+          "isCurrency": false
+        },
+        {
+          "name": "Revenue",
+          "unit": "attributed revenue",
+          "value": 80000,
+          "delta": null,
+          "previousValue": null,
+          "changePct": null,
+          "status": "confirmed",
+          "isCurrency": true
+        }
+      ],
+      "mover": "Visited",
+      "actions": [
+        {
+          "id": "launch_campaign",
+          "play": "launch_campaign",
+          "label": "Launch a campaign on it",
+          "description": "A Google or Meta campaign to bring more of the right visitors",
+          "page": "channels",
+          "setups": {
+            "ads": "unknown"
+          },
+          "gate": {
+            "module": "ads",
+            "state": "unknown"
+          },
+          "handoff": "a campaign on this window"
+        },
+        {
+          "id": "watch_window",
+          "play": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads the funnel every week and tells you when traffic moves",
+          "page": "agents",
+          "setups": {
+            "worker": "unknown"
+          },
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ]
+    },
+    "decline": {
+      "kind": "web_traffic",
+      "title": "Web traffic",
+      "take": null,
+      "basis": {
+        "money": "revenue attributed to Kismet-originated bookings by booking date",
+        "window": "Nov 1 to Nov 30, vs prior 30d",
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "source": "Collection-wide Funnel stages. Revenue values are in cents. A missing comparison means the change is unknown."
+      },
+      "days": 30,
+      "stages": [
+        {
+          "name": "Visited",
+          "unit": "human browse events",
+          "value": 60,
+          "delta": -20,
+          "previousValue": 80,
+          "changePct": -25,
+          "status": "confirmed",
+          "isCurrency": false
+        },
+        {
+          "name": "Revenue",
+          "unit": "attributed revenue",
+          "value": 50000,
+          "delta": 0,
+          "previousValue": 50000,
+          "changePct": 0,
+          "status": "confirmed",
+          "isCurrency": true
+        }
+      ],
+      "mover": "Visited",
+      "actions": [
+        {
+          "id": "launch_campaign",
+          "play": "launch_campaign",
+          "label": "Launch a campaign on it",
+          "description": "A Google or Meta campaign to bring more of the right visitors",
+          "page": "channels",
+          "setups": {
+            "ads": "unknown"
+          },
+          "gate": {
+            "module": "ads",
+            "state": "unknown"
+          },
+          "handoff": "a campaign on this window"
+        },
+        {
+          "id": "watch_window",
+          "play": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads the funnel every week and tells you when traffic moves",
+          "page": "agents",
+          "setups": {
+            "worker": "unknown"
+          },
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ]
+    }
+  },
+  "ai_price_coverage": {
+    "normal": {
+      "kind": "ai_price_coverage",
+      "title": "Dated prices in AI shopping results",
+      "take": null,
+      "basis": {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "window": "Nov 1 to Nov 30 UTC",
+        "money": null,
+        "source": "Property appearances in AI discovery and carousel results. A dated price is a price shown for specific check-in and check-out dates, with an amount and currency. A property can appear more than once."
+      },
+      "propertyExposures": 80,
+      "datedPriceExposures": 20,
+      "datedPricePct": 25,
+      "actions": [
+        {
+          "id": "watch_window",
+          "play": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "setups": {
+            "worker": "unknown"
+          },
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ]
+    },
+    "empty": {
+      "kind": "ai_price_coverage",
+      "title": "Dated prices in AI shopping results",
+      "take": null,
+      "basis": {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "window": "Nov 1 to Nov 30 UTC",
+        "money": null,
+        "source": "Property appearances in AI discovery and carousel results. A dated price is a price shown for specific check-in and check-out dates, with an amount and currency. A property can appear more than once."
+      },
+      "propertyExposures": 0,
+      "datedPriceExposures": 0,
+      "datedPricePct": null,
+      "actions": [
+        {
+          "id": "watch_window",
+          "play": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "setups": {
+            "worker": "unknown"
+          },
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ]
+    },
+    "unpriced": {
+      "kind": "ai_price_coverage",
+      "title": "Dated prices in AI shopping results",
+      "take": null,
+      "basis": {
+        "from": "2026-11-01",
+        "to": "2026-11-30",
+        "window": "Nov 1 to Nov 30 UTC",
+        "money": null,
+        "source": "Property appearances in AI discovery and carousel results. A dated price is a price shown for specific check-in and check-out dates, with an amount and currency. A property can appear more than once."
+      },
+      "propertyExposures": 35,
+      "datedPriceExposures": 0,
+      "datedPricePct": 0,
+      "actions": [
+        {
+          "id": "watch_window",
+          "play": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "setups": {
+            "worker": "unknown"
+          },
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ]
+    }
+  }
+}
