@@ -34,3 +34,7 @@ How to present it:
 - If `modeled_revenue.guest_total.point_cents` is null, quote the influenced total and say the lift model lacked minimum evidence this window. Never present that as zero AI revenue.
 - Use the `payout` basis when reconciling with the dashboard funnel's Booked / Revenue cards; the `guest_total` basis matches the report slide.
 - If the tool answers `modeled: false`, the collection is not on the report's modeled set yet: report the verified tier only, label it "verified AI referrals only, not modeled", and offer `notify_kismet` (topic `ai-health`) to request modeling.
+
+## Dated prices in AI shopping results
+
+For the share of AI property appearances carrying a dated price, run the [price coverage query](references/ai-price-coverage.md) with the requested collection and UTC window. Use the returned denominator and percentage. This measures what AI shopping tools surfaced. Visits and bookings have their own reports.
