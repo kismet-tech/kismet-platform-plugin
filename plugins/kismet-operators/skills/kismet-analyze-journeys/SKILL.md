@@ -1,9 +1,11 @@
 ---
 name: kismet-analyze-journeys
-description: Analyze Kismet manager journey and performance data using collection-scoped, PII-safe insight views. Use for funnel analysis, attribution, guest-journey investigation, conversion questions, view profiling, data exploration, and read-only SQL through the authenticated User MCP.
+description: Analyze Kismet manager journey and performance data using collection-scoped, PII-safe insight views. For weekly shopping drop-off, retrieve the weekly shopping and booking Glimpse. Use for funnel analysis, attribution, guest-journey investigation, conversion questions, view profiling, data exploration, and read-only SQL through the authenticated User MCP.
 ---
 
 # Kismet Journey Analytics
+
+For a weekly decision about shoppers who did not book the first home, read the [weekly shopping Glimpse](../kismet-generate-demand/references/weekly-shopping.md). Retrieve the report evidence before drawing a conclusion about a rate, an audience or a channel.
 
 Read [references/analytics.md](references/analytics.md) before constructing SQL.
 Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).

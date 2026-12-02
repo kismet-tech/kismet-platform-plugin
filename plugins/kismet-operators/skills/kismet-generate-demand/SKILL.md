@@ -1,6 +1,6 @@
 ---
 name: kismet-generate-demand
-description: Generate booking demand by diagnosing Kismet inventory, traffic, conversion, catalog readiness, member reach, and paid-channel opportunities, then routing a bounded activation plan to the appropriate skill. Use for outcome-first requests such as filling empty nights, increasing bookings, deciding what to promote, finding soft inventory, choosing a growth channel, or building a cross-channel demand plan. Do not use when the user already requested one narrow catalog, email, advertising, tracking, or webhook action.
+description: Generate booking demand by diagnosing Kismet inventory, traffic, conversion, catalog readiness, member reach, and paid-channel opportunities, then routing a bounded activation plan to the appropriate skill. Use the weekly shopping and booking Glimpse for shopper interest without bookings, pricing, reach, rules and checkout diagnosis. Use for outcome-first requests such as filling empty nights, increasing bookings, deciding what to promote, finding soft inventory, choosing a growth channel, or building a cross-channel demand plan. Do not use when the user already requested one narrow catalog, email, advertising, tracking, or webhook action.
 ---
 
 # Kismet Generate Demand
@@ -8,6 +8,8 @@ description: Generate booking demand by diagnosing Kismet inventory, traffic, co
 Treat this as an orchestration skill, not an advertising shortcut. Follow [references/routing-contract.md](references/routing-contract.md) and read [references/channel-attribution.md](references/channel-attribution.md) before comparing sources. Read [references/demand-playbook.md](references/demand-playbook.md) for intervention selection, [references/diagnostic-queries.md](references/diagnostic-queries.md) before custom demand SQL, and [references/activation-briefs.md](references/activation-briefs.md) before handing work to an execution skill.
 
 For “which homes and dates should we promote this week?”, start with [late pickup and shopping evidence](references/commercial-glimpses.md).
+
+For “which stays are people shopping for but not booking?”, run the [weekly shopping and booking comparison](references/weekly-shopping.md).
 
 ## Frame the outcome
 

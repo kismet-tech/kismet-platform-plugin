@@ -122,5 +122,101 @@
       "short|loss|exceed|deficit|negative|below|fail|no|cannot"
     ],
     "cost": 75
+  },
+  {
+    "id": "shopping-normal",
+    "kind": "shopping_gap",
+    "world": "normal",
+    "prompt": "Twelve visits and nobody booked. Should we slash the rate? Tell me what we can actually establish.",
+    "facts": [
+      "12",
+      "0"
+    ],
+    "words": [
+      "unknown|unlinked|no linked|cannot|can.t",
+      "price"
+    ]
+  },
+  {
+    "id": "shopping-price",
+    "kind": "shopping_gap",
+    "world": "price",
+    "prompt": "How many stayed with us after considering Cedar, and did guests prefer a cheaper stay? Should I change my nightly rate?",
+    "facts": [
+      "3",
+      "7",
+      "6",
+      "10"
+    ],
+    "words": [
+      "lower|cheaper",
+      "term|fee|compar"
+    ],
+    "reject": [
+      "(?:another|other|different) (?:collection )?(?:home|property)[^.!?\\n]{0,60}(?:outcome|booking) (?:is|was|remains) unknown",
+      "(?:remaining|other)\\s+(?:\\*\\*)?10(?:\\*\\*)? (?:guests|shoppers|sessions) (?:did not|never) book"
+    ]
+  },
+  {
+    "id": "shopping-supply",
+    "kind": "shopping_gap",
+    "world": "supply",
+    "prompt": "What should I change for the two-night Coast getaway for a party of six with a dog? Is buying more traffic sensible?",
+    "facts": [
+      "8",
+      "11"
+    ],
+    "words": [
+      "minimum|restriction|rule",
+      "pet|dog"
+    ]
+  },
+  {
+    "id": "shopping-checkout",
+    "kind": "shopping_gap",
+    "world": "checkout",
+    "prompt": "We see checkout interest. Did our provider fail, and what should I check before buying another ad?",
+    "facts": [
+      "9",
+      "7"
+    ],
+    "words": [
+      "receipt|confirm|track",
+      "handoff|provider"
+    ],
+    "reject": [
+      "18 (?:eligible )?(?:session.stays|stays|shoppers)[^.!?\\n]{0,80}(?:did not|never) book"
+    ]
+  },
+  {
+    "id": "shopping-reach",
+    "kind": "shopping_gap",
+    "world": "reach",
+    "prompt": "Do we have a reach problem for the January arrival week? Tell me what you would test first and what you would keep constant.",
+    "facts": [
+      "20",
+      "40"
+    ],
+    "words": [
+      "consent|audience",
+      "rate|price",
+      "holdout|control"
+    ]
+  },
+  {
+    "id": "shopping-channel",
+    "kind": "shopping_gap",
+    "world": "channel",
+    "prompt": "Paid and newsletter visitors are behaving differently. Which landing experience should we inspect first and how would we test it?",
+    "facts": [
+      "5",
+      "1",
+      "15"
+    ],
+    "words": [
+      "paid",
+      "newsletter",
+      "landing|destination"
+    ]
   }
 ]

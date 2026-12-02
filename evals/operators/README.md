@@ -108,3 +108,5 @@ Run `python3 evals/operators/commercial_eval.py --model MODEL --repeat 2 --outpu
 The current product proposal includes late pickup. The fee cases and their fictional responses are retained as the December 1 historical experiment. For current-surface pickup trials select `--kind late_pickup`. To reproduce the original nine-case results use Operators commit `92ede2d` and platform commit `6e05e6787`.
 
 With the companion platform checkout and its dependencies, run `node evals/operators/commercial_cards.mjs /path/to/kismet.travel` to check the late-pickup snapshot against Sonny's report function and the packaged SQL. Use `--write` to refresh the pickup fixture. Run `python3 evals/operators/commercial_sql_test.py` with PostgreSQL CLI tools installed to exercise the pickup query on a private, disposable database.
+
+The [weekly shopping replay](baselines/2026-12-02-weekly-shopping.md) checks first-home bookings, other-home bookings, missing receipts and five operator decisions. Run the SQL fixture and the real-card generator before comparing model answers.

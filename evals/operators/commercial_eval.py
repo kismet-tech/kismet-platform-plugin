@@ -1,5 +1,6 @@
 """Replay two commercial decisions over Sonny's generated cards in fresh model conversations."""
 import argparse
+from copy import deepcopy
 import json
 import re
 from datetime import datetime, timezone
@@ -68,12 +69,24 @@ def main():
     parser.add_argument("--kind", choices=list(CARDS), default="late_pickup",
                         help="Run late pickup by default. direct_fee_room replays the retired experiment.")
     parser.add_argument("--repeat", type=int, default=2)
+    parser.add_argument("--entry", choices=["unprompted", "named"], default="unprompted",
+                        help="For shopping trials, compare ordinary questions with an explicit request to open the weekly report.")
     args = parser.parse_args()
+    if args.entry == "named" and args.kind != "shopping_gap":
+        parser.error("Named entry requires --kind shopping_gap")
     if args.repeat < 1:
         parser.error("--repeat must be positive")
+    tools = TOOLS
+    if args.kind == "shopping_gap":
+        tools = deepcopy(TOOLS)
+        picker = tools[0]["function"]
+        picker["description"] = "Retrieve account evidence before answering. Use shopping_gap for interest without bookings, alternative homes, rate, channel, reach, stay rules or checkout diagnosis. Use late_pickup for historical booking pace and open inventory."
+        fields = picker["parameters"]["properties"]
+        fields["kind"]["enum"] = ["late_pickup", "shopping_gap"]
+        del fields["offer_cost"], fields["currency"]
     complete = model_client("http://127.0.0.1:1234/v1", args.model, max_tokens=1600)
-    meta = {"timestamp": datetime.now(timezone.utc).isoformat(), "model": args.model, "repeat": args.repeat, "kind": args.kind,
-            "cases": digest(CASES), "cards": digest(CARDS), "tools": digest(TOOLS), "skills": digest(DOCUMENTS),
+    meta = {"timestamp": datetime.now(timezone.utc).isoformat(), "model": args.model, "repeat": args.repeat, "kind": args.kind, "entry":args.entry,
+            "cases": digest(CASES), "cards": digest(CARDS), "tools": digest(tools), "skills": digest(DOCUMENTS),
             "system": digest(SYSTEM), "temperature": 0.2, "max_tokens": 1600,
             "runner": digest([(HERE / name).read_text() for name in ("commercial_eval.py", "run.py", "sandbox.py")])}
     failed = False
@@ -85,9 +98,10 @@ def main():
                     continue
                 env = CommercialReplay(case["world"], "operations")
                 # A signed-in collection context is available in the actual product.
-                request = dict(case, prompt="Selected collection: cedar-demo. " + case["prompt"])
+                entry = "Open the weekly shopping and booking gaps Glimpse first. " if args.entry == "named" else ""
+                request = dict(case, prompt="Selected collection: cedar-demo. " + entry + case["prompt"])
                 try:
-                    row = run_case(request, "operations", complete, env, TOOLS, screen)
+                    row = run_case(request, "operations", complete, env, tools, screen)
                 except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
                     row = {"error": type(exc).__name__, "trace": env.trace, "screen_flags": ["Incomplete answer"]}
                 failed |= bool(row["screen_flags"])

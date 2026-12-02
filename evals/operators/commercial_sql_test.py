@@ -47,7 +47,7 @@ def check(database):
       f"'{BRAND}',ARRAY['{HOME}']::uuid[],'2027-01-11','2026-12-01T19:00Z',ARRAY[2]") if r["section"]=="scenario")
 
 
-def main():
+def main(check_queries=check):
     with tempfile.TemporaryDirectory(prefix="commercial-pg-",dir="/tmp") as folder:
         data = str(Path(folder)/"data")
         subprocess.run(["initdb","-D",data,"--no-locale","-A","trust"],check=True,stdout=subprocess.DEVNULL)
@@ -60,7 +60,7 @@ def main():
                     cmd.append("--csv")
                 return subprocess.run(cmd,input=sql,text=True,check=True,capture_output=False,
                                       stdout=subprocess.PIPE,env={**os.environ,"PGOPTIONS":"-c timezone=UTC"}).stdout
-            check(database)
+            check_queries(database)
         finally:
             subprocess.run(["pg_ctl","-D",data,"-m","fast","-w","stop"],check=True,stdout=subprocess.DEVNULL)
     print("Commercial SQL checks passed.")

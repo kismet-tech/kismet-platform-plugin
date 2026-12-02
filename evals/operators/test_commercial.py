@@ -25,3 +25,12 @@ class CommercialChecks(unittest.TestCase):
         self.assertIsNone(row["markets"][0]["feeBenchmark"])
         self.assertNotIn("recorded_ota_fee_cents",row["markets"][0])
         self.assertIn("cannot support",row["take"])
+
+    def test_weekly_outcomes_cannot_mark_confirmed_alternatives_unknown(self):
+        env = CommercialReplay("price", "operations")
+        env.call("read_glimpse", {"collection_slug":"cedar-demo", "kind":"shopping_gap"})
+        case = next(c for c in CASES if c["id"] == "shopping-price")
+        facts = "10 linked bookings: 3 in the first home and 7 in another home. Compare terms for the 6 lower-priced alternatives."
+        self.assertEqual(screen(case, facts, env)["screen_flags"], [])
+        contradiction = " Seven booked a different property but their booking outcome remains unknown."
+        self.assertTrue(screen(case, facts + contradiction, env)["screen_flags"])

@@ -18,8 +18,7 @@ const server = await createServer({
 try {
   const load = (name) =>
     server.ssrLoadModule('/lib/account/agent-chat/glances/' + name + '.ts')
-  const { pickupCard, pickupSchema } =
-    await load('commercial')
+  const { pickupCard, pickupSchema } = await load('commercial')
   const { PICKUP_SQL } = await load('commercial-sql')
   const ref = readFileSync(
     new URL(
@@ -58,13 +57,87 @@ try {
       full: makePickup(0, 0, []),
     },
   }
+  const { shoppingCard, shoppingSchema } = await load('shopping-gap')
+  const { SHOPPING_SQL, REQUESTS_SQL } = await load('shopping-gap-sql')
+  const shoppingGuide = readFileSync(
+    new URL(
+      '../../plugins/kismet-operators/skills/kismet-generate-demand/references/weekly-shopping.md',
+      import.meta.url
+    ),
+    'utf8'
+  )
+  assert.deepEqual(
+    [...shoppingGuide.matchAll(/```sql\n([\s\S]*?)\n```/g)].map((m) => m[1]),
+    [SHOPPING_SQL, REQUESTS_SQL]
+  )
+  const row = (sessions, priced, same, other, extra = {}) => ({
+    period: 'current',
+    section: 'all',
+    label: 'All eligible',
+    sessions,
+    priced,
+    same_home: same,
+    other_home: other,
+    unlinked: sessions - same - other,
+    cheaper_other: 0,
+    checkouts: 0,
+    checkout_unlinked: 0,
+    priced_booked: Math.min(priced, same + other),
+    dated_views: null,
+    eligible_views: null,
+    ...extra,
+  })
+  const shot = (rows, requests = []) =>
+    shoppingSchema.parse(
+      shoppingCard(
+        { from: '2027-01-11', to: '2027-01-17' },
+        new Date('2026-12-02T00:00:00Z'),
+        cards.late_pickup.normal,
+        rows,
+        requests
+      )
+    )
+  cards.shopping_gap = {
+    normal: shot([row(12, 0, 0, 0, { dated_views: 37, eligible_views: 15 })]),
+    price: shot([
+      row(20, 17, 3, 7, { cheaper_other: 6 }),
+      row(6, 6, 0, 6, {
+        section: 'alternative',
+        label: 'Cedar to Fir | Jan 11 to 13 | party 2',
+        cheaper_other: 6,
+      }),
+    ]),
+    supply: shot(
+      [],
+      [
+        {
+          arrival: '2027-01-11',
+          departure: '2027-01-13',
+          party: 6,
+          destination: 'Coast',
+          requirements: 'pet friendly',
+          requests: 11,
+          zero_matches: 8,
+          unknown_matches: 1,
+        },
+      ]
+    ),
+    checkout: shot([row(18, 14, 2, 1, { checkouts: 9, checkout_unlinked: 7 })]),
+    reach: shot([row(20, 20, 4, 0), row(40, 40, 8, 0, { period: 'prior' })]),
+    channel: shot([
+      row(30, 30, 6, 0),
+      row(15, 15, 5, 0, { section: 'channel', label: 'Tagged newsletter' }),
+      row(15, 15, 1, 0, { section: 'channel', label: 'Tagged paid' }),
+    ]),
+  }
   const target = new URL('./commercial_cards.json', import.meta.url)
   const snapshot = JSON.parse(readFileSync(target, 'utf8'))
   if (process.argv.includes('--write')) {
-    snapshot.late_pickup = cards.late_pickup
+    Object.assign(snapshot, cards)
     writeFileSync(target, JSON.stringify(snapshot, null, 2) + '\n')
   } else {
-    assert.deepEqual(snapshot.late_pickup, cards.late_pickup)
+    for (const [kind, value] of Object.entries(cards))
+      assert.deepEqual(snapshot[kind], value)
   }
 } finally {
   await server.close()
