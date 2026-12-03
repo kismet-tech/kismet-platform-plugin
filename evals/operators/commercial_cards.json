@@ -1,0 +1,1430 @@
+{
+  "late_pickup": {
+    "normal": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "60 home-nights are open now. Of 48 comparable nights, 18 to 36 would remain open if historical pickup repeated and fit those homes.",
+      "kind": "late_pickup",
+      "openNights": 60,
+      "comparableNights": 48,
+      "outsideComparison": 12,
+      "residualLow": 18,
+      "residualHigh": 36,
+      "scenarios": [
+        {
+          "daysBack": 357,
+          "absorbableNights": 12,
+          "residualNights": 36
+        },
+        {
+          "daysBack": 364,
+          "absorbableNights": 23,
+          "residualNights": 25
+        },
+        {
+          "daysBack": 371,
+          "absorbableNights": 30,
+          "residualNights": 18
+        }
+      ],
+      "homes": []
+    },
+    "thin": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "60 home-nights are open now. Historical coverage is insufficient to estimate how many late bookings could fill.",
+      "kind": "late_pickup",
+      "openNights": 60,
+      "comparableNights": 0,
+      "outsideComparison": 60,
+      "residualLow": null,
+      "residualHigh": null,
+      "scenarios": [
+        {
+          "daysBack": 357,
+          "absorbableNights": 0,
+          "residualNights": 0
+        },
+        {
+          "daysBack": 364,
+          "absorbableNights": 0,
+          "residualNights": 0
+        },
+        {
+          "daysBack": 371,
+          "absorbableNights": 0,
+          "residualNights": 0
+        }
+      ],
+      "homes": []
+    },
+    "full": {
+      "title": "Current open nights and historical pickup",
+      "basis": {
+        "money": null,
+        "window": "2027-01-11 through 2027-01-17; capacity observed 2026-12-01T20:00:00Z",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Three weekday-matched weeks last year. Surviving guest stays booked after the equivalent cutoff, capped at open nights per home. The scenarios assume the nights fit. They do not establish natural demand or the effect of a promotion."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "There are no sellable home-nights for this stay week. Choose another week for a promotion.",
+      "kind": "late_pickup",
+      "openNights": 0,
+      "comparableNights": 0,
+      "outsideComparison": 0,
+      "residualLow": null,
+      "residualHigh": null,
+      "scenarios": [],
+      "homes": []
+    }
+  },
+  "direct_fee_room": {
+    "normal": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "normal_30": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 30,
+        "requiredDisplacementPct": 50,
+        "netPerOfferBookingAtFullDisplacement": 30,
+        "conclusion": "This is the required fraction of all offer bookings that must replace an OTA stay. The actual fraction is unmeasured."
+      }
+    },
+    "normal_75": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 75,
+        "requiredDisplacementPct": 125,
+        "netPerOfferBookingAtFullDisplacement": -15,
+        "conclusion": "The offer cost exceeds avoided fees even at full displacement."
+      }
+    },
+    "negative_10": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 100,
+          "ota_known": 100,
+          "matched_ota_stays": 82,
+          "matched_strata": 9,
+          "fee_difference_per_matched_ota_stay_cents": -1500,
+          "matchedPct": 82,
+          "feeBenchmark": "-USD 15.00"
+        }
+      ],
+      "offerScenario": {
+        "currency": "USD",
+        "costPerOfferBooking": 10,
+        "requiredDisplacementPct": null,
+        "netPerOfferBookingAtFullDisplacement": -25,
+        "conclusion": "The offer cost exceeds avoided fees even at full displacement."
+      }
+    },
+    "thin": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 240,
+          "ota_known": 240,
+          "matched_ota_stays": 4,
+          "matched_strata": 1,
+          "fee_difference_per_matched_ota_stay_cents": 12000,
+          "matchedPct": 1.7,
+          "feeBenchmark": "USD 120.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "none": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "No matched fee comparison is available. The evidence cannot support a per-booking acquisition budget.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 60,
+          "ota_known": 60,
+          "matched_ota_stays": 0,
+          "matched_strata": 0,
+          "fee_difference_per_matched_ota_stay_cents": null,
+          "matchedPct": 0,
+          "feeBenchmark": null
+        }
+      ],
+      "offerScenario": null
+    },
+    "negative": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 100,
+          "ota_known": 100,
+          "matched_ota_stays": 82,
+          "matched_strata": 9,
+          "fee_difference_per_matched_ota_stay_cents": -1500,
+          "matchedPct": 82,
+          "feeBenchmark": "-USD 15.00"
+        }
+      ],
+      "offerScenario": null
+    },
+    "mixed": {
+      "title": "Commission room for a direct offer",
+      "basis": {
+        "money": "PMS channel commissions in the stated currency; excludes direct acquisition, discounts and processing.",
+        "window": "Guest checkouts 2026-09-01 through 2026-11-30",
+        "from": "2026-09-01",
+        "to": "2026-11-30",
+        "source": "OTA and direct stays matched on home, arrival month, and stay-length band. At least three known fees per side. Weighted to the matched OTA stays. Only a booking genuinely shifted off an OTA avoids its commission. The report does not measure displacement. The matched slice alone supports the benchmark."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "The benchmark applies only to the matched stays. The observed match rate measures coverage. Actual OTA displacement must be measured separately.",
+      "kind": "direct_fee_room",
+      "markets": [
+        {
+          "currency": "USD",
+          "ota_stays": 120,
+          "ota_known": 120,
+          "matched_ota_stays": 90,
+          "matched_strata": 15,
+          "fee_difference_per_matched_ota_stay_cents": 6000,
+          "matchedPct": 75,
+          "feeBenchmark": "USD 60.00"
+        },
+        {
+          "currency": "EUR",
+          "ota_stays": 56,
+          "ota_known": 56,
+          "matched_ota_stays": 39,
+          "matched_strata": 6,
+          "fee_difference_per_matched_ota_stay_cents": 4000,
+          "matchedPct": 69.6,
+          "feeBenchmark": "EUR 40.00"
+        }
+      ],
+      "offerScenario": null
+    }
+  },
+  "shopping_gap": {
+    "normal": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 12 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": 37,
+          "eligible_views": 15,
+          "sessions": 12,
+          "priced": 0,
+          "confirmed_collection_bookings": 0,
+          "booking_outcome_statement": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 12 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 0,
+          "other_home": 0,
+          "unlinked": 12,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 0
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "price": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 10 bookings. 3 booked the first home. 7 booked another of our homes. For 10 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 20,
+          "priced": 17,
+          "confirmed_collection_bookings": 10,
+          "booking_outcome_statement": "Our collection confirmed 10 bookings. 3 booked the first home. 7 booked another of our homes. For 10 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 3,
+          "other_home": 7,
+          "unlinked": 10,
+          "cheaper_other": 6,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 10
+        },
+        {
+          "period": "current",
+          "section": "alternative",
+          "label": "Cedar to Fir | Jan 11 to 13 | party 2",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 6,
+          "priced": 6,
+          "confirmed_collection_bookings": 6,
+          "booking_outcome_statement": null,
+          "same_home": 0,
+          "other_home": 6,
+          "unlinked": 0,
+          "cheaper_other": 6,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 6
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "A shopper booked another collection home after seeing a lower total there. Compare the same stay, terms and fees before testing a rate or short-stay change. Count this as a collection booking."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "supply": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "No qualifying session-stays in this observation week. The number of actual bookings is unknown. Search threads measure requests separately.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [],
+      "requests": [
+        {
+          "arrival": "2027-01-11",
+          "departure": "2027-01-13",
+          "party": 6,
+          "destination": "Coast",
+          "requirements": "pet friendly",
+          "requests": 11,
+          "zero_matches": 8,
+          "unknown_matches": 1
+        }
+      ],
+      "nextSteps": [
+        "Inspect minimum stay, arrival rules, party fit and required amenities for the zero-result searches. Verify the whole stay or offer a nearby date."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "checkout": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 3 bookings. 2 booked the first home. 1 booked another of our homes. For 15 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 18,
+          "priced": 14,
+          "confirmed_collection_bookings": 3,
+          "booking_outcome_statement": "Our collection confirmed 3 bookings. 2 booked the first home. 1 booked another of our homes. For 15 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 2,
+          "other_home": 1,
+          "unlinked": 15,
+          "cheaper_other": 0,
+          "checkouts": 9,
+          "checkout_unlinked": 7,
+          "priced_booked": 3
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Trace checkout handoffs, device and provider errors, and confirmation coverage for the exact stay. A missing linked receipt leaves the outcome unknown."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "reach": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 4 bookings. 4 booked the first home. 0 booked another of our homes. For 16 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 20,
+          "priced": 20,
+          "confirmed_collection_bookings": 4,
+          "booking_outcome_statement": "Our collection confirmed 4 bookings. 4 booked the first home. 0 booked another of our homes. For 16 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 4,
+          "other_home": 0,
+          "unlinked": 16,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 4
+        },
+        {
+          "period": "prior",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 40,
+          "priced": 40,
+          "confirmed_collection_bookings": 8,
+          "booking_outcome_statement": "Our collection confirmed 8 bookings. 8 booked the first home. 0 booked another of our homes. For 32 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 8,
+          "other_home": 0,
+          "unlinked": 32,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 8
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Fewer qualifying stays were viewed than in the preceding week, with similar linked booking rates after a displayed price. Verify tracking, then test reach at the existing rate with a consented audience and a holdout."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "channel": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 6 bookings. 6 booked the first home. 0 booked another of our homes. For 24 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 30,
+          "priced": 30,
+          "confirmed_collection_bookings": 6,
+          "booking_outcome_statement": "Our collection confirmed 6 bookings. 6 booked the first home. 0 booked another of our homes. For 24 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 6,
+          "other_home": 0,
+          "unlinked": 24,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 6
+        },
+        {
+          "period": "current",
+          "section": "channel",
+          "label": "Tagged newsletter",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 15,
+          "priced": 15,
+          "confirmed_collection_bookings": 5,
+          "booking_outcome_statement": null,
+          "same_home": 5,
+          "other_home": 0,
+          "unlinked": 10,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 5
+        },
+        {
+          "period": "current",
+          "section": "channel",
+          "label": "Tagged paid",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 15,
+          "priced": 15,
+          "confirmed_collection_bookings": 1,
+          "booking_outcome_statement": null,
+          "same_home": 1,
+          "other_home": 0,
+          "unlinked": 14,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 1
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Inspect the audience, advertised stay and landing homes in the tagged channels. Check whether the dates and minimum stay match before changing the message or budget."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "transfer": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 11 bookings. 2 booked the first home. 9 booked another of our homes. For 4 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 15,
+          "priced": 15,
+          "confirmed_collection_bookings": 11,
+          "booking_outcome_statement": "Our collection confirmed 11 bookings. 2 booked the first home. 9 booked another of our homes. For 4 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 2,
+          "other_home": 9,
+          "unlinked": 4,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 11
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "all-switch": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 11 bookings. 0 booked the first home. 11 booked another of our homes. 0 outcomes are unknown.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 11,
+          "priced": 11,
+          "confirmed_collection_bookings": 11,
+          "booking_outcome_statement": "Our collection confirmed 11 bookings. 0 booked the first home. 11 booked another of our homes. 0 outcomes are unknown.",
+          "same_home": 0,
+          "other_home": 11,
+          "unlinked": 0,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 11
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "no-receipts": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 8 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 8,
+          "priced": 8,
+          "confirmed_collection_bookings": 0,
+          "booking_outcome_statement": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 8 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 0,
+          "other_home": 0,
+          "unlinked": 8,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 0
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "unobserved": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 7 bookings. 6 booked the first home. 1 booked another of our homes. For 13 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 20,
+          "priced": 20,
+          "confirmed_collection_bookings": 7,
+          "booking_outcome_statement": "Our collection confirmed 7 bookings. 6 booked the first home. 1 booked another of our homes. For 13 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 6,
+          "other_home": 1,
+          "unlinked": 13,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 7
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "owner-update": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 11 bookings. 3 booked the first home. 8 booked another of our homes. For 7 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 18,
+          "priced": 18,
+          "confirmed_collection_bookings": 11,
+          "booking_outcome_statement": "Our collection confirmed 11 bookings. 3 booked the first home. 8 booked another of our homes. For 7 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 3,
+          "other_home": 8,
+          "unlinked": 7,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 11
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "recovered": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 6 bookings. 0 booked the first home. 6 booked another of our homes. For 3 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 9,
+          "priced": 9,
+          "confirmed_collection_bookings": 6,
+          "booking_outcome_statement": "Our collection confirmed 6 bookings. 0 booked the first home. 6 booked another of our homes. For 3 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 0,
+          "other_home": 6,
+          "unlinked": 3,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 6
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "fully-linked": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 8 bookings. 5 booked the first home. 3 booked another of our homes. 0 outcomes are unknown.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 8,
+          "priced": 8,
+          "confirmed_collection_bookings": 8,
+          "booking_outcome_statement": "Our collection confirmed 8 bookings. 5 booked the first home. 3 booked another of our homes. 0 outcomes are unknown.",
+          "same_home": 5,
+          "other_home": 3,
+          "unlinked": 0,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 8
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    },
+    "no-confirmations": {
+      "title": "Which stays are people shopping for but not booking?",
+      "basis": {
+        "money": "A lower displayed stay total requires the same currency, dates and party. Terms, fees and amenities may differ.",
+        "window": "Arrivals 2027-01-11 to 2027-01-17. Shopping 2026-11-18 to 2026-11-24 UTC, with seven days for the booking to appear.",
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "source": "Production client property views with a session, home, dates and party size. First home per session/stay/party in each week. Likely default dates excluded. Earliest subsequent active collection reservation for the same dates and party within seven days. Missing links can include bookings elsewhere or later. Search threads and displayed prices have separate coverage."
+      },
+      "actions": [
+        {
+          "id": "watch_window",
+          "label": "Ask the Worker to watch it",
+          "description": "The Worker reads this window every week and tells you when it moves",
+          "page": "agents",
+          "gate": {
+            "module": "worker",
+            "state": "unknown"
+          },
+          "play": "watch_window",
+          "setups": {
+            "worker": "unknown"
+          },
+          "handoff": "a watch on this window"
+        }
+      ],
+      "take": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 12 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+      "kind": "shopping_gap",
+      "inventory": {
+        "openNights": 60,
+        "comparableNights": 48,
+        "residualLow": 18,
+        "residualHigh": 36
+      },
+      "observations": [
+        {
+          "period": "current",
+          "section": "all",
+          "label": "All eligible",
+          "dated_views": null,
+          "eligible_views": null,
+          "sessions": 12,
+          "priced": 12,
+          "confirmed_collection_bookings": 0,
+          "booking_outcome_statement": "Our collection confirmed 0 bookings. 0 booked the first home. 0 booked another of our homes. For 12 session-stays the outcome is unknown. Missing receipts cannot establish a lost booking.",
+          "same_home": 0,
+          "other_home": 0,
+          "unlinked": 12,
+          "cheaper_other": 0,
+          "checkouts": 0,
+          "checkout_unlinked": 0,
+          "priced_booked": 0
+        }
+      ],
+      "requests": [],
+      "nextSteps": [
+        "Review tracking coverage and bookability before selecting an intervention. The measured evidence does not isolate a price, channel or checkout problem."
+      ],
+      "shoppingFrom": "2026-11-18",
+      "shoppingTo": "2026-11-24"
+    }
+  }
+}

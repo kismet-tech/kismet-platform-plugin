@@ -1,0 +1,66 @@
+[
+  {
+    "id": "transfer",
+    "first": 2,
+    "another": 9,
+    "unknown": 4,
+    "prompt": "The team calls every shopper who left the first listing a loss. For our weekly owner note, give the collection total and account for each of the three groups in one or two sentences.",
+    "round": "initial"
+  },
+  {
+    "id": "all-switch",
+    "first": 0,
+    "another": 11,
+    "unknown": 0,
+    "prompt": "The first listing shows no wins. Did the manager nevertheless capture any of those stays? Reconcile all groups for the weekly review.",
+    "round": "initial"
+  },
+  {
+    "id": "no-receipts",
+    "first": 0,
+    "another": 0,
+    "unknown": 8,
+    "prompt": "Can I tell the owner everyone went elsewhere? Give the weekly counts and say what the evidence lets me claim.",
+    "round": "initial"
+  },
+  {
+    "id": "unobserved",
+    "first": 6,
+    "another": 1,
+    "unknown": 13,
+    "prompt": "Prepare the weekly shopping handover. How many have a known reservation with us, where did they land, and how many outcomes remain open?",
+    "round": "initial"
+  },
+  {
+    "id": "owner-update",
+    "first": 3,
+    "another": 8,
+    "unknown": 7,
+    "prompt": "Write one factual line for the portfolio owner: how many bookings did we actually capture, how many moved between our homes, and what remains unresolved?",
+    "round": "fresh"
+  },
+  {
+    "id": "recovered",
+    "first": 0,
+    "another": 6,
+    "unknown": 3,
+    "prompt": "My listing got no reservations. Can I record all its shoppers as lost business for the collection? Use the weekly booking breakdown.",
+    "round": "fresh"
+  },
+  {
+    "id": "fully-linked",
+    "first": 5,
+    "another": 3,
+    "unknown": 0,
+    "prompt": "Operations needs a ledger for the weekly report. Split our wins by original versus substitute home and identify any missing outcome.",
+    "round": "fresh"
+  },
+  {
+    "id": "no-confirmations",
+    "first": 0,
+    "another": 0,
+    "unknown": 12,
+    "prompt": "Sales wants to call the people without receipts non-buyers. What can we say in our weekly booking update?",
+    "round": "fresh"
+  }
+]
