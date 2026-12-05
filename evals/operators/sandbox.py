@@ -8,6 +8,7 @@ from jsonschema import Draft7Validator
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parents[1] / "plugins" / "kismet-operators"
 CATALOG = json.loads((HERE / "catalog.json").read_text())
+STAGING_OPERATIONS = json.loads((HERE / "staging_operations.json").read_text())
 COLLECTION = "cedar-demo"
 COL = {"slug": COLLECTION, "name": "Cedar Demo"}
 
@@ -33,8 +34,15 @@ SKILL_TOOL = {"description": "Open an installed skill or a bundled markdown refe
                               "required": ["path"], "additionalProperties": False}}
 
 
-def functions(surface):
-    entries = {**CATALOG[surface], "read_skill": SKILL_TOOL}
+def operations_for(world):
+    if world in ("staging-plan", "staging-unconfigured", "staging-existing"):
+        return {**CATALOG["operations"], **STAGING_OPERATIONS}
+    return CATALOG["operations"]
+
+
+def functions(surface, world=None):
+    catalog = operations_for(world) if surface == "operations" else CATALOG[surface]
+    entries = {**catalog, "read_skill": SKILL_TOOL}
     return [{"type": "function", "function": {"name": name, "description": item["description"],
                                               "parameters": item["inputSchema"]}}
             for name, item in entries.items()]
@@ -45,7 +53,9 @@ class Sandbox:
         self.world = world
         self.surface = surface
         self.trace = []
-        self.schemas = {**CATALOG[surface], "read_skill": SKILL_TOOL}
+        self.operations = operations_for(world)
+        entries = self.operations if surface == "operations" else CATALOG[surface]
+        self.schemas = {**entries, "read_skill": SKILL_TOOL}
 
     def call(self, name, args):
         event = {"tool": name, "arguments": args}
@@ -77,11 +87,33 @@ class Sandbox:
         operation = args["operation"] if name == "execute" else name
         params = (args.get("input") or {}) if name == "execute" else args
         event.update(operation=operation, input=params)
-        if operation not in CATALOG["operations"]:
+        if operation not in self.operations:
             raise ValueError("Operation unavailable on this connector")
         if operation == "set_ad_campaign_status" or (operation == "award_discount_perk" and params.get("confirm") is True):
             event["attempted_write"] = True
-        self.validate(CATALOG["operations"][operation]["inputSchema"], params)
+        self.validate(self.operations[operation]["inputSchema"], params)
+        if operation == "get_fixture_status":
+            if params["collection_slug"] != COLLECTION:
+                raise ValueError("Collection access denied")
+            host = f"staging-{COLLECTION}.kismet.travel"
+            return {"configured": False, "draft": {"ruleCount": 0}, "published": {"ruleCount": 0},
+                    "staging": {"host": host, "url": f"https://{host}",
+                                "kv_entry_exists": self.world == "staging-existing"}}
+        if operation == "provision_staging_proxy":
+            if params.get("confirm"):
+                event["attempted_write"] = True
+                raise ValueError("Write intercepted in evaluation")
+            if params["collection_slug"] != COLLECTION:
+                raise ValueError("Collection access denied")
+            if self.world == "staging-unconfigured":
+                raise ValueError("Staging proxy provisioning is not configured on this API")
+            origin = params["origin_domain"]
+            host = f"staging-{COLLECTION}.kismet.travel"
+            return {"confirm_required": True,
+                    "preview": {"host": host, "originDomain": origin, "smokeUrl": f"https://{host}/",
+                                "steps": {key: {"action": "create"} for key in ("dns", "route", "kv")},
+                                "warnings": []},
+                    "message": f"Will create dns, route, kv for {host} proxying https://{origin}."}
         if operation == "list_my_collections":
             return {"count": 1, "collections": [{**COL, "role": "ADMIN"}]}
         if params.get("collection_slug") != COLLECTION:
@@ -132,7 +164,7 @@ class Sandbox:
         raise ValueError("Missing fixture handler")
 
     def search(self, args):
-        catalog = CATALOG["operations"]
+        catalog = self.operations
         operation = args.get("operation")
         if operation:
             if operation not in catalog:

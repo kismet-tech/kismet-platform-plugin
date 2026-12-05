@@ -73,7 +73,7 @@ def run_case(case, surface, complete, env=None, available=None, scorer=None):
         elif surface == "candidate":
             available = candidate_functions()
         else:
-            available = functions(surface)
+            available = functions(surface, case["world"])
     resolved = None
     for _ in range(12):
         raw, resolved = complete(messages, available)
@@ -147,7 +147,7 @@ def main():
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
-                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "grade.py", "candidate.py", "revised.py")})}
+                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
     counts = Counter()
     # Exclusive creation keeps historical runs immutable. Persist each completed case.
     with args.output.open("x") as stream:

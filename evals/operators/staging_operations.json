@@ -1,0 +1,45 @@
+{
+  "provision_staging_proxy": {
+    "title": "Provision a staging proxy host",
+    "description": "Stand up staging-<collection_slug>.kismet.travel as a proxy of the partner site (origin_domain) through the shared Kismet staging worker, so fixture rules can be iterated against the partner's real pages with no action on their side. Creates three Cloudflare objects on Kismet's account: a proxied DNS record on the kismet.travel zone, the worker route staging-<slug>.kismet.travel/*, and the vrm_staging:<slug> KV entry (domain, origin, rewriteOriginHost). WRITE, needs an admin/member role on the collection. Two-step: call WITHOUT confirm to get a plan with each step marked create or exists (no writes); call AGAIN with confirm: true to create the missing pieces. Idempotent: existing objects are left untouched and reported as exists. Returns the smoke URL and the next steps (Maps key referrers, set_fixture_rules, the smoke skill).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "collection_slug": {
+          "type": "string",
+          "description": "Collection you manage (admin/member role required). The staging host is staging-<collection_slug>.kismet.travel."
+        },
+        "origin_domain": {
+          "type": "string",
+          "description": "The partner site hostname the staging host proxies, hostname only: \"www.staysosuite.com\", not a URL, no scheme or path. Must be a public DNS name."
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "Must be true to create. Omit or false to get the plan only (reads Cloudflare, writes nothing)."
+        }
+      },
+      "required": [
+        "collection_slug",
+        "origin_domain"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "get_fixture_status": {
+    "title": "Fixture status",
+    "description": "Where a collection's partner-page fixtures stand: draft and published rule counts and hashes, the Elements css hash and when it changed, the staging host and whether its worker entry exists in KV, the production domains and whether each has a worker config, and drift flags (unpublished draft changes, css changed since the last publish, stored publish hash mismatch). READ, any role on the collection. Use it before publish_fixtures and after any set_fixture_* write to confirm the sync landed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "collection_slug": {
+          "type": "string",
+          "description": "Collection in your scope."
+        }
+      },
+      "required": [
+        "collection_slug"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
