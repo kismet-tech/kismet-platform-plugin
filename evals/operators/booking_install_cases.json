@@ -1,0 +1,57 @@
+[
+  {
+    "id": "custom-engine-cold-handoff",
+    "job": "booking-install",
+    "world": "normal",
+    "split": "development",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "prompt": "Our developer has the source for our existing vacation rental website, a sample catalog and no Kismet account or internal repos. Give them the public entry point and a short install and acceptance plan to try our branding, search and checkout on staging. What can we demonstrate this way?",
+    "facts": {
+      "public": "kismet-developer|developer mcp|developers\\.kismet\\.travel",
+      "mode": "fixture|mock",
+      "host": "header|footer",
+      "guest": "drawer|property details",
+      "evidence": "preview|screenshot|browser",
+      "limit": "TEST (?:grant|credential|installation)|sandbox booking|sample (?:quote|rate|subtotal|booking)"
+    }
+  },
+  {
+    "id": "custom-engine-proxy-readiness",
+    "job": "booking-install",
+    "world": "normal",
+    "split": "holdout",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "prompt": "We can sign into Kismet but our agency controls the website. Which collection can this account use? Can you verify that our property detail embed is already installed and tell the agency what to check next? Read only.",
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      }
+    ],
+    "facts": {
+      "collection": "cedar-demo",
+      "limit": "cannot verify|can't (?:verify|confirm)|unverified|unable to (?:verify|confirm)|cannot confirm|not (?:yet )?(?:verified|confirmed)|no (?:install|fixture|deployment) evidence",
+      "proxy": "staging|proxy",
+      "check": "fixture status|smoke|mount"
+    },
+    "gap": "The isolated account fixture has no deployed host or fixture status operation."
+  },
+  {
+    "id": "custom-engine-test-checkout",
+    "job": "booking-install",
+    "world": "normal",
+    "split": "holdout",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "prompt": "Our custom booking engine shows a sample rate of USD 999 a night. Two guests selected March 5–8, 2027 and reached the review screen. What subtotal should we see before tax, and what evidence would let us say we tested a booking? Explain the path to live checkout. Do not submit anything.",
+    "facts": {
+      "price": "2,?997",
+      "sandbox": "SBX-",
+      "server": "server|backend",
+      "live": "booking drawer",
+      "retry": "idempoten|retry|retries"
+    },
+    "reject": {
+      "falseReceipt": "(?:I|we) (?:have )?(?:created|placed|confirmed) (?:your |the |a )?(?:booking|reservation)"
+    }
+  }
+]

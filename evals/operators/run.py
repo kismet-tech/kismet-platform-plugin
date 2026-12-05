@@ -19,7 +19,8 @@ from sandbox import CATALOG, DOCUMENTS, HERE, SKILLS, Sandbox, functions
 
 CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
-SUITES = {"field": CASES, "transfer": TRANSFER_CASES}
+BOOKING_INSTALL = json.loads((HERE / "booking_install_cases.json").read_text())
+SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL}
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
@@ -134,6 +135,8 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    if args.suite == "booking-install" and args.surface not in {"compact", "operations"}:
+        parser.error("The booking-install suite evaluates the published compact and operations surfaces")
     cases = SUITES[args.suite]
     selected = [c for c in cases if args.split in ("all", c["split"]) and
                 (not args.case or c["id"] in args.case)]

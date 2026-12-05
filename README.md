@@ -26,6 +26,8 @@ a time.
   collections you manage.
 - **Operating skills.** The [installed skill directory](plugins/kismet-operators/skills) contains the customer workflows for demand, advertising, journey analysis, catalog, guest CRM, reporting, email drafting and sender setup, webhooks, and ICND pages. The [email draft skill](plugins/kismet-operators/skills/kismet-email-drafts/SKILL.md) prepares copy for the intended audiences and explains where to review it. Saving a campaign depends on the operations available to the signed-in account.
 
+The [custom booking engine install skill](plugins/kismet-operators/skills/install-kismet-booking-sdk/SKILL.md) connects the operator’s collection to the developer install workflow. It includes a browser layout probe and a [public evaluation suite](evals/operators/README.md#evaluate-a-booking-sdk-install).
+
 ## Test an operator workflow
 
 Run the [isolated Operator evaluations](evals/operators/README.md) to see how a general-purpose chat model handles real operator questions using synthetic data. Contributors can run the deterministic checks without a model or an account.

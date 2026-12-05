@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "mode": "fixtures",
+  "ratesExcludeTax": true,
+  "units": [
+    {
+      "id": "cedar-cottage",
+      "name": "Cedar Cottage",
+      "capacity": 4,
+      "location": "Truckee, California",
+      "latitude": 39.33,
+      "longitude": -120.18,
+      "nightlyRate": 999,
+      "firstNight": "2027-03-01",
+      "lastNight": "2027-03-31",
+      "blockedNights": [
+        "2027-03-14"
+      ]
+    },
+    {
+      "id": "pine-lodge",
+      "name": "Pine Lodge",
+      "capacity": 6,
+      "location": "Tahoe City, California",
+      "latitude": 39.17,
+      "longitude": -120.14,
+      "nightlyRate": 999,
+      "firstNight": "2027-03-01",
+      "lastNight": "2027-03-31",
+      "blockedNights": [
+        "2027-03-14"
+      ]
+    }
+  ]
+}

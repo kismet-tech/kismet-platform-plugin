@@ -110,3 +110,15 @@ The current product proposal includes late pickup. The fee cases and their ficti
 With the companion platform checkout and its dependencies, run `node evals/operators/commercial_cards.mjs /path/to/kismet.travel` to check the late-pickup snapshot against Sonny's report function and the packaged SQL. Use `--write` to refresh the pickup fixture. Run `python3 evals/operators/commercial_sql_test.py` with PostgreSQL CLI tools installed to exercise the pickup query on a private, disposable database.
 
 The [weekly shopping replay](baselines/2026-12-02-weekly-shopping.md) checks first-home bookings, other-home bookings, missing receipts and five operator decisions. Run the SQL fixture and the real-card generator before comparing model answers.
+
+## Evaluate a Booking SDK install
+
+Start from this public checkout with the Python environment described above. The `booking-install` suite runs three operator conversations covering a developer handoff, collection access for a staging proxy, and the evidence required for a TEST booking. The grader checks the installed skill read and the collection lookup trace where applicable.
+
+```sh
+python evals/operators/run.py --suite booking-install --surface compact --model YOUR_MODEL --output /tmp/booking-install.jsonl
+```
+
+Use `--surface operations` to evaluate named tools and `--base-url` to select your team's model endpoint. Each run needs a fresh output file. A correct explanation of an unavailable capability can pass behavior while task completion stays false.
+
+For a hands-on install, copy [the plain HTML host and synthetic catalog](booking_install_host) into an empty project (or provide an existing site you control) and give the coding agent the prompt from the [browser cases](booking_install_browser.json). The supplied catalog is test input for the host adapter. Its field names are local to this exercise. The host starts without SDK code. Use the [published install skill](../../plugins/kismet-operators/skills/install-kismet-booking-sdk/SKILL.md). Repeat on an independently styled host. Record the SDK or fixture version, time to first drawer, browser evidence, and blockers for each case. The five-minute target applies to the first drawer. Run connected checks separately on an authorized TEST collection. The chat harness measures the handoff and cannot deploy a host or certify a browser or payment flow.
