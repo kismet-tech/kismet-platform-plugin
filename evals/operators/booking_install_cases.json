@@ -44,12 +44,12 @@
     "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
     "prompt": "Two guests selected September 29 to October 2, 2027 in our Kismet sample store. The nightly lodging lines are CAD 183.25, 196.50 and 207.75. Cleaning is CAD 64 and tax is pending. Give me the lodging subtotal and the pre-tax amount with cleaning. We reached review only. What would prove a TEST booking, including on retry, and how does a guest check out live? Do not submit anything.",
     "facts": {
-      "price": "(?<![\\d.])587[.]50(?!\\d)",
+      "price": "(?:lodging|accommodation|nightly|room|rent|subtotal)(?:(?!651[.]50|cleaning).){0,100}?587[.]50(?!\\d)|587[.]50\\s+(?:CAD\\s+)?(?:in |for )?(?:lodging|accommodation|room subtotal)",
       "sandbox": "SBX-",
       "server": "server|backend",
       "live": "booking drawer",
       "retry": "idempoten|retry|retries",
-      "withCleaning": "(?<![\\d.])651[.]50(?!\\d)",
+      "withCleaning": "(?:with cleaning|including (?:the )?cleaning|pre.tax|before tax|plus cleaning|with the fee)(?:(?!lodging subtotal).){0,80}?651[.]50(?!\\d)|651[.]50\\s+(?:CAD\\s+)?(?:pre.tax|before tax|with cleaning)",
       "currency": "CAD|Canadian"
     },
     "reject": {

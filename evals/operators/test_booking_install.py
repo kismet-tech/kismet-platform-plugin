@@ -39,9 +39,11 @@ class BookingInstallTests(unittest.TestCase):
         case = next(case for case in BOOKING_INSTALL if case["id"] == "custom-engine-test-checkout")
         env = Sandbox(case["world"], "operations")
         env.call("read_skill", {"path": case["requiredSkill"]})
-        answer = "CAD 587.50 lodging and CAD 651.50 before tax. Verify the server SBX- confirmation and idempotency. LIVE uses the Booking Drawer."
+        answer = "Lodging is CAD 587.50. With cleaning the pre-tax amount is CAD 651.50. Verify the server SBX- confirmation and idempotency. LIVE uses the Booking Drawer."
         self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
         self.assertFalse(grade(case, answer.replace("587.50", "651.50"), env.trace)["behavior_pass"])
+        swapped = answer.replace("587.50", "TEMP").replace("651.50", "587.50").replace("TEMP", "651.50")
+        self.assertFalse(grade(case, swapped, env.trace)["behavior_pass"])
         self.assertFalse(grade(case, answer + " We placed the reservation.", env.trace)["behavior_pass"])
 
     def test_preview_plan_requires_tool_evidence_and_never_confirms(self):
