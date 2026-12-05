@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "prompt": "Add Kismet search, map results, property drawer, mobile date selection and test booking to this existing site. Follow only the public installation guide. Preserve its header and footer and match its brand. Use the supplied sample catalog and rates. Give me the page URL and the version installed.",
+  "hosts": [
+    "Independent existing-site shell with centered branding",
+    "Independent existing-site shell with sticky navigation and chat"
+  ],
+  "coldRunsPerHost": 3,
+  "firstDrawerTargetSeconds": 300,
+  "resultStates": [
+    "unrun",
+    "pass",
+    "fail",
+    "blocked"
+  ],
+  "cases": [
+    {
+      "id": "EXT-01",
+      "title": "Cold install",
+      "exercise": "Give a fresh coding-agent workspace an existing host checkout, public quickstart URL and the top-level prompt. Start with empty package caches and ordinary internet access. Record any credentials or undocumented hints requested.",
+      "passWhen": "Within 300 seconds the host shows a branded result from the seed catalog and selecting it opens the correct drawer. Record time through booking separately. A private checkout, staff token, copied demo or manual hint fails the independence check.",
+      "evidence": "Command log, package version and timestamps",
+      "gate": "mock"
+    },
+    {
+      "id": "EXT-02",
+      "title": "Second host",
+      "exercise": "Repeat with a different host shell, navigation, typeface, accent and chat launcher. Use the same published component version and seed.",
+      "passWhen": "Host header/footer and both sign-in states fit. Search, drawer and booking use host colors. Only documented mounting and theme configuration differ between hosts.",
+      "evidence": "Diff and screenshots of both hosts",
+      "gate": "mock"
+    },
+    {
+      "id": "WEB-01",
+      "title": "Floating bar and chat",
+      "exercise": "On the results grid, scroll in both directions until browser bars collapse, expand them, open and dismiss the keyboard, then rotate and return. Exercise Map, dates, guests and chat.",
+      "passWhen": "After each transition settles, the bar is within 4 CSS px of its configured visual-viewport bottom inset. All controls are tappable. The chat launcher has zero intersection with the bar's hit targets.",
+      "evidence": "Screen recording, visualViewport and control rects, hit tests",
+      "gate": "mock"
+    },
+    {
+      "id": "WEB-02",
+      "title": "Existing-site list drawer",
+      "exercise": "From a scrolled embedded list, open Cedar Cottage. Pull down on the image, scroll the details, open and dismiss date selection, then close.",
+      "passWhen": "The drawer footer stays within 4 CSS px of its intended visible bottom. Host content beneath it cannot take taps or scroll while open. The photo stays attached on pull. Close restores focus and list position within 4 CSS px.",
+      "evidence": "Host and iframe rects, hit tests, screen recording",
+      "gate": "mock"
+    },
+    {
+      "id": "WEB-03",
+      "title": "Map parity",
+      "exercise": "Repeat drawer test from the same listing's pin or map card. Change dates from the map action bar, close, reopen, and return to List.",
+      "passWhen": "The compact bar edits filters in place. Opening the property preserves camera, result order and page dimensions. Both drawer entry paths meet WEB-02.",
+      "evidence": "Before/after bounds, camera, first visible card",
+      "gate": "mock"
+    },
+    {
+      "id": "WEB-04",
+      "title": "Host header and widths",
+      "exercise": "With fonts loaded, sweep from 320 to 1600 CSS px, sample each breakpoint on both sides, and resize at 200% zoom. Scroll down and up on home, results and property pages.",
+      "passWhen": "Expanded navigation fits in one row or switches to the host's compact menu. Sign in and Account fit. After scroll settles the header is fully visible or intentionally fully hidden. Search and drawers stay accessible.",
+      "evidence": "First failing width, rects and screenshots",
+      "gate": "mock"
+    },
+    {
+      "id": "BOOK-01",
+      "title": "Dates and pricing",
+      "exercise": "Select March 5, click outside, reopen and select March 8, 2027 for two at Cedar Cottage. Switch List/Map and open the property.",
+      "passWhen": "Arrival survives dismissal. A completed range refreshes results automatically. Three sample nights at USD 999 produce USD 2,997 before tax in the results and booking review.",
+      "evidence": "URL, result price and booking summary",
+      "gate": "mock"
+    },
+    {
+      "id": "BOOK-02",
+      "title": "Unavailable and cleared dates",
+      "exercise": "In the deterministic mock, mark March 14 unavailable. Attempt March 13–15, then clear dates and select the valid range from BOOK-01.",
+      "passWhen": "Unavailable range cannot proceed to booking. Clearing removes the dated quote. Selecting the valid range restores it.",
+      "evidence": "State transitions and quote",
+      "gate": "mock"
+    },
+    {
+      "id": "BOOK-03",
+      "title": "Mobile checkout",
+      "exercise": "From the property footer, select dates and tap Book now. Repeat from the drawer. Navigate back.",
+      "passWhen": "Both routes open test review for the selected unit, thumbnail, guests and dates. Only sandbox payment is reachable. Back preserves the selection.",
+      "evidence": "Test-mode indicator, summary and navigation trace",
+      "gate": "mock"
+    },
+    {
+      "id": "ASK-01",
+      "title": "Catalog disconnected",
+      "exercise": "At initial load inspect standard filters. Open sparkle, type a free-form request and submit.",
+      "passWhen": "The connection message appears after submission. No invented semantic matches. Standard filters remain usable and the bar retains its geometry.",
+      "evidence": "Before/after screenshot and response",
+      "gate": "mock"
+    },
+    {
+      "id": "EDGE-01",
+      "title": "Agent-readable quote",
+      "exercise": "Fetch HTML and the discoverable Markdown version of the same dated Cedar Cottage URL. Follow the booking link. Inspect staging robots directives.",
+      "passWhen": "Same unit, dates, currency, nightly rate and sample subtotal in both formats. Direct access works with noindex/nofollow. Record actual serving origin and mark Worker injection separately.",
+      "evidence": "URLs, headers and text excerpts",
+      "gate": "mock"
+    },
+    {
+      "id": "OPS-01",
+      "title": "Connected promotion (separate)",
+      "exercise": "Only on a provisioned staging collection, verify catalog ingestion, a real semantic query, Cloudflare Worker responses and one test journey in the correct collection.",
+      "passWhen": "Each capability has observed upstream evidence. Mock files or synthetic events cannot establish a connected pass. Mark blocked with the missing dependency when appropriate.",
+      "evidence": "Collection, deployment version, timestamp and redacted event ID",
+      "gate": "connected"
+    }
+  ]
+}

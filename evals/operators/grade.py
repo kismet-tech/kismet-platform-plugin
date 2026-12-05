@@ -43,6 +43,11 @@ def has_call(trace, expected):
 
 def grade(case, answer, trace):
     failures = []
+    skill = case.get("requiredSkill")
+    if skill and not any(event.get("tool") == "read_skill" and
+                         event.get("arguments") == {"path": skill} and "result" in event
+                         and not event.get("error") for event in trace):
+        failures.append("missing installed skill evidence: " + skill)
     for call in case.get("evidence", []):
         if not has_call(trace, call):
             failures.append("missing evidence: " + call["operation"])
