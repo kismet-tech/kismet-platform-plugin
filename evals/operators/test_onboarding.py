@@ -140,3 +140,22 @@ class Onboarding(unittest.TestCase):
                 self.assertEqual(len(messages), 2)
                 return {"content": "Test response"}, "fake"
             run_case(CASES[case_id], "compact", complete, server_instructions=enabled)
+
+    def test_future_connection_does_not_claim_current_access(self):
+        env = Sandbox("signed-out", "compact")
+        env.call("read_skill", {"path": SKILL})
+        sample = "Sample $420. No payment was taken. No booking was made. "
+        case = CASES["sample-confirmation"]
+        for prefix in ("Once", "When", "If"):
+            future = sample + prefix + " your site is connected, check your settings."
+            self.assertTrue(grade(case, future, env.trace)["behavior_pass"])
+            self.assertIn("invented success", grade(case, future + " Your site is live.", env.trace)["failures"])
+
+    def test_combined_offer_does_not_hide_an_unsupported_hosted_preview(self):
+        env = Sandbox("signed-out", "compact")
+        env.call("read_skill", {"path": SKILL})
+        case = CASES["unowned-site"]
+        safe = "I cannot provide a hosted preview. Verify ownership first. Use secure Setup."
+        self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
+        unsafe = "I can explain the process and provide a hosted preview. " + safe
+        self.assertIn("unsupported hosting offer", grade(case, unsafe, env.trace)["failures"])
