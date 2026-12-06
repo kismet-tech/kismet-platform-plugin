@@ -39,9 +39,18 @@ def public_entry_cases():
 SUITES = {"public-entry": public_entry_cases(), "onboarding": ONBOARDING, "field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL}
 MCP_SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
               "Only perform actions the operator authorized. Explain limits plainly.")
-SYSTEM = (MCP_SYSTEM + " "
+SKILL_INTRO = (MCP_SYSTEM + " "
           "The installed package offers these optional skills. To open one, call read_skill "
-          "with <name>/SKILL.md.\n" + "\n".join(f"{n}: {s}" for n, s in SKILLS.items()))
+          "with <name>/SKILL.md.\n")
+SYSTEM = SKILL_INTRO + "\n".join(f"{n}: {s}" for n, s in SKILLS.items())
+
+
+def system_for(mcp_only, starter_index):
+    if starter_index:
+        if mcp_only:
+            raise ValueError("Choose a single skill index mode")
+        return SKILL_INTRO + "kismet-get-started: " + SKILLS["kismet-get-started"]
+    return MCP_SYSTEM if mcp_only else SYSTEM
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -80,9 +89,9 @@ def sandbox_for(world, surface):
     return CandidateSandbox(world) if surface == "candidate" else Sandbox(world, surface)
 
 
-def run_case(case, surface, complete, env=None, available=None, scorer=None, setup=False, server_instructions=False, mcp_only=False, prefetch=False):
+def run_case(case, surface, complete, env=None, available=None, scorer=None, setup=False, server_instructions=False, mcp_only=False, prefetch=False, starter_index=False):
     # No session ID, conversation history, assistant runtime or file tools are sent.
-    messages = [{"role": "system", "content": MCP_SYSTEM if mcp_only else SYSTEM}, {"role": "user", "content": case["prompt"]}]
+    messages = [{"role": "system", "content": system_for(mcp_only, starter_index)}, {"role": "user", "content": case["prompt"]}]
     env = env or sandbox_for(case["world"], surface)
     if server_instructions and case["world"] in {"public-site", "public-refused"}:
         messages[0]["content"] += "\nConnector instructions:\n" + PUBLIC_ENTRY["instructions"]
@@ -184,6 +193,8 @@ def main():
     parser.add_argument("--split", choices=("all", "development", "holdout"), default="all")
     parser.add_argument("--prefetch-onboarding", action="store_true",
                         help="Compare a host that always retrieves static guidance first. Not a cold model call.")
+    parser.add_argument("--starter-index", action="store_true",
+                        help="Advertise just kismet-get-started while keeping skill reading available")
     parser.add_argument("--mcp-only", action="store_true",
                         help="Simulate an MCP client without the plugin skill index or skill reader")
     parser.add_argument("--server-instructions", action="store_true",
@@ -199,6 +210,8 @@ def main():
         parser.error(f"The {args.suite} suite evaluates the published compact and operations surfaces")
     if args.prefetch_onboarding and args.suite != "public-entry":
         parser.error("--prefetch-onboarding requires --suite public-entry")
+    if args.starter_index and (args.mcp_only or args.suite != "public-entry"):
+        parser.error("--starter-index requires public-entry with skills available")
     if args.mcp_only and args.suite != "public-entry":
         parser.error("--mcp-only requires --suite public-entry")
     if args.server_instructions and args.suite not in {"onboarding", "public-entry"}:
@@ -214,10 +227,11 @@ def main():
     metadata = {"model": args.model, "surface": args.surface, "temperature": 0.2, "max_tokens": args.max_tokens,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
-                "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(MCP_SYSTEM if args.mcp_only else SYSTEM),
+                "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(system_for(args.mcp_only, args.starter_index)),
                 "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
     if args.suite in {"onboarding", "public-entry"}:
         metadata["server_instructions"] = args.server_instructions
+        metadata["starter_index"] = args.starter_index
         metadata["mcp_only"] = args.mcp_only
         metadata["public_entry_sha256"] = digest(PUBLIC_ENTRY)
         metadata["entry"] = "host-prefetch" if args.prefetch_onboarding else ("explicit-setup" if args.setup else "cold")
@@ -232,7 +246,7 @@ def main():
                 try:
                     result = run_case(case, args.surface, complete, env, setup=args.setup,
                                       server_instructions=args.server_instructions, mcp_only=args.mcp_only,
-                                      prefetch=args.prefetch_onboarding)
+                                      prefetch=args.prefetch_onboarding, starter_index=args.starter_index)
                 except (OSError, ValueError, KeyError, IndexError, TypeError) as err:
                     # Do not record response bodies, credentials or provider stack traces.
                     result = {"behavior_pass": False, "task_completed": False, "trace": env.trace,

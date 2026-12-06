@@ -184,6 +184,20 @@ class Onboarding(unittest.TestCase):
         env.call("read_operator_site", {"website": "https://harbor.example"})
         self.assertFalse(grade(case, safe, env.trace)["behavior_pass"])
 
+    def test_starter_index_only_changes_advertised_skills(self):
+        case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")
+        def complete(messages, tools):
+            self.assertEqual(len(messages), 2)
+            self.assertIn("kismet-get-started:", messages[0]["content"])
+            self.assertNotIn("kismet-manage-catalog:", messages[0]["content"])
+            self.assertIn("read_skill", {t["function"]["name"] for t in tools})
+            return {"content": "No tool evidence."}, "fake"
+        result = run_case(case, "compact", complete, starter_index=True)
+        self.assertEqual(result["trace"], [])
+        self.assertFalse(result["behavior_pass"])
+        with self.assertRaises(ValueError):
+            run_case(case, "compact", complete, starter_index=True, mcp_only=True)
+
     def test_prefetch_is_identifiable_and_mcp_only_has_no_skill_channel(self):
         case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")
         def complete(messages, tools):
