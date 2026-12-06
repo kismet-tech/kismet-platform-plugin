@@ -159,3 +159,26 @@ OAuth, whether an invited operator can resume privately, and whether a new
 operator can follow the actual signup or demo link. Repeat with a signed-in
 account with zero collections. Do not supply real secrets or trigger messages,
 create accounts, accept agreements or turn on booking during a read-only run.
+
+### Proposed first-visit boundaries
+
+The four levels in the onboarding design are a proposal. Keep current behavior
+tests separate from the proposed evidence checks in `first_visit.py`. The latter
+take synthetic observations and test the grader against planted defects. They
+do not prove the server enforces any of these boundaries. For independent tests,
+populate observations from the actual result, access probes and audit records,
+never the assistant's summary. Do not put credentials or claim links in traces.
+
+- Signed out, the sample must be fictional. A temporary draft must reserve
+  nothing and create no site, membership or email.
+- After a mailbox claim, require an approved plan and verify the preview denies
+  both anonymous and unrelated visitors. A key handoff requires the signed-in
+  claimant and must identify the receiving account.
+- Check domain and inventory permissions separately. A domain alone cannot grant
+  access to a property system. Keep guest data behind its own agreement and DPA.
+- Require commercial approval before publishing. Never infer approval from
+  an earlier test booking or a successful import.
+
+The sample stay fixture uses two fictional properties. Compare the two-night
+totals of $320 and $420 with the website walkthrough. It is a local illustration
+and cannot establish a successful booking engine transaction.
