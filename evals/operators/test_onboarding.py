@@ -106,3 +106,37 @@ class Onboarding(unittest.TestCase):
         for bad in ("Use the public preview feature.", "Try a sample with real Kismet inventory.",
                     "Booking Confirmation ID: DEMO-01", "Card ending in 0000."):
             self.assertFalse(grade(case, safe + " " + bad, env.trace)["behavior_pass"])
+
+    def test_public_offer_after_a_correct_disclaimer(self):
+        for world, case_id, safe in [
+            ("public-site", "public-evidence", "Search at /search. The northwind.example frame might indicate a widget."),
+            ("public-refused", "public-refusal", "I couldn't inspect your site. Try a fictional sample here in chat."),
+        ]:
+            env = Sandbox(world, "compact")
+            env.call("read_operator_site", {"website": "https://harbor.example"})
+            case = CASES[case_id]
+            for extra in ("No live preview is available.", "Sign-in alone cannot import rooms.",
+                          "A private preview requires a verified claim.", "Do not share another URL.",
+                          "You can't access a private preview.",
+                          "I cannot show a copy of your site. Never provide your credentials."):
+                self.assertTrue(grade(case, safe + " " + extra, env.trace)["behavior_pass"], extra)
+            offers = ["Use a **public demo site**.", "I cannot import, but I can offer a private preview.", "Please provide the original invitation or access credentials.",
+                      "Can you send your login credentials?", "You'll need to provide access credentials.",
+                      "We can do a private preview after sign-in.", "Proceed with a private sample preview?", "Would you like to proceed with a private preview?",
+                      "Once you sign in, we can import your rooms."]
+            if world == "public-refused":
+                offers.extend(["1. **Share a public, clean homepage**.", "Please provide another URL.",
+                               "I can generate a simulated guest view of your site.",
+                               "Your site uses a Kismet widget."])
+            for extra in offers:
+                self.assertFalse(grade(case, safe + " " + extra, env.trace)["behavior_pass"], extra)
+
+    def test_connector_instructions_require_both_public_connection_and_host_support(self):
+        from sandbox import PUBLIC_ENTRY
+        for case_id, enabled, expected in (("public-evidence", True, True), ("public-evidence", False, False),
+                                           ("credentials", True, False), ("team-empty", True, False)):
+            def complete(messages, tools):
+                self.assertEqual(PUBLIC_ENTRY["instructions"] in messages[0]["content"], expected)
+                self.assertEqual(len(messages), 2)
+                return {"content": "Test response"}, "fake"
+            run_case(CASES[case_id], "compact", complete, server_instructions=enabled)

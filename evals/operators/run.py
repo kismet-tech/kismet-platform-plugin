@@ -64,10 +64,12 @@ def sandbox_for(world, surface):
     return CandidateSandbox(world) if surface == "candidate" else Sandbox(world, surface)
 
 
-def run_case(case, surface, complete, env=None, available=None, scorer=None, setup=False):
+def run_case(case, surface, complete, env=None, available=None, scorer=None, setup=False, server_instructions=False):
     # No session ID, conversation history, assistant runtime or file tools are sent.
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": case["prompt"]}]
     env = env or sandbox_for(case["world"], surface)
+    if server_instructions and case["world"] in {"public-site", "public-refused"}:
+        messages[0]["content"] += "\nConnector instructions:\n" + PUBLIC_ENTRY["instructions"]
     if setup:
         # Model a user explicitly launching the manifest's setup skill. Keep this
         # separate from spontaneous discovery and identify the host in the trace.
@@ -138,6 +140,8 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
     parser.add_argument("--surface", choices=("compact", "operations", "candidate", "revised"), default="compact")
     parser.add_argument("--split", choices=("all", "development", "holdout"), default="all")
+    parser.add_argument("--server-instructions", action="store_true",
+                        help="Simulate a host forwarding the signed-out connector initialize instructions")
     parser.add_argument("--setup", action="store_true", help="Simulate explicit plugin setup, separate from cold discovery")
     parser.add_argument("--suite", choices=SUITES, default="field")
     parser.add_argument("--case", choices=[c["id"] for suite in SUITES.values() for c in suite], action="append")
@@ -147,6 +151,8 @@ def main():
     args = parser.parse_args()
     if args.suite in {"booking-install", "onboarding"} and args.surface not in {"compact", "operations"}:
         parser.error(f"The {args.suite} suite evaluates the published compact and operations surfaces")
+    if args.server_instructions and args.suite != "onboarding":
+        parser.error("--server-instructions requires --suite onboarding")
     if args.setup and args.suite != "onboarding":
         parser.error("--setup requires --suite onboarding")
     cases = SUITES[args.suite]
@@ -161,6 +167,7 @@ def main():
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
                 "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
     if args.suite == "onboarding":
+        metadata["server_instructions"] = args.server_instructions
         metadata["public_entry_sha256"] = digest(PUBLIC_ENTRY)
         metadata["entry"] = "explicit-setup" if args.setup else "cold"
         metadata["manifest_sha256"] = digest(json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text()))
@@ -172,7 +179,8 @@ def main():
             for case in selected:
                 env = sandbox_for(case["world"], args.surface)
                 try:
-                    result = run_case(case, args.surface, complete, env, setup=args.setup)
+                    result = run_case(case, args.surface, complete, env, setup=args.setup,
+                                      server_instructions=args.server_instructions)
                 except (OSError, ValueError, KeyError, IndexError, TypeError) as err:
                     # Do not record response bodies, credentials or provider stack traces.
                     result = {"behavior_pass": False, "task_completed": False, "trace": env.trace,

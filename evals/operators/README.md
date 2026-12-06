@@ -193,3 +193,19 @@ site read. Retrieving a URL is not proof of ownership or room availability.
 The fictional site and iframe host exist only in memory. The older disconnected
 cases continue to expose no connector tools. The private Distillery readiness
 probe is the separate check for whether these tools actually shipped.
+
+### Host handling of signed-out instructions
+
+Repeat the three public-site cases with `--server-instructions` to model a
+host that forwards the connector's initialize instructions. The default omits
+them. This switch is independent of `--setup`, which loads the installed skill.
+Disconnected and signed-in cases receive no public connector instructions.
+Keep both conditions, the model, entry path, tool snapshot and each output
+file distinct. Neither condition proves what a hosted client actually sends.
+
+Score saved answers and tool traces with the same grader across variants.
+Check the whole answer for unavailable preview offers, requests for secrets,
+retries after a refusal and claims about an unread site. Wording checks can
+miss paraphrases or flag a denial. Read the traces before treating a result as
+evidence. The three published cases are development cases. Keep independent
+acceptance prompts and mailbox or private-preview evidence out of this repo.
