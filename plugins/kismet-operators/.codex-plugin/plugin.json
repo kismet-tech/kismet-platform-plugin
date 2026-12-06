@@ -1,6 +1,6 @@
 {
   "name": "kismet-operators",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
   "author": {
     "name": "Kismet"
@@ -13,6 +13,7 @@
     "analytics",
     "marketing"
   ],
+  "onboardingSkill": "./skills/kismet-get-started/SKILL.md",
   "skills": "./skills/",
   "interface": {
     "displayName": "Kismet for Operators",

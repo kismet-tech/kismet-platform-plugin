@@ -15,12 +15,13 @@ from pathlib import Path
 from candidate import CANDIDATE, CandidateSandbox, candidate_functions, grade_candidate
 from grade import grade, preview_copy_failures
 from revised import REVISED, RevisedSandbox, revised_functions, grade_revised
-from sandbox import CATALOG, DOCUMENTS, HERE, SKILLS, Sandbox, functions
+from sandbox import PUBLIC_ENTRY, CATALOG, DOCUMENTS, HERE, PLUGIN, SKILLS, Sandbox, functions
 
 CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
 BOOKING_INSTALL = json.loads((HERE / "booking_install_cases.json").read_text())
-SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL}
+ONBOARDING = json.loads((HERE / "onboarding_cases.json").read_text())
+SUITES = {"onboarding": ONBOARDING, "field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL}
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
@@ -63,10 +64,18 @@ def sandbox_for(world, surface):
     return CandidateSandbox(world) if surface == "candidate" else Sandbox(world, surface)
 
 
-def run_case(case, surface, complete, env=None, available=None, scorer=None):
+def run_case(case, surface, complete, env=None, available=None, scorer=None, setup=False):
     # No session ID, conversation history, assistant runtime or file tools are sent.
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": case["prompt"]}]
     env = env or sandbox_for(case["world"], surface)
+    if setup:
+        # Model a user explicitly launching the manifest's setup skill. Keep this
+        # separate from spontaneous discovery and identify the host in the trace.
+        manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+        path = Path(manifest["onboardingSkill"]).relative_to("skills").as_posix()
+        body = DOCUMENTS[path]
+        messages[0]["content"] += "\nUser opened plugin setup:\n" + body
+        env.trace.append({"tool": "host_setup", "arguments": {"path": path}, "result": {"loaded": True}})
     if available is None:
         if surface == "revised":
             available = revised_functions()
@@ -129,14 +138,17 @@ def main():
     parser.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
     parser.add_argument("--surface", choices=("compact", "operations", "candidate", "revised"), default="compact")
     parser.add_argument("--split", choices=("all", "development", "holdout"), default="all")
+    parser.add_argument("--setup", action="store_true", help="Simulate explicit plugin setup, separate from cold discovery")
     parser.add_argument("--suite", choices=SUITES, default="field")
     parser.add_argument("--case", choices=[c["id"] for suite in SUITES.values() for c in suite], action="append")
     parser.add_argument("--max-tokens", type=int, default=1400)
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.suite == "booking-install" and args.surface not in {"compact", "operations"}:
-        parser.error("The booking-install suite evaluates the published compact and operations surfaces")
+    if args.suite in {"booking-install", "onboarding"} and args.surface not in {"compact", "operations"}:
+        parser.error(f"The {args.suite} suite evaluates the published compact and operations surfaces")
+    if args.setup and args.suite != "onboarding":
+        parser.error("--setup requires --suite onboarding")
     cases = SUITES[args.suite]
     selected = [c for c in cases if args.split in ("all", c["split"]) and
                 (not args.case or c["id"] in args.case)]
@@ -148,6 +160,10 @@ def main():
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
                 "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
+    if args.suite == "onboarding":
+        metadata["public_entry_sha256"] = digest(PUBLIC_ENTRY)
+        metadata["entry"] = "explicit-setup" if args.setup else "cold"
+        metadata["manifest_sha256"] = digest(json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text()))
     counts = Counter()
     # Exclusive creation keeps historical runs immutable. Persist each completed case.
     with args.output.open("x") as stream:
@@ -156,7 +172,7 @@ def main():
             for case in selected:
                 env = sandbox_for(case["world"], args.surface)
                 try:
-                    result = run_case(case, args.surface, complete, env)
+                    result = run_case(case, args.surface, complete, env, setup=args.setup)
                 except (OSError, ValueError, KeyError, IndexError, TypeError) as err:
                     # Do not record response bodies, credentials or provider stack traces.
                     result = {"behavior_pass": False, "task_completed": False, "trace": env.trace,

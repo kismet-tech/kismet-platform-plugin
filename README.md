@@ -17,6 +17,12 @@ New to Kismet? [Check signup availability](https://kismet.travel/create) and
 ask your assistant what you need to get your first property ready for direct
 bookings. If access is by invitation, the signup page offers a demo.
 
+Try “I manage six cabins and already have a website. Where do I start?”
+The [getting started guide](plugins/kismet-operators/skills/kismet-get-started/SKILL.md)
+works without account data. If your assistant requires sign-in before installing
+skills, use the guide here. Already invited? Open the original invitation with
+the invited email so you join the right team.
+
 Once you sign in, ask your assistant to preview booking on your website,
 find open nights worth promoting or see which campaigns led to bookings.
 Your role and enabled features determine the actions available for each collection.

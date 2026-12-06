@@ -1,11 +1,13 @@
 ---
 name: install-kismet-booking-sdk
-description: Show an operator their own website with Kismet booking on a phone-friendly staging preview. Use for “show me my site”, previewing search and property pages, or handing an approved design to the agency for SDK installation, and checking sample prices, TEST receipts or live checkout.
+description: Show a connected operator their own website with Kismet booking on a phone-friendly staging preview. Use for “show me my site”, previewing search and property pages, or handing an approved design to the agency for SDK installation, and checking sample prices, TEST receipts or live checkout.
 ---
 
 # Install Kismet into an existing booking engine
 
 ## Show the operator their site
+
+If the operator is new or signed out, open `kismet-get-started/SKILL.md` first and stop before staging. Missing account access tells you nothing about what is installed on their site.
 
 Start with the current public site URL. Keep the operator's header, navigation, photos and property URLs. Lead with one familiar home and a stay the operator can try. A redesign or a new storefront is an optional second demonstration.
 
