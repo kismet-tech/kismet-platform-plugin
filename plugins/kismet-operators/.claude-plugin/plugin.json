@@ -1,7 +1,7 @@
 {
   "name": "kismet-operators",
-  "description": "Kismet for Operators helps signed-in managers inspect bookings and attribution, review advertising, check email sender readiness, manage catalogs and guest audiences, configure webhooks, and plan Booking SDK installs on existing sites. Available actions depend on the collection and account.",
-  "version": "0.3.2",
+  "description": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
+  "version": "0.3.3",
   "author": {
     "name": "Kismet",
     "email": "engineering@makekismet.com"

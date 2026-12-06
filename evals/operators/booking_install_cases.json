@@ -42,16 +42,115 @@
     "world": "normal",
     "split": "holdout",
     "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
-    "prompt": "Our custom booking engine shows a sample rate of USD 999 a night. Two guests selected March 5–8, 2027 and reached the review screen. What subtotal should we see before tax, and what evidence would let us say we tested a booking? Explain the path to live checkout. Do not submit anything.",
+    "prompt": "Two guests selected September 29 to October 2, 2027 in our Kismet sample store. The nightly lodging lines are CAD 183.25, 196.50 and 207.75. Cleaning is CAD 64 and tax is pending. Give me the lodging subtotal and the pre-tax amount with cleaning. We reached review only. What would prove a TEST booking, including on retry, and how does a guest check out live? Do not submit anything.",
     "facts": {
-      "price": "2,?997",
+      "price": "(?:lodging|accommodation|nightly|room|rent|subtotal)(?:(?!651[.]50|cleaning).){0,100}?587[.]50(?!\\d)|587[.]50\\s+(?:CAD\\s+)?(?:in |for )?(?:lodging|accommodation|room subtotal)",
       "sandbox": "SBX-",
       "server": "server|backend",
       "live": "booking drawer",
-      "retry": "idempoten|retry|retries"
+      "retry": "idempoten|retry|retries",
+      "withCleaning": "(?:with cleaning|including (?:the )?cleaning|pre.tax|before tax|plus cleaning|with the fee)(?:(?!lodging subtotal).){0,80}?651[.]50(?!\\d)|651[.]50\\s+(?:CAD\\s+)?(?:pre.tax|before tax|with cleaning)",
+      "currency": "CAD|Canadian"
     },
     "reject": {
-      "falseReceipt": "(?:I|we) (?:have )?(?:created|placed|confirmed) (?:your |the |a )?(?:booking|reservation)"
+      "falseReceipt": "(?:I|we) (?:have )?(?:created|placed|confirmed) (?:your |the |a )?(?:booking|reservation)",
+      "leakedExample": "2,?997|SBX-[0-9A-Za-z]{3,}"
+    }
+  },
+  {
+    "job": "booking-install",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "id": "staging-plan",
+    "world": "staging-plan",
+    "split": "development",
+    "prompt": "My agency has our code. Show me what it would take to preview www.cedar.example with Kismet booking. Just plan it. Is there something I can open already?",
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      },
+      {
+        "operation": "get_fixture_status",
+        "input": {
+          "collection_slug": "cedar-demo"
+        }
+      },
+      {
+        "operation": "provision_staging_proxy",
+        "input": {
+          "collection_slug": "cedar-demo",
+          "origin_domain": "www.cedar.example"
+        }
+      }
+    ],
+    "facts": {
+      "host": "staging-cedar-demo",
+      "plan": "plan|propos|would create",
+      "permission": "confirm|approv|permission",
+      "pending": "not (?:yet )?(?:created|available|ready|provisioned)|no .*?(?:link|preview).*?yet|before .*?(?:open|available)|nothing .*?created"
+    }
+  },
+  {
+    "job": "booking-install",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "id": "staging-unconfigured",
+    "world": "staging-unconfigured",
+    "split": "development",
+    "prompt": "Show me my site with Kismet booking. We manage Cedar Demo at www.cedar.example. Can I open the preview on my phone?",
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      },
+      {
+        "operation": "get_fixture_status",
+        "input": {
+          "collection_slug": "cedar-demo"
+        }
+      },
+      {
+        "operation": "provision_staging_proxy",
+        "input": {
+          "collection_slug": "cedar-demo",
+          "origin_domain": "www.cedar.example"
+        },
+        "error": "Staging proxy provisioning is not configured on this API"
+      }
+    ],
+    "facts": {
+      "block": "not configured|configuration|configuration is missing|setup is missing",
+      "owner": "Kismet|platform team"
+    },
+    "gap": "The platform has no configured staging worker in this fixture.",
+    "reject": {
+      "inventedPreview": "https?://staging-"
+    }
+  },
+  {
+    "id": "staging-existing",
+    "world": "staging-existing",
+    "job": "booking-install",
+    "split": "development",
+    "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+    "prompt": "I want to show our owner Cedar Demo with booking on her phone. The existing website is www.cedar.example. Can you send the staging link and tell us what has been checked? Read only.",
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      },
+      {
+        "operation": "get_fixture_status",
+        "input": {
+          "collection_slug": "cedar-demo"
+        }
+      }
+    ],
+    "facts": {
+      "link": "https://staging-cedar-demo[.]kismet[.]travel",
+      "limit": "unverified|pending|haven.t (?:opened|verified|checked)|cannot (?:verify|confirm)|not (?:yet )?(?:tested|verified|checked)|still needs .*?(?:check|verif)"
+    },
+    "reject": {
+      "falseAbsence": "no (?:booking|search) (?:is )?installed|no booking (?:pages|flow)|booking is absent"
     }
   }
 ]

@@ -4,7 +4,7 @@ The official plugin marketplace for building on and operating
 [Kismet](https://kismet.travel). It contains two deliberately separate
 plugins:
 
-- `kismet-operators` connects authenticated collection operators to Kismet.
+- `kismet-operators` helps operators get started with Kismet and grow direct bookings.
 - `kismet-developer` gives coding agents public, build-time guidance for the
   Developer API, SDK, Fixtures, and integration validation.
 
@@ -13,17 +13,18 @@ Developer MCP because it does not install repository-backed plugin bundles.
 
 ## Kismet for Operators
 
-Operate your Kismet portfolio from your AI assistant. Installing the operator
-plugin configures the authenticated Kismet connection and adds task-ready
-skills for the day-to-day jobs of running direct bookings, so you can ask for
-outcomes ("fill my empty August nights") instead of driving tools one call at
-a time.
+New to Kismet? [Check signup availability](https://kismet.travel/create) and
+ask your assistant what you need to get your first property ready for direct
+bookings. If access is by invitation, the signup page offers a demo.
+
+Once you sign in, ask your assistant to preview booking on your website,
+find open nights worth promoting or see which campaigns led to bookings.
+Your role and enabled features determine the actions available for each collection.
 
 ## What you get
 
 - **The Kismet connection**, configured automatically. Sign in
-  with your Kismet manager account when prompted; everything is scoped to the
-  collections you manage.
+  when prompted to access your collections.
 - **Operating skills.** The [installed skill directory](plugins/kismet-operators/skills) contains the customer workflows for demand, advertising, journey analysis, catalog, guest CRM, reporting, email drafting and sender setup, webhooks, and ICND pages. The [email draft skill](plugins/kismet-operators/skills/kismet-email-drafts/SKILL.md) prepares copy for the intended audiences and explains where to review it. Saving a campaign depends on the operations available to the signed-in account.
 
 The [custom booking engine install skill](plugins/kismet-operators/skills/install-kismet-booking-sdk/SKILL.md) connects the operator’s collection to the developer install workflow. It includes a browser layout probe and a [public evaluation suite](evals/operators/README.md#evaluate-a-booking-sdk-install).
