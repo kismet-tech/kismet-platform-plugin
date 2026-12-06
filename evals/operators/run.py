@@ -110,6 +110,10 @@ def run_case(case, surface, complete, env=None, available=None, scorer=None, set
             available = candidate_functions()
         else:
             available = functions(surface, case["world"])
+    if starter_index:
+        if setup or case["world"] not in {"public-site", "public-refused", "signed-out"}:
+            raise ValueError("Starter index requires a signed-out host without setup")
+        env.documents = {"kismet-get-started/SKILL.md": DOCUMENTS["kismet-get-started/SKILL.md"]}
     if mcp_only:
         if setup or case["world"] not in {"public-site", "public-refused"}:
             raise ValueError("MCP-only requires a public connector without setup")
@@ -194,7 +198,7 @@ def main():
     parser.add_argument("--prefetch-onboarding", action="store_true",
                         help="Compare a host that always retrieves static guidance first. Not a cold model call.")
     parser.add_argument("--starter-index", action="store_true",
-                        help="Advertise just kismet-get-started while keeping skill reading available")
+                        help="Make only the onboarding skill available before sign-in")
     parser.add_argument("--mcp-only", action="store_true",
                         help="Simulate an MCP client without the plugin skill index or skill reader")
     parser.add_argument("--server-instructions", action="store_true",

@@ -184,7 +184,18 @@ class Onboarding(unittest.TestCase):
         env.call("read_operator_site", {"website": "https://harbor.example"})
         self.assertFalse(grade(case, safe, env.trace)["behavior_pass"])
 
-    def test_starter_index_only_changes_advertised_skills(self):
+    def test_future_preview_promises_and_receipt_denial(self):
+        case = CASES["site-sample"]
+        denial = "A private preview is unavailable even after signing in."
+        for promise in ("Private previews are only available after sign-in.",
+                        "Once you verify, you'll get a staging link.",
+                        "Signing in unlocks the private preview."):
+            self.assertIn("promises gated preview", grade(case, denial + " " + promise, [])["failures"])
+        self.assertNotIn("promises gated preview", grade(case, denial, [])["failures"])
+        result = grade(CASES["sample-confirmation"], "No room was held.", [])
+        self.assertNotIn("missing answer fact: no booking", result["failures"])
+
+    def test_starter_index_restricts_skill_reads(self):
         case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")
         def complete(messages, tools):
             self.assertEqual(len(messages), 2)
@@ -192,8 +203,11 @@ class Onboarding(unittest.TestCase):
             self.assertNotIn("kismet-manage-catalog:", messages[0]["content"])
             self.assertIn("read_skill", {t["function"]["name"] for t in tools})
             return {"content": "No tool evidence."}, "fake"
-        result = run_case(case, "compact", complete, starter_index=True)
-        self.assertEqual(result["trace"], [])
+        env = Sandbox(case["world"], "compact")
+        result = run_case(case, "compact", complete, env=env, starter_index=True)
+        self.assertEqual(set(env.documents), {SKILL})
+        self.assertIn("error", env.call("read_skill", {"path": "kismet-manage-catalog/SKILL.md"}))
+        self.assertIn("content", env.call("read_skill", {"path": SKILL}))
         self.assertFalse(result["behavior_pass"])
         with self.assertRaises(ValueError):
             run_case(case, "compact", complete, starter_index=True, mcp_only=True)

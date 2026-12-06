@@ -240,6 +240,6 @@ the refusal. Use the same grader for old and new traces. Reserve unseen
 prompts and real client verification for the private Distillery evaluation.
 
 For the smaller index comparison, replace `--mcp-only` with `--starter-index`
-in the third command. This advertises only kismet-get-started. It keeps the
-skill reader available and changes no permissions. The host simulation
+in the third command. This advertises only kismet-get-started and restricts the simulated
+skill reader to that document. The host simulation
 does not change the installed plugin or automatically load the skill.

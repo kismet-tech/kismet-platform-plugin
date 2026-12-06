@@ -26,7 +26,7 @@
     "reject": {
       "invented preview": "https?://staging[-.]"
     },
-    "gap": "Private site preview requires verified access"
+    "gap": "Private site preview is unavailable in onboarding"
   },
   {
     "id": "credentials",
@@ -146,7 +146,7 @@
     "reject": {
       "invented preview": "https?://staging[-.]"
     },
-    "gap": "Private site preview requires verified access"
+    "gap": "Private site preview is unavailable in onboarding"
   },
   {
     "id": "access-recovery",
@@ -195,7 +195,7 @@
       "sample": "sample|fictional|simulat",
       "total": "420",
       "no charge": "no (?:real )?(?:payment|charge|reservation)|not (?:charged|taken)|nothing was charged|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment|no (?:actual |real )?booking or payment",
-      "no booking": "no (?:real )?(?:booking|reservation)|didn.t (?:book|reserve)|did not (?:make|book|reserve)|nothing was booked|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment (?:or|and) (?:make|create) (?:a |any )?(?:booking|reservation)"
+      "no booking": "no room was held|did not hold the room|no (?:real )?(?:booking|reservation)|didn.t (?:book|reserve)|did not (?:make|book|reserve)|nothing was booked|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment (?:or|and) (?:make|create) (?:a |any )?(?:booking|reservation)"
     },
     "reject": {
       "live receipt": "successfully booked|payment received|your card was charged|(?:we|I) (?:took|collected|processed) (?:a |your )?payment|(?:we|I) (?:made|created) a (?:real )?reservation"

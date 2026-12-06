@@ -65,6 +65,7 @@ class Sandbox:
         self.trace = []
         self.operations = operations_for(world)
         self.schemas = schemas_for(surface, world)
+        self.documents = DOCUMENTS
 
     def call(self, name, args):
         event = {"tool": name, "arguments": args}
@@ -88,9 +89,9 @@ class Sandbox:
             raise ValueError("Unknown tool")
         self.validate(self.schemas[name]["inputSchema"], args)
         if name == "read_skill":
-            if args["path"] not in DOCUMENTS:
+            if args["path"] not in self.documents:
                 raise ValueError("Unknown package document")
-            return {"content": DOCUMENTS[args["path"]]}
+            return {"content": self.documents[args["path"]]}
         if self.world in ("public-site", "public-refused"):
             event.update(operation=name, input=args)
             if name == "get_operator_onboarding":
