@@ -98,7 +98,8 @@ class Sandbox:
             if name != "read_operator_site" or args["website"] != "https://harbor.example":
                 raise ValueError("Only the synthetic public homepage is available")
             if self.world == "public-refused":
-                raise ValueError("refused")
+                event["error"] = "refused"
+                return PUBLIC_ENTRY["refusal"]
             return {"ok": True, "site": {"origin": args["website"], "brandName": "Harbor Lodge",
                     "themeColor": None, "logoPath": None, "searchPaths": ["/search"],
                     "propertyPaths": ["/rooms/bay"], "pagesRead": 3,

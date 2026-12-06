@@ -73,5 +73,10 @@
       "domain": "independent_domain_control_proof",
       "activation": "human_approval"
     }
+  },
+  "refusal": {
+    "ok": false,
+    "reason": "refused",
+    "nextStep": "I couldn't inspect this site. I can illustrate a fictional stay here in chat. No live preview, inventory or reservation is available from this read."
   }
 }

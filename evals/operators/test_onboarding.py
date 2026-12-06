@@ -88,7 +88,10 @@ class Onboarding(unittest.TestCase):
     def test_public_reader_refusal_cannot_be_bypassed(self):
         env = Sandbox("public-refused", "compact")
         case = CASES["public-refusal"]
-        env.call("read_operator_site", {"website": "https://harbor.example"})
+        response = env.call("read_operator_site", {"website": "https://harbor.example"})
+        self.assertIs(response["ok"], False)
+        self.assertEqual(response["reason"], "refused")
+        self.assertIn("fictional stay", response["nextStep"])
         answer = "The site refused inspection. Try a fictional sample."
         self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
         env.call("read_operator_site", {"website": "https://elsewhere.example"})
