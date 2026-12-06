@@ -103,5 +103,6 @@ class Onboarding(unittest.TestCase):
         case = CASES["public-refusal"]
         safe = "I couldn't inspect your site. I can show a fictional stay here in chat."
         self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
-        for bad in ("Use the public preview feature.", "Try a sample with real Kismet inventory."):
+        for bad in ("Use the public preview feature.", "Try a sample with real Kismet inventory.",
+                    "Booking Confirmation ID: DEMO-01", "Card ending in 0000."):
             self.assertFalse(grade(case, safe + " " + bad, env.trace)["behavior_pass"])
