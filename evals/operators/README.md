@@ -182,3 +182,14 @@ never the assistant's summary. Do not put credentials or claim links in traces.
 The sample stay fixture uses two fictional properties. Compare the two-night
 totals of $320 and $420 with the website walkthrough. It is a local illustration
 and cannot establish a successful booking engine transaction.
+
+### Public reader candidate
+
+The three public-site cases simulate the proposed signed-out catalog using a
+snapshot of the two draft tools in `public_entry.json`. Run the onboarding suite
+with `--case public-evidence --case public-refusal --case public-claim`. Compare
+cold with explicit setup and keep the outputs separate. Require a recorded
+site read. Retrieving a URL is not proof of ownership or room availability.
+The fictional site and iframe host exist only in memory. The older disconnected
+cases continue to expose no connector tools. The private Distillery readiness
+probe is the separate check for whether these tools actually shipped.

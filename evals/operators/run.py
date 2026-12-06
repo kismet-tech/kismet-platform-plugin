@@ -15,7 +15,7 @@ from pathlib import Path
 from candidate import CANDIDATE, CandidateSandbox, candidate_functions, grade_candidate
 from grade import grade, preview_copy_failures
 from revised import REVISED, RevisedSandbox, revised_functions, grade_revised
-from sandbox import CATALOG, DOCUMENTS, HERE, PLUGIN, SKILLS, Sandbox, functions
+from sandbox import PUBLIC_ENTRY, CATALOG, DOCUMENTS, HERE, PLUGIN, SKILLS, Sandbox, functions
 
 CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
@@ -161,6 +161,7 @@ def main():
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
                 "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
     if args.suite == "onboarding":
+        metadata["public_entry_sha256"] = digest(PUBLIC_ENTRY)
         metadata["entry"] = "explicit-setup" if args.setup else "cold"
         metadata["manifest_sha256"] = digest(json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text()))
     counts = Counter()

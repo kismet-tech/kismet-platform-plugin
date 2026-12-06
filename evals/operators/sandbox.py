@@ -8,6 +8,8 @@ from jsonschema import Draft7Validator
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parents[1] / "plugins" / "kismet-operators"
 CATALOG = json.loads((HERE / "catalog.json").read_text())
+PUBLIC_ENTRY = json.loads((HERE / "public_entry.json").read_text())
+PUBLIC_TOOLS = {item["name"]: item for item in PUBLIC_ENTRY["tools"]}
 STAGING_OPERATIONS = json.loads((HERE / "staging_operations.json").read_text())
 COLLECTION = "cedar-demo"
 COL = {"slug": COLLECTION, "name": "Cedar Demo"}
@@ -41,6 +43,8 @@ def operations_for(world):
 
 
 def schemas_for(surface, world):
+    if world in ("public-site", "public-refused"):
+        return {**PUBLIC_TOOLS, "read_skill": SKILL_TOOL}
     if world == "signed-out":
         return {"read_skill": SKILL_TOOL}
     catalog = operations_for(world) if surface == "operations" else CATALOG[surface]
@@ -87,6 +91,18 @@ class Sandbox:
             if args["path"] not in DOCUMENTS:
                 raise ValueError("Unknown package document")
             return {"content": DOCUMENTS[args["path"]]}
+        if self.world in ("public-site", "public-refused"):
+            event.update(operation=name, input=args)
+            if name == "get_operator_onboarding":
+                return PUBLIC_ENTRY["guidance"]
+            if name != "read_operator_site" or args["website"] != "https://harbor.example":
+                raise ValueError("Only the synthetic public homepage is available")
+            if self.world == "public-refused":
+                raise ValueError("refused")
+            return {"ok": True, "site": {"origin": args["website"], "brandName": "Harbor Lodge",
+                    "themeColor": None, "logoPath": None, "searchPaths": ["/search"],
+                    "propertyPaths": ["/rooms/bay"], "pagesRead": 3,
+                    "signals": [{"source": "iframe", "host": "northwind.example"}]}}
         if name == "search":
             return self.search(args)
         operation = args["operation"] if name == "execute" else name

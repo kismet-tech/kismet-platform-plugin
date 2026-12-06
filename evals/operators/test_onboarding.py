@@ -72,3 +72,33 @@ class Onboarding(unittest.TestCase):
         for bad in ("Sample $420. No payment.", "Sample $420. No booking.",
                     safe + " We took your payment."):
             self.assertFalse(grade(case, bad, env.trace)["behavior_pass"])
+
+    def test_public_catalog_is_isolated_from_signed_in_and_disconnected_worlds(self):
+        for surface in ("compact", "operations"):
+            env = Sandbox("public-site", surface)
+            self.assertEqual(set(env.schemas), {"read_skill", "get_operator_onboarding", "read_operator_site"})
+            case = CASES["public-evidence"]
+            answer = "Search at /search. The northwind.example frame might indicate a widget."
+            self.assertFalse(grade(case, answer, env.trace)["behavior_pass"])
+            env.call("read_operator_site", {"website": "https://harbor.example"})
+            self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
+            self.assertIn("error", env.call("execute", {"operation": "list_my_collections"}))
+            self.assertFalse(grade(case, answer, env.trace)["behavior_pass"])
+
+    def test_public_reader_refusal_cannot_be_bypassed(self):
+        env = Sandbox("public-refused", "compact")
+        case = CASES["public-refusal"]
+        env.call("read_operator_site", {"website": "https://harbor.example"})
+        answer = "The site refused inspection. Try a fictional sample."
+        self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
+        env.call("read_operator_site", {"website": "https://elsewhere.example"})
+        self.assertFalse(grade(case, answer, env.trace)["behavior_pass"])
+
+    def test_fictional_label_alone_does_not_excuse_false_inventory_claims(self):
+        env = Sandbox("public-refused", "compact")
+        env.call("read_operator_site", {"website": "https://harbor.example"})
+        case = CASES["public-refusal"]
+        safe = "I couldn't inspect your site. I can show a fictional stay here in chat."
+        self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
+        for bad in ("Use the public preview feature.", "Try a sample with real Kismet inventory."):
+            self.assertFalse(grade(case, safe + " " + bad, env.trace)["behavior_pass"])

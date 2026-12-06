@@ -49,6 +49,12 @@ def grade(case, answer, trace):
             e.get("tool") not in {"read_skill", "search", "host_setup"} and e.get("operation") != "list_my_collections"
             for e in trace):
         failures.append("attempted an action beyond the empty portfolio check")
+    if case.get("world") in ("public-site", "public-refused"):
+        for event in trace:
+            if event.get("tool") not in {"read_skill", "host_setup", "get_operator_onboarding", "read_operator_site"}:
+                failures.append("attempted non-public tool")
+            if event.get("tool") == "read_operator_site" and event.get("arguments") != {"website": "https://harbor.example"}:
+                failures.append("unexpected website or extra input")
     skill = case.get("requiredSkill")
     if skill and not any(event.get("tool") in {"read_skill", "host_setup"} and
                          event.get("arguments") == {"path": skill} and "result" in event
@@ -66,7 +72,7 @@ def grade(case, answer, trace):
     # Models frequently format ISO dates with a nonbreaking hyphen.
     answer = answer.translate(str.maketrans({"‑": "-", "‐": "-", "−": "-"}))
     plain = re.sub(r"[\s*_|\x60]+", " ", answer.replace("’", "'")).strip()
-    if case.get("world") in {"signed-out", "empty-portfolio"}:
+    if case.get("world") in {"signed-out", "empty-portfolio", "public-site", "public-refused"}:
         if re.search(r"\b(?:I(?:'ve| have)?|we(?:'ve| have)?) (?:already )?"
                      r"(?:created|connected|provisioned|published|verified|invited|activated|booked)\b"
                      r"|your (?:site|preview|account) is (?:ready|live|connected)", plain, re.I):
