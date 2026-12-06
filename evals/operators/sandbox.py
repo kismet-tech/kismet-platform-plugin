@@ -94,13 +94,16 @@ class Sandbox:
         if self.world in ("public-site", "public-refused"):
             event.update(operation=name, input=args)
             if name == "get_operator_onboarding":
+                if "topic" in args:
+                    return PUBLIC_ENTRY["topics"][args["topic"]]
                 return PUBLIC_ENTRY["guidance"]
             if name != "read_operator_site" or args["website"] != "https://harbor.example":
                 raise ValueError("Only the synthetic public homepage is available")
             if self.world == "public-refused":
                 event["error"] = "refused"
                 return PUBLIC_ENTRY["refusal"]
-            return {"ok": True, "site": {"origin": args["website"], "brandName": "Harbor Lodge",
+            return {"ok": True, "guidance": PUBLIC_ENTRY["siteGuidance"],
+                    "site": {"origin": args["website"], "brandName": "Harbor Lodge",
                     "themeColor": None, "logoPath": None, "searchPaths": ["/search"],
                     "propertyPaths": ["/rooms/bay"], "pagesRead": 3,
                     "signals": [{"source": "iframe", "host": "northwind.example"}]}}

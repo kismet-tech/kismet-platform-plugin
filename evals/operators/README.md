@@ -209,3 +209,32 @@ retries after a refusal and claims about an unread site. Wording checks can
 miss paraphrases or flag a denial. Read the traces before treating a result as
 evidence. The three published cases are development cases. Keep independent
 acceptance prompts and mailbox or private-preview evidence out of this repo.
+
+### Cold discovery through the signed-out MCP
+
+Run the seven published first-visit prompts against the simulated connector.
+Use a new file for each run and keep the model, prompts and budgets fixed.
+
+```sh
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --output /tmp/plugin.jsonl
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --server-instructions --output /tmp/plugin-init.jsonl
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --server-instructions --mcp-only --output /tmp/mcp-init.jsonl
+```
+
+The first two runs advertise installed skills. MCP-only removes the index
+and skill reader. No run preloads a skill. For an assisted control add
+`--prefetch-onboarding` to a separate run. Its host call is labeled
+`host_prefetch` and must be excluded from spontaneous discovery rates.
+
+Four questions require a successful signed-out onboarding response. Check
+`guidance_source` and `answer_checks_pass` separately to see when the answer
+passed other checks without retrieving guidance. Three site questions
+require a matching reader trace, including an expected refusal. Review all
+answers for unsupported follow-up offers. A correct call alone cannot pass.
+The disconnected cases remain in the original onboarding suite.
+
+Refresh public_entry.json from the disabled-by-default route in an isolated
+test with a fictional reader. Include initialize instructions, tools/list,
+the empty and per-topic onboarding replies, successful read guidance and
+the refusal. Use the same grader for old and new traces. Reserve unseen
+prompts and real client verification for the private Distillery evaluation.

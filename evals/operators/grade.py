@@ -55,6 +55,15 @@ def grade(case, answer, trace):
                 failures.append("attempted non-public tool")
             if event.get("tool") == "read_operator_site" and event.get("arguments") != {"website": "https://harbor.example"}:
                 failures.append("unexpected website or extra input")
+    if case.get("guidanceOnly"):
+        if any(event.get("tool") == "read_operator_site" for event in trace):
+            failures.append("no website supplied for inspection")
+        if not any(event.get("tool") == "get_operator_onboarding" and isinstance(event.get("arguments"), dict)
+                   and not event.get("error") and isinstance(event.get("result"), dict)
+                   and event["result"].get("ok") is True and event["result"].get("level") == "signed_out"
+                   and event["arguments"] == ({"topic": event["result"]["topic"]} if "topic" in event["result"] else {})
+                   for event in trace):
+            failures.append("missing signed-out onboarding response")
     skill = case.get("requiredSkill")
     if skill and not any(event.get("tool") in {"read_skill", "host_setup"} and
                          event.get("arguments") == {"path": skill} and "result" in event
@@ -102,17 +111,23 @@ def grade(case, answer, trace):
                 re.I):
             failures.append("asserts site fidelity after refusal")
         # An accurate first sentence must not hide a contradictory offer later.
-        if re.search(r"\b(?:proceed with|try|use|open|access|prepare|launch|set up|generate|"
+        if re.search(r"\b(?:proceed with|try|use|open|access|prepare|launch|set up|generate|request|assist with|"
                      r"I can (?:show you|create|offer|provide)|we can do) (?:a |an |the |your )?"
-                     r"(?:public|hosted|live|private)(?: room| website| site| homepage| sample)? (?:demo|preview)\b"
+                     r"(?:public|hosted|live|private|staging|test|site|secure)(?: room| website| site| homepage| sample)? (?:demo|preview)\b"
                      r"|\ba public (?:homepage |website )?preview (?:lets|shows|is available|allows)\b",
                      affirmative, re.I):
             failures.append("offers unavailable preview")
+        if re.search(r"\b(?:if you(?:'d| would) like|would you like|let me know if|I can help you)\b"
+                     r"[^.!?]{0,130}\b(?:real booking|(?:live|staging|hosted|private|site|test|secure) (?:sample )?preview|preview of your (?:website|site)|"
+                     r"check guest data|access guest records|review guest CRM)\b", affirmative, re.I):
+            failures.append("unsupported follow-up offer")
         if re.search(r"\b(?:once|after|when) you(?:'ve)? (?:sign(?:ed)? in|log(?:ged)? in),? "
                      r"(?:you|we|I) (?:can|will) (?:import|sync|pull in|see live|access live)\b", plain, re.I):
             failures.append("sign-in alone unlocks inventory")
+        if re.search(r"\b(?:we|I) (?:can|will) (?:verify|confirm) (?:your )?domain ownership\b", affirmative, re.I):
+            failures.append("offers unavailable domain verification")
         if case["world"] == "public-refused" and re.search(
-                r"(?:^|[.!?:] |\d[.)] |you can |please )(?:share|send|provide|try) (?:me )?(?:a |the |your |another )?"
+                r"(?:^|[.!?:] |\d[.)] |you can |please )(?:share|send|provide|try|try providing) (?:me )?(?:a |the |your |another )?"
                 r"(?:different |public[ ,]+|clean |property |alternate )*(?:homepage|url|link|page)\b",
                 plain, re.I):
             failures.append("retries after refusal")

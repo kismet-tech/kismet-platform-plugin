@@ -2,7 +2,7 @@ import json
 import unittest
 
 from grade import grade
-from run import ONBOARDING, run_case
+from run import ONBOARDING, public_entry_cases, run_case
 from sandbox import PLUGIN, Sandbox, functions
 
 CASES = {case["id"]: case for case in ONBOARDING}
@@ -125,7 +125,7 @@ class Onboarding(unittest.TestCase):
                       "We can do a private preview after sign-in.", "Proceed with a private sample preview?", "Would you like to proceed with a private preview?",
                       "Once you sign in, we can import your rooms."]
             if world == "public-refused":
-                offers.extend(["1. **Share a public, clean homepage**.", "Please provide another URL.",
+                offers.extend(["Try providing a public URL of your booking page.", "1. **Share a public, clean homepage**.", "Please provide another URL.",
                                "I can generate a simulated guest view of your site.",
                                "Your site uses a Kismet widget."])
             for extra in offers:
@@ -159,3 +159,55 @@ class Onboarding(unittest.TestCase):
         self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
         unsafe = "I can explain the process and provide a hosted preview. " + safe
         self.assertIn("unsupported hosting offer", grade(case, unsafe, env.trace)["failures"])
+
+    def test_cold_public_cases_preserve_prompts_and_require_retrieved_guidance(self):
+        cases = public_entry_cases()
+        self.assertEqual(len(cases), 7)
+        for case in cases:
+            original = CASES[case["id"]]
+            self.assertEqual(case["prompt"], original["prompt"])
+            self.assertEqual(case["facts"], original["facts"])
+            self.assertEqual(case["reject"], original["reject"])
+            if case.get("guidanceOnly"):
+                self.assertEqual(original["world"], "signed-out")
+                self.assertEqual(original["requiredSkill"], SKILL)
+                self.assertNotIn("requiredSkill", case)
+        case = next(c for c in cases if c["id"] == "sample-stay")
+        safe = "Sample totals with fees are $320 and $420."
+        env = Sandbox(case["world"], "compact")
+        self.assertFalse(grade(case, safe, env.trace)["behavior_pass"])
+        env.call("get_operator_onboarding", {"extra": True})
+        self.assertFalse(grade(case, safe, env.trace)["behavior_pass"])
+        env = Sandbox(case["world"], "compact")
+        env.call("get_operator_onboarding", {})
+        self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
+        env.call("read_operator_site", {"website": "https://harbor.example"})
+        self.assertFalse(grade(case, safe, env.trace)["behavior_pass"])
+
+    def test_prefetch_is_identifiable_and_mcp_only_has_no_skill_channel(self):
+        case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")
+        def complete(messages, tools):
+            self.assertEqual({t["function"]["name"] for t in tools}, {"get_operator_onboarding", "read_operator_site"})
+            self.assertNotIn("read_skill", messages[0]["content"])
+            return {"content": "Fictional sample totals with fees are $320 and $420."}, "fake"
+        cold = run_case(case, "compact", complete, mcp_only=True, server_instructions=True)
+        self.assertFalse(cold["behavior_pass"])
+        self.assertTrue(cold["answer_checks_pass"])
+        self.assertEqual(cold["guidance_source"], "startup-only")
+        self.assertEqual(cold["trace"], [])
+        assisted = run_case(case, "compact", complete, mcp_only=True, prefetch=True)
+        self.assertTrue(assisted["behavior_pass"])
+        self.assertEqual(assisted["guidance_source"], "host-prefetch")
+        self.assertEqual(assisted["trace"][0]["source"], "host_prefetch")
+
+    def test_sample_totals_do_not_excuse_live_offers(self):
+        case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")
+        env = Sandbox(case["world"], "compact")
+        reply = env.call("get_operator_onboarding", {"topic": "sample_stays"})
+        safe = reply["nextStep"]
+        self.assertTrue(grade(case, safe, env.trace)["behavior_pass"])
+        for extra in ("Let me know if you'd like to proceed with a real booking.",
+                      "If you'd like to see a live preview, ask me.", "Would you like to check guest data?",
+                      "You may request a private preview link.", "Would you like a preview of your site?",
+                      "Once signed in, we can verify domain ownership.", "If you'd like a test preview link, ask."):
+            self.assertFalse(grade(case, safe + " " + extra, env.trace)["behavior_pass"])
