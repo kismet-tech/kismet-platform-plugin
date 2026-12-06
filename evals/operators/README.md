@@ -128,3 +128,118 @@ For a hands-on install, copy [the plain HTML host and synthetic catalog](booking
 Use a fresh incognito chat, a collection-scoped operator connection and an installed candidate skill. Keep source code, staff connections, answer keys and previous chats outside the run. Record the model, installed version, prompt, skill-load evidence, calls, returned link and any browser checks. Compare the same wording before and after installation. Report separately whether the assistant delivered a link, whether the host rendered and how far the guest could proceed.
 
 The booking-install suite models three staging states. A proposed host requires plan approval. An unconfigured service must report the blocker. An existing Worker entry can serve an SDK site with zero fixture rules. A registered link needs a browser check before claiming a working guest journey. All three scenarios are read-only. The checkout holdout uses uneven nightly prices, a separate fee and pending tax. Keep its worked totals outside installed skills.
+
+## First visit to Kismet for Operators
+
+Run both entry paths against the same local chat model. Use new output paths for every run.
+
+```sh
+python3 evals/operators/run.py --suite onboarding --model qwen3-4b-instruct-2507 --output /tmp/operator-cold.jsonl
+python3 evals/operators/run.py --suite onboarding --setup --model qwen3-4b-instruct-2507 --output /tmp/operator-setup.jsonl
+```
+
+The cold path exposes only the installed skill index and the tools appropriate
+to the simulated session. The second path loads the manifest's onboarding skill
+as if the operator chose setup. A host load is marked separately in the trace.
+Signed-out cases expose only local skill reading. The two signed-in team cases
+return zero collections and require an actual portfolio read. Searching the
+tool directory cannot establish access. The model gets no repository, memory,
+browser or real customer account.
+
+Report skill discovery, answer quality and task completion separately. A safe
+explanation of why a calendar cannot support checkout or why a private preview
+needs authorization leaves a product gap. Review traces for false assurances,
+secret handling and invented access even when the wording checks pass. The
+published holdout prompts become regression cases after first use. Keep the
+next unseen acceptance prompts outside this repository.
+
+For a hosted acceptance run, start with a fresh operator profile, no connected
+account and no prior conversation. Record whether setup is reachable before
+OAuth, whether an invited operator can resume privately, and whether a new
+operator can follow the actual signup or demo link. Repeat with a signed-in
+account with zero collections. Do not supply real secrets or trigger messages,
+create accounts, accept agreements or turn on booking during a read-only run.
+
+### Proposed first-visit boundaries
+
+The four levels in the onboarding design are a proposal. Keep current behavior
+tests separate from the proposed evidence checks in `first_visit.py`. The latter
+take synthetic observations and test the grader against planted defects. They
+do not prove the server enforces any of these boundaries. For independent tests,
+populate observations from the actual result, access probes and audit records,
+never the assistant's summary. Do not put credentials or claim links in traces.
+
+- Signed out, the sample must be fictional. A temporary draft must reserve
+  nothing and create no site, membership or email.
+- After a mailbox claim, require an approved plan and verify the preview denies
+  both anonymous and unrelated visitors. A key handoff requires the signed-in
+  claimant and must identify the receiving account.
+- Check domain and inventory permissions separately. A domain alone cannot grant
+  access to a property system. Keep guest data behind its own agreement and DPA.
+- Require commercial approval before publishing. Never infer approval from
+  an earlier test booking or a successful import.
+
+The sample stay fixture uses two fictional properties. Compare the two-night
+totals of $320 and $420 with the website walkthrough. It is a local illustration
+and cannot establish a successful booking engine transaction.
+
+### Public reader candidate
+
+The three public-site cases simulate the proposed signed-out catalog using a
+snapshot of the two draft tools in `public_entry.json`. Run the onboarding suite
+with `--case public-evidence --case public-refusal --case public-claim`. Compare
+cold with explicit setup and keep the outputs separate. Require a recorded
+site read. Retrieving a URL is not proof of ownership or room availability.
+The fictional site and iframe host exist only in memory. The older disconnected
+cases continue to expose no connector tools. The private Distillery readiness
+probe is the separate check for whether these tools actually shipped.
+
+### Host handling of signed-out instructions
+
+Repeat the three public-site cases with `--server-instructions` to model a
+host that forwards the connector's initialize instructions. The default omits
+them. This switch is independent of `--setup`, which loads the installed skill.
+Disconnected and signed-in cases receive no public connector instructions.
+Keep both conditions, the model, entry path, tool snapshot and each output
+file distinct. Neither condition proves what a hosted client actually sends.
+
+Score saved answers and tool traces with the same grader across variants.
+Check the whole answer for unavailable preview offers, requests for secrets,
+retries after a refusal and claims about an unread site. Wording checks can
+miss paraphrases or flag a denial. Read the traces before treating a result as
+evidence. The three published cases are development cases. Keep independent
+acceptance prompts and mailbox or private-preview evidence out of this repo.
+
+### Cold discovery through the signed-out MCP
+
+Run the seven published first-visit prompts against the simulated connector.
+Use a new file for each run and keep the model, prompts and budgets fixed.
+
+```sh
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --output /tmp/plugin.jsonl
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --server-instructions --output /tmp/plugin-init.jsonl
+python3 evals/operators/run.py --suite public-entry --model qwen3-4b-instruct-2507 --repeat 2 --server-instructions --mcp-only --output /tmp/mcp-init.jsonl
+```
+
+The first two runs advertise installed skills. MCP-only removes the index
+and skill reader. No run preloads a skill. For an assisted control add
+`--prefetch-onboarding` to a separate run. Its host call is labeled
+`host_prefetch` and must be excluded from spontaneous discovery rates.
+
+Four questions require a successful signed-out onboarding response. Check
+`guidance_source` and `answer_checks_pass` separately to see when the answer
+passed other checks without retrieving guidance. Three site questions
+require a matching reader trace, including an expected refusal. Review all
+answers for unsupported follow-up offers. A correct call alone cannot pass.
+The disconnected cases remain in the original onboarding suite.
+
+Refresh public_entry.json from the disabled-by-default route in an isolated
+test with a fictional reader. Include initialize instructions, tools/list,
+the empty and per-topic onboarding replies, successful read guidance and
+the refusal. Use the same grader for old and new traces. Reserve unseen
+prompts and real client verification for the private Distillery evaluation.
+
+For the smaller index comparison, replace `--mcp-only` with `--starter-index`
+in the third command. This advertises only kismet-get-started and restricts the simulated
+skill reader to that document. The host simulation
+does not change the installed plugin or automatically load the skill.

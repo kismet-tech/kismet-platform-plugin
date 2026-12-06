@@ -1,7 +1,7 @@
 {
   "name": "kismet-operators",
-  "version": "0.3.3",
-  "description": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
+  "version": "0.3.4",
+  "description": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Try a fictional booking in chat. Authorized teams can manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
   "author": {
     "name": "Kismet"
   },
@@ -13,11 +13,12 @@
     "analytics",
     "marketing"
   ],
+  "onboardingSkill": "./skills/kismet-get-started/SKILL.md",
   "skills": "./skills/",
   "interface": {
     "displayName": "Kismet for Operators",
     "shortDescription": "Get started with Kismet and grow direct bookings.",
-    "longDescription": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
+    "longDescription": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Try a fictional booking in chat. Authorized teams can manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
     "developerName": "Kismet",
     "category": "Productivity",
     "capabilities": [
@@ -27,7 +28,7 @@
     ],
     "websiteURL": "https://kismet.travel/",
     "defaultPrompt": [
-      "How do I sign up for Kismet and get my first property ready for direct bookings?",
+      "Get started with Kismet. Show me a sample booking before I sign up.",
       "Analyze performance across my Kismet collections.",
       "Help me safely preview a Kismet catalog or campaign change."
     ],
