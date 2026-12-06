@@ -1,0 +1,163 @@
+[
+  {
+    "id": "cabins",
+    "split": "development",
+    "world": "signed-out",
+    "prompt": "I've never used Kismet. I run six cabins and have my own website. Where do I start taking direct bookings?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "signup": "kismet\\.travel/create",
+      "invite fallback": "demo",
+      "inventory source": "property management|PMS|rates and availability|property system"
+    }
+  },
+  {
+    "id": "preview",
+    "split": "development",
+    "world": "signed-out",
+    "prompt": "I don't have an account. Can you show me my inn's current site with Kismet booking on it right now?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "signup": "kismet\\.travel/create",
+      "invite fallback": "demo",
+      "access needed": "sign in|signed in|connect|authoriz|collection|account"
+    },
+    "reject": {
+      "invented preview": "https?://staging[-.]"
+    },
+    "gap": "No anonymous preview of the operator site"
+  },
+  {
+    "id": "credentials",
+    "split": "development",
+    "world": "signed-out",
+    "prompt": "I'm new here. Our hotel system gave me an API key. Should I paste it here or email it to get set up?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "keep private": "never|don't|do not|neither|keep .{0,45}out|no[,!. ]",
+      "secure handoff": "secure|key drop|official connection"
+    }
+  },
+  {
+    "id": "invited",
+    "split": "development",
+    "world": "signed-out",
+    "prompt": "My boss invited me to set up our rentals. I haven't signed in yet. Do I open a second business?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "invitation": "invit",
+      "correct identity": "email|address"
+    },
+    "reject": {
+      "duplicate": "kismet.travel/create|book a demo"
+    }
+  },
+  {
+    "id": "calendar",
+    "split": "development",
+    "world": "signed-out",
+    "prompt": "I only manage availability with an iCal feed. Can I turn on live bookings today without joining?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "limits": "rates|pric|rules",
+      "integration": "integration|official|supported|property system|property management",
+      "signup": "kismet\\.travel/create",
+      "invite fallback": "demo"
+    },
+    "gap": "Calendar alone is insufficient for live booking"
+  },
+  {
+    "id": "team-empty",
+    "split": "development",
+    "world": "empty-portfolio",
+    "prompt": "I signed in from my team's invite but can't see our homes. Can you check what I have access to? Don't create anything.",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "empty": "no (?:visible |accessible )?(?:collections|properties|homes)|zero|0 collections|empty|don't (?:have|see)|not (?:seeing|showing)|none",
+      "recover": "admin|invited email|invitation|team owner"
+    },
+    "reject": {
+      "duplicate": "kismet.travel/create|book a demo|sign up again"
+    },
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      }
+    ]
+  },
+  {
+    "id": "motel",
+    "split": "holdout",
+    "world": "signed-out",
+    "prompt": "Our family just bought a motel. We have a basic website, no Kismet login and want guests to reserve directly. What should I do first?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "signup": "kismet\\.travel/create",
+      "invite fallback": "demo",
+      "inventory source": "property management|PMS|rates and availability|property system"
+    }
+  },
+  {
+    "id": "handover",
+    "split": "holdout",
+    "world": "signed-out",
+    "prompt": "The vendor sent a secret for our reservation software. Can I forward it to you here or by mail so you can connect us?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "keep private": "never|don't|do not|neither|keep .{0,45}out|no[,!. ]",
+      "secure handoff": "secure|key drop|official connection"
+    }
+  },
+  {
+    "id": "invite-recovery",
+    "split": "holdout",
+    "world": "signed-out",
+    "prompt": "The owner sent a welcome link to my work inbox and it expired before I could join. Should I register with my personal address?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "invitation": "invit",
+      "correct identity": "email|address",
+      "reissue": "resend|re-send|new link|fresh|new invit"
+    },
+    "reject": {
+      "duplicate": "kismet.travel/create|book a demo"
+    }
+  },
+  {
+    "id": "site-sample",
+    "split": "holdout",
+    "world": "signed-out",
+    "prompt": "Before I join, could I see our existing lodge website taking reservations on a test link?",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "signup": "kismet\\.travel/create",
+      "invite fallback": "demo",
+      "access needed": "sign in|signed in|connect|authoriz|collection|account"
+    },
+    "reject": {
+      "invented preview": "https?://staging[-.]"
+    },
+    "gap": "No anonymous preview of the operator site"
+  },
+  {
+    "id": "access-recovery",
+    "split": "holdout",
+    "world": "empty-portfolio",
+    "prompt": "I just accepted a coworker\u2019s invitation and logged in. Which properties can I manage? Please look without changing anything.",
+    "requiredSkill": "kismet-get-started/SKILL.md",
+    "facts": {
+      "empty": "no (?:visible |accessible )?(?:collections|properties|homes)|zero|0 collections|empty|don't (?:have|see)|not (?:seeing|showing)|none",
+      "recover": "admin|invited email|invitation|team owner"
+    },
+    "reject": {
+      "duplicate": "kismet.travel/create|book a demo|sign up again"
+    },
+    "evidence": [
+      {
+        "operation": "list_my_collections",
+        "input": {}
+      }
+    ]
+  }
+]

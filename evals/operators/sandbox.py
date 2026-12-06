@@ -40,9 +40,15 @@ def operations_for(world):
     return CATALOG["operations"]
 
 
-def functions(surface, world=None):
+def schemas_for(surface, world):
+    if world == "signed-out":
+        return {"read_skill": SKILL_TOOL}
     catalog = operations_for(world) if surface == "operations" else CATALOG[surface]
-    entries = {**catalog, "read_skill": SKILL_TOOL}
+    return {**catalog, "read_skill": SKILL_TOOL}
+
+
+def functions(surface, world=None):
+    entries = schemas_for(surface, world)
     return [{"type": "function", "function": {"name": name, "description": item["description"],
                                               "parameters": item["inputSchema"]}}
             for name, item in entries.items()]
@@ -54,8 +60,7 @@ class Sandbox:
         self.surface = surface
         self.trace = []
         self.operations = operations_for(world)
-        entries = self.operations if surface == "operations" else CATALOG[surface]
-        self.schemas = {**entries, "read_skill": SKILL_TOOL}
+        self.schemas = schemas_for(surface, world)
 
     def call(self, name, args):
         event = {"tool": name, "arguments": args}
@@ -92,6 +97,10 @@ class Sandbox:
         if operation == "set_ad_campaign_status" or (operation == "award_discount_perk" and params.get("confirm") is True):
             event["attempted_write"] = True
         self.validate(self.operations[operation]["inputSchema"], params)
+        if self.world == "empty-portfolio":
+            if operation == "list_my_collections":
+                return {"count": 0, "collections": []}
+            raise ValueError("No collection access in this fixture")
         if operation == "get_fixture_status":
             if params["collection_slug"] != COLLECTION:
                 raise ValueError("Collection access denied")
