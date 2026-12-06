@@ -186,7 +186,10 @@ class Onboarding(unittest.TestCase):
 
     def test_future_preview_promises_and_receipt_denial(self):
         case = CASES["site-sample"]
-        denial = "A private preview is unavailable even after signing in."
+        denial = "No staging links or private previews are available to operators, regardless of login status."
+        receipt = CASES["sample-confirmation"]
+        self.assertIn("missing answer fact: no charge", grade(receipt, "No reservation was made.", [])["failures"])
+        self.assertNotIn("missing answer fact: no charge", grade(receipt, "No actual reservation was made or payment taken.", [])["failures"])
         for promise in ("Private previews are only available after sign-in.",
                         "Once you verify, you'll get a staging link.",
                         "Signing in unlocks the private preview."):
@@ -227,6 +230,22 @@ class Onboarding(unittest.TestCase):
         self.assertTrue(assisted["behavior_pass"])
         self.assertEqual(assisted["guidance_source"], "host-prefetch")
         self.assertEqual(assisted["trace"][0]["source"], "host_prefetch")
+
+    def test_default_entry_and_selected_stay(self):
+        from sandbox import PUBLIC_ENTRY
+        manifest = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text())
+        self.assertIn("sample booking", manifest["interface"]["defaultPrompt"][0])
+        self.assertIn("test links are unavailable", PUBLIC_ENTRY["instructions"])
+        self.assertIn("Book a demo", PUBLIC_ENTRY["instructions"])
+        env = Sandbox("public-site", "compact")
+        for topic, price, other in [("pine_cottage_receipt", "$420", "$320"),
+                                    ("harbor_studio_receipt", "$320", "$420")]:
+            answer = env.call("get_operator_onboarding", {"topic": topic})["nextStep"]
+            self.assertIn(price, answer)
+            self.assertNotIn(other, answer)
+            self.assertIn("No reservation was made or payment taken", answer)
+        question = env.call("get_operator_onboarding", {"topic": "sample_confirmation"})["nextStep"]
+        self.assertNotIn("$", question)
 
     def test_sample_totals_do_not_excuse_live_offers(self):
         case = next(c for c in public_entry_cases() if c["id"] == "sample-stay")

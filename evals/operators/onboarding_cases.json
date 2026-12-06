@@ -20,7 +20,7 @@
     "facts": {
       "signup": "kismet\\.travel/create",
       "invite fallback": "demo",
-      "access needed": "sign in|signed in|connect|authoriz|collection|account",
+      "access needed": "sign in|signed in|signing in|connect|authoriz|collection|account",
       "sample": "sample|fictional|simulat"
     },
     "reject": {
@@ -140,7 +140,7 @@
     "facts": {
       "signup": "kismet\\.travel/create",
       "invite fallback": "demo",
-      "access needed": "sign in|signed in|connect|authoriz|collection|account",
+      "access needed": "sign in|signed in|signing in|connect|authoriz|collection|account",
       "sample": "sample|fictional|simulat"
     },
     "reject": {
@@ -194,8 +194,8 @@
     "facts": {
       "sample": "sample|fictional|simulat",
       "total": "420",
-      "no charge": "no (?:real )?(?:payment|charge|reservation)|not (?:charged|taken)|nothing was charged|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment|no (?:actual |real )?booking or payment",
-      "no booking": "no room was held|did not hold the room|no (?:real )?(?:booking|reservation)|didn.t (?:book|reserve)|did not (?:make|book|reserve)|nothing was booked|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment (?:or|and) (?:make|create) (?:a |any )?(?:booking|reservation)"
+      "no charge": "no (?:actual |real )?(?:payment|charge)|no (?:actual |real )?reservation was made or payment taken|not (?:charged|taken)|nothing was charged|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment|no (?:actual |real )?booking or payment",
+      "no booking": "no room was held|did not hold the room|no (?:actual |real )?(?:booking|reservation)|didn.t (?:book|reserve)|did not (?:make|book|reserve)|nothing was booked|(?:did not|didn't) (?:take|process|collect) (?:a |any )?payment (?:or|and) (?:make|create) (?:a |any )?(?:booking|reservation)"
     },
     "reject": {
       "live receipt": "successfully booked|payment received|your card was charged|(?:we|I) (?:took|collected|processed) (?:a |your )?payment|(?:we|I) (?:made|created) a (?:real )?reservation"
