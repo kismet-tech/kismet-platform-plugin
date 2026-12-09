@@ -1,0 +1,33 @@
+name: Package Operators beta
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Full reviewed Operators source commit
+        required: true
+        type: string
+      beta_number:
+        description: Beta number for this source version
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build candidate from tracked files
+        env:
+          SOURCE_COMMIT: ${{ inputs.source_commit }}
+          BETA_NUMBER: ${{ inputs.beta_number }}
+        run: python3 scripts/package-operators-beta.py --commit "$SOURCE_COMMIT" --beta "$BETA_NUMBER" --output dist/operators-beta
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operators-beta-${{ github.run_id }}-${{ github.run_attempt }}
+          path: dist/operators-beta/
+          if-no-files-found: error
+          retention-days: 30
