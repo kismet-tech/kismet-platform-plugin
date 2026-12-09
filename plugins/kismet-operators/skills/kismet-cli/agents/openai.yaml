@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kismet CLI"
+  short_description: "Run Kismet manager operations from the shell"
+  default_prompt: "Use $kismet-cli to sign in with the kismet CLI and publish my group updates."
