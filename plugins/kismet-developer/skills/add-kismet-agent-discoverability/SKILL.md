@@ -45,6 +45,6 @@ Never:
 - a block of text inside the page's main content telling a guest how to connect an assistant (it was tried on partner sites and removed);
 - a link to the guest MCP endpoint (it answers POST only; print it as text in llms.txt and the card, never as an anchor);
 - a host spelled by the site for any door: the authority decides brand host versus kismet.travel, and a relay that forwards Authorization (sign-in through a brand host is a separate decision);
-- a brief address written by hand, or a marked endpoint (`?src=`) anywhere a page prints;
+- a brief address written by hand, or an attribution-marked MCP URL on the human card, in llms.txt or in the machine card. Only a connector brief may add its own approved attribution mark to the MCP URL it presents; keep the authority's origin, path and collection scope;
 - an infra call on a component's render path;
 - hidden text or an sr-only link that carries an address a person cannot see.

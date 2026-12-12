@@ -1,11 +1,13 @@
 ---
 name: build-kismet-site
-description: Build or extend a branded site using the Kismet Developer API and SDK. Use for new starter sites, page-level data integrations, API adapters, or moving a fixture-backed build to live Kismet data.
+description: Build or extend a branded site using the Kismet Developer API and SDK. Use for new starter sites, page-level integrations, API adapters, fixture-to-API migrations, or a request for website AI readiness, the Kismet Agent Storefront, or AI Storefront including Poppy.
 ---
 
 # Build a Kismet site
 
 Read [../../references/contract-boundaries.md](../../references/contract-boundaries.md).
+
+“Install the Kismet AI Storefront” requests the full website AI readiness workflow, including eligible Poppy. Start with the [Agent Storefront install and acceptance guide](../../references/agent-storefront.md). It covers the human site, agent representations, branded connector and usage proof together. For a request limited to adding agent marks or a connector link, use `add-kismet-agent-discoverability`.
 
 1. Call `describe_capabilities` to establish the shipped surface and, when a credential is presented, its environment and positive grants.
 2. Call `list_recipes` and choose the smallest available recipe that covers the requested page or behavior.
