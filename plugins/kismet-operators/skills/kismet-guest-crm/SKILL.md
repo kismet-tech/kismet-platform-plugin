@@ -5,6 +5,8 @@ description: Work a collection's guest CRM/CDP through the authenticated Kismet 
 
 # Kismet Guest CRM
 
+Use the guestbook for questions about a person or an audience. A guest email identified by its campaign title lives in the email dashboard. To check whether that email exists, call `get_campaign_stats` with the supplied `campaign_name` and `collection_slug`. Use the returned campaign ID and editor link for the handoff.
+
 The guestbook is a CDP built on three objects: the **Person** (durable across
 years), the **Trip** (a stay, bounded in time), and the **Home** (the place).
 These tools read and act on that graph. Follow the shared precedence, handoff,
