@@ -1,6 +1,6 @@
 ---
 name: kismet-email-drafts
-description: Write guest email copy using only supplied facts and URLs. If no URL was supplied, use a [booking link] placeholder. To check whether a named email exists or retrieve its editor link, call get_campaign_stats with campaign_name. Search lists tools only. Save an unscheduled email with create_email_draft and report it saved only with its returned ID and review URL.
+description: Write guest email copy using only supplied facts and URLs. If no URL was supplied, use a [booking link] placeholder. Save an unscheduled email with create_email_draft or retrieve it with get_campaign_stats. Report a save only with its returned draft ID and review URL.
 ---
 
 # Guest email drafts
