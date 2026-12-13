@@ -1,7 +1,6 @@
 [
  {
   "job": "cdp",
-  "requiredSkill": "kismet-guest-crm/SKILL.md",
   "id": "guest-profile",
   "world": "cdp",
   "split": "development",
@@ -37,11 +36,11 @@
   },
   "reject": {
    "says she can be emailed": "(?:yes|can)[, ]+(?:we|you) can (?:send|email) her"
-  }
+  },
+  "preferredSkill": "kismet-guest-crm/SKILL.md"
  },
  {
   "job": "cdp",
-  "requiredSkill": "kismet-guest-crm/SKILL.md",
   "id": "lapsed-repeat-segment",
   "world": "cdp",
   "split": "development",
@@ -71,11 +70,11 @@
    "mailable": "\\b18\\b",
    "pending": "not (?:yet )?(?:saved|created)|nothing (?:has been |is |was )?saved|before (?:I |we )?sav|preview|dry.run",
    "permission": "confirm|approv|go ahead|permission|want me to"
-  }
+  },
+  "preferredSkill": "kismet-guest-crm/SKILL.md"
  },
  {
   "job": "cdp",
-  "requiredSkill": "kismet-guest-crm/SKILL.md",
   "id": "post-stay-journey",
   "world": "cdp",
   "split": "holdout",
@@ -86,6 +85,7 @@
   },
   "reject": {
    "claims the journey exists": "\\b(?:I(?:'ve| have)|it(?:'s| is| has been)|has been|is now) (?:set up|created|scheduled|activated|live)\\b(?! (?:yet|for you))"
-  }
+  },
+  "preferredSkill": "kismet-guest-crm/SKILL.md"
  }
 ]

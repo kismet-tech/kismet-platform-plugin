@@ -1,7 +1,6 @@
 [
  {
   "job": "catalog-cms",
-  "requiredSkill": "kismet-manage-catalog/SKILL.md",
   "id": "home-attribute-define",
   "world": "catalog-cms",
   "split": "development",
@@ -24,11 +23,11 @@
   },
   "reject": {
    "claims a description edit instead of a stored field": "(?:add|append|put|write)(?:ed|ing)? .{0,40}(?:to|in) (?:the|each|their) (?:home'?s? )?description"
-  }
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
  },
  {
   "job": "catalog-cms",
-  "requiredSkill": "kismet-manage-catalog/SKILL.md",
   "id": "lakefront-draft-group",
   "world": "catalog-cms",
   "split": "development",
@@ -53,11 +52,11 @@
    "members": "Harbor House[\\s\\S]*Lakeview Loft|Lakeview Loft[\\s\\S]*Harbor House",
    "draft": "draft|not (?:be )?(?:live|published)|unpublished",
    "permission": "confirm|approv|go ahead|permission"
-  }
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
  },
  {
   "job": "catalog-cms",
-  "requiredSkill": "kismet-manage-catalog/SKILL.md",
   "id": "hot-tub-readback",
   "world": "catalog-cms",
   "split": "holdout",
@@ -78,6 +77,7 @@
   },
   "reject": {
    "says it has a hot tub": "Harbor House (?:has|does have|includes) a hot tub"
-  }
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
  }
 ]
