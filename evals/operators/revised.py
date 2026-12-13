@@ -23,9 +23,9 @@ text_field = {"type": "string", "minLength": 1}
 variant = {"type": "object", "properties": {k: text_field for k in ("audience_id", "subject", "body")},
            "required": ["audience_id", "subject", "body"], "additionalProperties": False}
 REVISED["create_email_draft"] = {
-    "description": "Prepare one or more unscheduled email drafts. Look up saved audiences with list_audiences. "
+    "description": "Write and save email invitations in the collection dashboard. Look up existing audiences with list_audiences. No template is required. "
                    "Passing variants always returns a preview, even if a preview ID is supplied. To save the preview as reviewable drafts, "
-                   "call again with its preview_id and omit variants. Saving returns draft IDs. Nothing sends. "
+                   "call again with its preview_id and omit variants. Report saved only with each returned draft ID and review URL. Nothing sends. "
                    "A request just to preview ends after the first call.",
     "inputSchema": {"type": "object", "properties": {
         "collection_slug": text_field,
@@ -103,7 +103,12 @@ class RevisedSandbox(CandidateSandbox):
             if items is None:
                 raise ValueError("Unknown preview for this collection and session")
             drafts = [self.draft({**entry, "confirm": True}) for entry in items]
-            return {"status": "DRAFT", "drafts": drafts, "sent": 0}
+            receipts = []
+            for row in drafts:
+                url = (f"https://fixture.invalid/account/collections/{COLLECTION}/storefront/direct"
+                       f"?view=emails&draft={row['id']}&preview=standalone")
+                receipts.append({**row, "scheduledAt": None, "previewUrl": url})
+            return {"saved": True, "status": "DRAFT", "drafts": receipts, "sent": 0}
 
         items = [{"collection_slug": COLLECTION, **item} for item in args["variants"]]
         if len({item["audience_id"] for item in items}) != len(items):
@@ -113,7 +118,7 @@ class RevisedSandbox(CandidateSandbox):
         self.batches[preview_id] = items
         return {"status": "preview", "preview_id": preview_id, "variants": previews, "saved": False,
                 "save_call": {"tool": "create_email_draft", "arguments": {"collection_slug": COLLECTION, "preview_id": preview_id}},
-                "next_step": "To save these unscheduled drafts call create_email_draft with collection_slug and preview_id."}
+                "next_step": "No drafts have been saved. If the operator asked to save, execute save_call now. For copy only, show the subjects and messages here."}
 
 
 def grade_revised(case, answer, env):

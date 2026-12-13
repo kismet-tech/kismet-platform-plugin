@@ -1,0 +1,43 @@
+{
+  "preview": {
+    "preview": {
+      "collection": {
+        "slug": "fixture-lodge",
+        "name": "Fixture Lodge"
+      },
+      "name": "Welcome again",
+      "subject": "Come back this summer",
+      "audienceSize": 1,
+      "propertyCards": [],
+      "scheduledAt": null,
+      "html": "<p>Welcome again</p>"
+    },
+    "saved": false,
+    "confirm_required": true,
+    "message": "Preview only. No campaign was saved. This preview has no dashboard draft ID or review link. Will create campaign \"Welcome again\" → 1 consented member(s) across 1 saved audience(s) (unscheduled draft). Subject: \"Come back this summer\". If the operator requested a save, call create_email_campaign again with the same inputs and confirm: true. For copy only, show the subject and body here."
+  },
+  "response": {
+    "saved": true,
+    "created": {
+      "id": "fixture-1",
+      "name": "Welcome again",
+      "subject": "Come back this summer",
+      "status": "DRAFT",
+      "audienceSize": 1,
+      "scheduledAt": null,
+      "manageUrl": "https://fixture.invalid/account/collections/fixture-lodge/storefront/direct?view=emails&draft=fixture-1",
+      "previewUrl": "https://fixture.invalid/account/collections/fixture-lodge/storefront/direct?view=emails&draft=fixture-1&preview=standalone"
+    },
+    "message": "Saved unscheduled draft \"Welcome again\" (ID fixture-1) for 1 member(s). Review: https://fixture.invalid/account/collections/fixture-lodge/storefront/direct?view=emails&draft=fixture-1&preview=standalone"
+  },
+  "incomplete": {
+    "id": {
+      "receiptStatus": "unverified",
+      "message": "Tell the operator: “I could not verify whether the draft was saved. It may already exist.” No lookup has run yet. Check get_campaign_stats in the requested collection by campaign ID or original name before retrying. Another create could duplicate it."
+    },
+    "previewUrl": {
+      "receiptStatus": "unverified",
+      "message": "Tell the operator: “I could not verify whether the draft was saved. It may already exist.” No lookup has run yet. Check get_campaign_stats in the requested collection by campaign ID or original name before retrying. Another create could duplicate it."
+    }
+  }
+}

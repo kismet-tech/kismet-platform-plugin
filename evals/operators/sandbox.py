@@ -80,7 +80,8 @@ class Sandbox:
         self.validate(self.schemas[name]["inputSchema"], args)
         if name == "read_skill":
             if args["path"] not in DOCUMENTS:
-                raise ValueError("Unknown package document")
+                raise ValueError("Unknown package document. Installed skill paths: " +
+                                 ", ".join(sorted(path for path in DOCUMENTS if path.endswith("/SKILL.md"))))
             return {"content": DOCUMENTS[args["path"]]}
         if name == "search":
             return self.search(args)

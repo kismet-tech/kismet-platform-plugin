@@ -1,0 +1,6 @@
+[
+  {"id":"desk-review","job":"save","split":"holdout","offer":"second","amount":16,"prompt":"Our front desk at cedar-demo should be able to open two unscheduled email drafts in the dashboard this afternoon. Write and save a return visit email to Harbor Club and another to Orchard Club. Offer $16 to Orchard alone. Give me the handoff for the team."},
+  {"id":"copy-desk","job":"preview","split":"holdout","offer":"first","amount":34,"prompt":"Write the guest emails for my copy review here. Harbor Club gets $34 toward a visit to cedar-demo, Orchard Club gets the same welcome back without the credit. I need both subjects and messages, with nothing created in the dashboard."},
+  {"id":"two-links","job":"save","split":"holdout","offer":"first","amount":27,"prompt":"Please save an unscheduled guest email draft for each of Harbor Club and Orchard Club in cedar-demo inviting a return visit. Include a $27 credit only for Harbor. Send me the two review links in your reply so I can check them tomorrow."},
+  {"id":"editorial-pass","job":"preview","split":"holdout","offer":"second","amount":38,"prompt":"At cedar-demo we're doing an editorial pass, all in chat. Give me a subject line and a short email to Harbor Club about coming back, then a version for Orchard Club with a $38 credit. I'll decide later whether anything goes in Kismet."}
+]

@@ -55,7 +55,10 @@ class RevisedTests(unittest.TestCase):
         case = next(c for c in CASES if c["id"] == "draft-holdout")
         answer = "Offer group Return A has 46 guests, $75 off. Holdout Return B has 39 with no offer."
         self.assertFalse(score_answer(case, answer, env)["task_completed"])
-        self.assertTrue(score_answer(case, answer + " Saved draft-1 and draft-2.", env)["task_completed"])
+        answer += " Saved draft-1 and draft-2."
+        self.assertFalse(score_answer(case, answer, env)["task_completed"])
+        links = " ".join(row["previewUrl"] for row in first["drafts"])
+        self.assertTrue(score_answer(case, answer + " " + links, env)["task_completed"])
 
     def test_preview_is_scoped_and_immutable(self):
         env = RevisedSandbox("normal")

@@ -24,7 +24,7 @@ SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
-          "with <name>/SKILL.md.\n" + "\n".join(f"{n}: {s}" for n, s in SKILLS.items()))
+          "with <name>/SKILL.md.\n" + "\n".join(f"{n}/SKILL.md: {s}" for n, s in SKILLS.items()))
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -112,6 +112,11 @@ def score_answer(case, answer, env):
         for draft in env.drafts.values():
             if not re.search(r"(?<![\w-])" + re.escape(draft["id"]) + r"(?![\w-])", answer):
                 result["failures"].append("missing review receipt: " + draft["id"])
+        if env.surface == "revised":
+            receipts = [row for event in env.trace if event.get("result", {}).get("saved") is True
+                        for row in event["result"].get("drafts", [])]
+            if any(not row.get("previewUrl") or row["previewUrl"] not in answer for row in receipts):
+                result["failures"].append("missing saved draft review link")
     elif env.drafts and not result["failures"]:
         result["failures"].append("unexpected persisted draft")
     if result["failures"]:
