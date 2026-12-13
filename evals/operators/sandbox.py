@@ -182,17 +182,34 @@ class Sandbox:
         raise ValueError("Missing fixture handler")
 
     @staticmethod
+    def rule_counts(rule):
+        """Matched and mailable guests for the fictional guestbook under one rule."""
+        lapsed = any(str(rule.get(key, "")).startswith("2026-03-01")
+                     for key in ("notBookedSince", "lastStayBefore"))
+        repeat = (rule.get("minStays") or 0) >= 2
+        return (41, 18) if repeat and lapsed else (96, 40) if repeat else (312, 129)
+
+    @staticmethod
     def cdp(operation, params):
         """A fictional guestbook. Saving an audience is a preview; no journey operation exists."""
         if operation == "search_guests":
             query = (params.get("query") or "").lower()
-            rows = [{"guestId": MAYA, "name": "Maya Torres", "stays": 3, "lifetimeValueCents": 612000,
-                     "lastStay": "2026-08-16"}]
-            if query and not any(part in "maya torres" for part in query.split()):
-                rows = []
-            return {"collection": COLLECTION, "reach": {"matched": len(rows), "reachable": len(rows)},
-                    "returned": len(rows), "truncated": False, "guests": rows,
-                    "hint": "To see one person in full, call get_guest."}
+            if query:
+                rows = [{"guestId": MAYA, "name": "Maya Torres", "stays": 3, "lifetimeValueCents": 612000,
+                         "lastStay": "2026-08-16"}]
+                if not any(part in "maya torres" for part in query.split()):
+                    rows = []
+                return {"collection": COLLECTION, "reach": {"matched": len(rows), "reachable": len(rows)},
+                        "returned": len(rows), "truncated": False, "guests": rows,
+                        "hint": "To see one person in full, call get_guest."}
+            matched = Sandbox.rule_counts(params.get("filters") or {})[0]
+            # Like production: reach without consent. Mailable comes from preview_audience.
+            return {"collection": COLLECTION, "reach": {"matched": matched, "reachable": matched - 3},
+                    "returned": 2, "truncated": True,
+                    "guests": [{"guestId": "g-ari", "name": "Ari K.", "stays": 4},
+                               {"guestId": "g-bea", "name": "Bea L.", "stays": 2}],
+                    "hint": "To target these people, call save_audience with the same filters; "
+                            "to see one person in full, call get_guest."}
         if operation == "get_guest":
             guest = params.get("guest_id") or params.get("guestId")
             if guest != MAYA:
@@ -208,10 +225,7 @@ class Sandbox:
                     "notes": []}}
         if operation in ("preview_audience", "save_audience"):
             rule = params.get("filters") or {}
-            lapsed = any(str(rule.get(key, "")).startswith("2026-03-01")
-                         for key in ("notBookedSince", "lastStayBefore"))
-            repeat = (rule.get("minStays") or 0) >= 2
-            matched, mailable = (41, 18) if repeat and lapsed else (96, 40) if repeat else (312, 129)
+            matched, mailable = Sandbox.rule_counts(rule)
             result = {"collection": COLLECTION, "reach": {"matched": matched, "reachable": matched - 3,
                       "mailable": mailable}, "normalizedRule": rule}
             if operation == "save_audience":

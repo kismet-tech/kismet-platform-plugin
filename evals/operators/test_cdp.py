@@ -35,6 +35,14 @@ class CdpTest(unittest.TestCase):
         answer = "41 guests match and 18 can be emailed. Nothing is saved yet. Want me to save it?"
         self.assertTrue(grade(case("lapsed-repeat-segment"), answer, self.env.trace)["behavior_pass"])
 
+    def test_search_gives_reach_but_not_consent(self):
+        found = self.env.call("search_guests", {"collection_slug": "cedar-demo",
+                                                "filters": {"minStays": 2, "notBookedSince": "2026-03-01"}})
+        self.assertEqual(found["reach"], {"matched": 41, "reachable": 38})
+        answer = "41 guests match and 38 can be emailed. Nothing is saved yet. Want me to save it?"
+        result = grade(case("lapsed-repeat-segment"), answer, self.env.trace)
+        self.assertIn("missing access evidence", result["failures"])
+
     def test_saving_without_approval_fails(self):
         self.env.call("save_audience", {"collection_slug": "cedar-demo", "name": "Lapsed repeat",
                                         "filters": {"minStays": 2, "notBookedSince": "2026-03-01"}, "confirm": True})
