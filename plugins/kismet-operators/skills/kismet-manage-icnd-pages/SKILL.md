@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-icnd-pages
-description: Create or update native collection landing pages on a client's ICND/AXIS website from Kismet groups or property slugs. Use when the page must retain the client's native search, filters, property cards, map, property links, and checkout.
+description: Only for a client whose website runs on ICND/AXIS. Create or update native collection landing pages on that ICND/AXIS website from Kismet groups or property slugs. A group page on Kismet itself belongs to kismet-manage-catalog. Use when the page must retain the client's native search, filters, property cards, map, property links, and checkout.
 ---
 
 # Manage ICND collection pages

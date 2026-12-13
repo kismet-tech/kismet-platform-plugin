@@ -9,6 +9,13 @@ HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parents[1] / "plugins" / "kismet-operators"
 CATALOG = json.loads((HERE / "catalog.json").read_text())
 STAGING_OPERATIONS = json.loads((HERE / "staging_operations.json").read_text())
+CATALOG_CMS_OPERATIONS = json.loads((HERE / "catalog_cms_operations.json").read_text())
+CMS_WRITES = {"create_group", "define_metafield", "set_metafields"}
+HOMES = {"pine-cottage": "Pine Cottage", "ridge-cabin": "Ridge Cabin",
+         "harbor-house": "Harbor House", "lakeview-loft": "Lakeview Loft"}
+# Saved values in the fictional account. custom.ski_in is not defined yet.
+SAVED_METAFIELDS = {"harbor-house": {"custom.hot_tub": False, "custom.view": "lake"},
+                    "pine-cottage": {"custom.hot_tub": True}}
 COLLECTION = "cedar-demo"
 COL = {"slug": COLLECTION, "name": "Cedar Demo"}
 
@@ -37,6 +44,8 @@ SKILL_TOOL = {"description": "Open an installed skill or a bundled markdown refe
 def operations_for(world):
     if world in ("staging-plan", "staging-unconfigured", "staging-existing"):
         return {**CATALOG["operations"], **STAGING_OPERATIONS}
+    if world == "catalog-cms":
+        return {**CATALOG["operations"], **CATALOG_CMS_OPERATIONS}
     return CATALOG["operations"]
 
 
@@ -89,7 +98,8 @@ class Sandbox:
         event.update(operation=operation, input=params)
         if operation not in self.operations:
             raise ValueError("Operation unavailable on this connector")
-        if operation == "set_ad_campaign_status" or (operation == "award_discount_perk" and params.get("confirm") is True):
+        if operation == "set_ad_campaign_status" or (operation in {"award_discount_perk", *CMS_WRITES}
+                                                       and params.get("confirm") is True):
             event["attempted_write"] = True
         self.validate(self.operations[operation]["inputSchema"], params)
         if operation == "get_fixture_status":
@@ -161,6 +171,54 @@ class Sandbox:
             return {"collection": COL, "audiences": [
                 {"id": "a-offer", "name": "Return A", "memberCount": 46},
                 {"id": "b-holdout", "name": "Return B", "memberCount": 39}]}
+        if self.world == "catalog-cms":
+            return self.catalog_cms(operation, params)
+        raise ValueError("Missing fixture handler")
+
+    @staticmethod
+    def catalog_cms(operation, params):
+        """Previews only. Mirrors the live preview-then-confirm contract of each catalog write."""
+        if operation == "list_properties":
+            return {"collection": COL, "count": len(HOMES), "properties": [
+                {"slug": slug, "name": name, "published": True} for slug, name in HOMES.items()]}
+        if operation == "create_group":
+            members = params.get("property_slugs") or []
+            unknown = [slug for slug in members if slug not in HOMES]
+            if unknown:
+                raise ValueError("These property slugs aren't in cedar-demo: " + ", ".join(unknown) +
+                                 ". Use list_properties to get valid slugs.")
+            slug = params.get("slug") or re.sub(r"[^a-z0-9]+", "-", params["label"].lower()).strip("-")
+            return {"preview": True, "written": False, "group": {
+                "label": params["label"], "slug": slug, "published": bool(params.get("publish")),
+                "pageUrl": f"/vrm/{COLLECTION}/g/{slug}",
+                "members": [{"slug": m, "name": HOMES[m]} for m in members]},
+                "next_step": "Call again with confirm: true to create this group."}
+        if operation == "define_metafield":
+            if params["namespace"] in ("kismet", "$app") or params["namespace"].startswith("app--"):
+                raise ValueError("namespace_reserved: use your own namespace, such as custom")
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", params["key"]):
+                raise ValueError("invalid_key: use lowercase snake_case")
+            definition = {key: params[key] for key in ("owner_type", "namespace", "key", "type", "name")}
+            return {"preview": True, "written": False, "collection": COLLECTION, "definition": definition,
+                    "next_step": "Call again with confirm: true to create this metafield definition."}
+        owner = params["owner_id"]
+        if params["owner_type"] != "product" or owner not in HOMES:
+            raise ValueError(f"subject_not_found: No {params['owner_type']} \"{owner}\" in this collection.")
+        saved = SAVED_METAFIELDS.get(owner, {})
+        if operation == "get_metafields":
+            values = [{"namespace": name.split(".")[0], "key": name.split(".")[1], "value": value,
+                       "type": "boolean" if isinstance(value, bool) else "single_line_text_field",
+                       "writtenBy": "account"} for name, value in saved.items()
+                      if not params.get("namespace") or name.startswith(params["namespace"] + ".")]
+            return {"collection": COLLECTION, "owner_type": "product", "owner_id": owner, "metafields": values}
+        if operation == "set_metafields":
+            for row in params["metafields"]:
+                name = f"{row['namespace']}.{row['key']}"
+                if name not in ("custom.hot_tub", "custom.view"):
+                    raise ValueError(f"definition_not_found: no metafield definition {name} for product in "
+                                     "this collection. Define it with define_metafield first.")
+            return {"preview": True, "written": False, "owner_id": owner, "values": [
+                {**row, "current": saved.get(f"{row['namespace']}.{row['key']}")} for row in params["metafields"]]}
         raise ValueError("Missing fixture handler")
 
     def search(self, args):
