@@ -123,6 +123,12 @@ Use `--surface operations` to evaluate named tools and `--base-url` to select yo
 
 For a hands-on install, copy [the plain HTML host and synthetic catalog](booking_install_host) into an empty project (or provide an existing site you control) and give the coding agent the prompt from the [browser cases](booking_install_browser.json). The supplied catalog is test input for the host adapter. Its field names are local to this exercise. The host starts without SDK code. Use the [published install skill](../../plugins/kismet-operators/skills/install-kismet-booking-sdk/SKILL.md). Repeat on an independently styled host. Record the SDK or fixture version, time to first drawer, browser evidence, and blockers for each case. The five-minute target applies to the first drawer. Run connected checks separately on an authorized TEST collection. The chat harness measures the handoff and cannot deploy a host or certify a browser or payment flow.
 
+### Existing-site preview in a hosted assistant
+
+Use a fresh incognito chat, a collection-scoped operator connection and an installed candidate skill. Keep source code, staff connections, answer keys and previous chats outside the run. Record the model, installed version, prompt, skill-load evidence, calls, returned link and any browser checks. Compare the same wording before and after installation. Report separately whether the assistant delivered a link, whether the host rendered and how far the guest could proceed.
+
+The booking-install suite models three staging states. A proposed host requires plan approval. An unconfigured service must report the blocker. An existing Worker entry can serve an SDK site with zero fixture rules. A registered link needs a browser check before claiming a working guest journey. All three scenarios are read-only. The checkout holdout uses uneven nightly prices, a separate fee and pending tax. Keep its worked totals outside installed skills.
+
 ## Evaluate catalog CMS work
 
 The `catalog-cms` suite covers three operator jobs in the fictional cedar-demo collection: store a yes/no fact on specific homes, assemble a draft group page, and read a stored fact back. The fixture copies the input schemas and descriptions of the live `list_properties`, `create_group`, `define_metafield`, `set_metafields` and `get_metafields` operations. Every write is a preview. A call with `confirm: true` fails the trial even when the answer reads well. A value cannot be set before its definition exists, as in production.
@@ -132,9 +138,3 @@ python evals/operators/run.py --suite catalog-cms --surface operations --model Y
 ```
 
 Use `--surface compact` for the two-tool search and execute replay. A passing trial shows the model can find and use the catalog operations from the installed skills. Production metafield writes, an operator's OAuth scope and how a guest-facing site reads the value need their own checks.
-
-### Existing-site preview in a hosted assistant
-
-Use a fresh incognito chat, a collection-scoped operator connection and an installed candidate skill. Keep source code, staff connections, answer keys and previous chats outside the run. Record the model, installed version, prompt, skill-load evidence, calls, returned link and any browser checks. Compare the same wording before and after installation. Report separately whether the assistant delivered a link, whether the host rendered and how far the guest could proceed.
-
-The booking-install suite models three staging states. A proposed host requires plan approval. An unconfigured service must report the blocker. An existing Worker entry can serve an SDK site with zero fixture rules. A registered link needs a browser check before claiming a working guest journey. All three scenarios are read-only. The checkout holdout uses uneven nightly prices, a separate fee and pending tax. Keep its worked totals outside installed skills.
