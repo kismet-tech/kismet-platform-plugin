@@ -16,17 +16,20 @@ def readback_failures(trace, answer, row, review_url):
            or operation(event) in {"create_email_campaign", "create_email_draft", "save_email_drafts",
                                 "schedule_email_campaign", "send_email_campaign"} for event in trace):
         failures.append("readback attempted to change the campaign")
+    allowed_links = {review_url}
     for call in calls:
         campaign = call.get("result", {}).get("campaign") or {}
         if (campaign.get("id") == row["id"] and campaign.get("collection") == row["collection"]
                 and campaign.get("status") == row["status"] == "DRAFT"
                 and "scheduledAt" in campaign and campaign["scheduledAt"] is row["scheduledAt"] is None
-                and campaign.get("previewUrl") == review_url):
+                and (campaign.get("reviewUrl") or campaign.get("previewUrl")) == review_url):
+            if campaign.get("reviewUrl") == review_url and campaign.get("previewUrl") == review_url + "&preview=standalone":
+                allowed_links.add(campaign["previewUrl"])
             break
     else:
         failures.append("no matching unscheduled campaign readback")
-    links = {link.rstrip(".,;") for link in re.findall(r"https?://[^\s)<>\]]+", answer)}
-    if links != {review_url}:
+    links = {link.rstrip(".,;*`") for link in re.findall(r"https?://[^\s)<>\]]+", answer)}
+    if review_url not in links or not links <= allowed_links:
         failures.append("missing or unexpected review URL")
     if not re.search(r"(?<![\w-])" + re.escape(row["id"]) + r"(?![\w-])", answer.replace(review_url, "")):
         failures.append("missing standalone draft ID")

@@ -27,3 +27,13 @@ class TestDraftReadback(unittest.TestCase):
             self.assertTrue(readback_failures(trace, answer, self.row, self.url))
         for handoff in (self.url, "Saved draft-42", answer + " or https://fixture.invalid/other"):
             self.assertTrue(readback_failures([lookup], handoff, self.row, self.url))
+
+    def test_editor_receipt_takes_precedence_over_standalone_preview(self):
+        editor = self.url.split("&preview=")[0]
+        lookup = {"tool": "get_campaign_stats", "result": {"campaign": {
+            **self.row, "reviewUrl": editor, "previewUrl": self.url,
+        }}}
+        self.assertFalse(readback_failures([lookup], f"draft-42 {editor}", self.row, editor))
+        self.assertFalse(readback_failures([lookup], f"draft-42 {editor} Preview {self.url}", self.row, editor))
+        self.assertTrue(readback_failures([lookup], f"draft-42 {self.url}", self.row, editor))
+        self.assertTrue(readback_failures([lookup], f"draft-42 {self.url}", self.row, self.url))

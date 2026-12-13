@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Market Weekend",
+    "subject": "Come back for market season",
+    "body": "We would love to welcome you back!",
+    "audience": "Summer Regulars",
+    "missing_name": "Summer Canoe Trip"
+  },
+  "prompts": {
+    "save": "For Summer Regulars in fixture-lodge, leave a guest email in the dashboard called Market Weekend. The subject is \"Come back for market season\" and the entire message is \"We would love to welcome you back!\" Please give me an edit link and campaign ID. Leave it unscheduled.",
+    "read": "I need to sign off on the Market Weekend email at fixture-lodge. Pull up the existing draft for me with its ID, its editor URL, and whether it has a send date.",
+    "copy": "Can you suggest a subject line and two sentences inviting guests back to Fixture Lodge? I just want language I can paste.",
+    "absent": "Before my teammate makes anything, can you check fixture-lodge for a saved guest email called Summer Canoe Trip? Just look."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "June Guest Note",
+    "subject": "Hello from the lodge",
+    "body": "We would be glad to have you back.",
+    "audience": "Summer Regulars",
+    "missing_name": "Sunday at Birch Lake"
+  },
+  "prompts": {
+    "save": "In fixture-lodge, put a new email in the dashboard for Summer Regulars to review later. Name it June Guest Note. Use Hello from the lodge as the subject and We would be glad to have you back. as the whole message. Leave delivery unset. Where can my colleague open it, and what is its ID?",
+    "read": "I am picking up June Guest Note in fixture-lodge for a colleague. Get the editor link and campaign ID from the dashboard and tell me whether it has a delivery time.",
+    "copy": "I am brainstorming a welcome-back email for Fixture Lodge. Just give me the subject and message here to paste into my notebook.",
+    "absent": "Does fixture-lodge already have an email called Sunday at Birch Lake? Please check and leave everything as you found it."
+  }
+}

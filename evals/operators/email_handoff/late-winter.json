@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Quiet January",
+    "subject": "A winter invitation",
+    "body": "We hope you can join us again.",
+    "audience": "Summer Regulars",
+    "missing_name": "Pine Hill Picnic"
+  },
+  "prompts": {
+    "save": "In fixture-lodge, save an unscheduled guest email for the Summer Regulars audience. Use the internal name Quiet January, subject \"A winter invitation\" and body \"We hope you can join us again.\" What ID and editor link should I pass to my colleague?",
+    "read": "Please recover the editor link and ID of our existing Quiet January email at fixture-lodge and check its current send time.",
+    "copy": "Give me a friendly welcome-back email I can paste for Fixture Lodge. A subject and a sentence or two are enough.",
+    "absent": "Is there already an email called Pine Hill Picnic in fixture-lodge? Please look up the campaign without creating anything."
+  }
+}
