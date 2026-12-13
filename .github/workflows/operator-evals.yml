@@ -4,6 +4,12 @@ on:
     paths:
       - 'evals/operators/**'
       - 'plugins/kismet-operators/**'
+      - '.agents/plugins/marketplace.json'
+      - '.claude-plugin/marketplace.json'
+      - 'plugins/kismet-developer/**'
+      - '.agents/skills/operators-release-check/**'
+      - 'release/operators/**'
+      - 'scripts/build-operators-directory.py'
       - '.github/workflows/operator-evals.yml'
 permissions:
   contents: read
