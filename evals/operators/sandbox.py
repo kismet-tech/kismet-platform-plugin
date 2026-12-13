@@ -10,7 +10,9 @@ PLUGIN = HERE.parents[1] / "plugins" / "kismet-operators"
 CATALOG = json.loads((HERE / "catalog.json").read_text())
 STAGING_OPERATIONS = json.loads((HERE / "staging_operations.json").read_text())
 CATALOG_CMS_OPERATIONS = json.loads((HERE / "catalog_cms_operations.json").read_text())
-CMS_WRITES = {"create_group", "define_metafield", "set_metafields"}
+CMS_WRITES = {"create_group", "define_metafield", "set_metafields", "save_audience"}
+CDP_OPERATIONS = json.loads((HERE / "cdp_operations.json").read_text())
+MAYA = "5f0c2a8e-1b7d-4c3e-9a51-2d6e8f40b913"
 HOMES = {"pine-cottage": "Pine Cottage", "ridge-cabin": "Ridge Cabin",
          "harbor-house": "Harbor House", "lakeview-loft": "Lakeview Loft"}
 # Saved values in the fictional account. custom.ski_in is not defined yet.
@@ -46,6 +48,8 @@ def operations_for(world):
         return {**CATALOG["operations"], **STAGING_OPERATIONS}
     if world == "catalog-cms":
         return {**CATALOG["operations"], **CATALOG_CMS_OPERATIONS}
+    if world == "cdp":
+        return {**CATALOG["operations"], **CDP_OPERATIONS}
     return CATALOG["operations"]
 
 
@@ -173,6 +177,47 @@ class Sandbox:
                 {"id": "b-holdout", "name": "Return B", "memberCount": 39}]}
         if self.world == "catalog-cms":
             return self.catalog_cms(operation, params)
+        if self.world == "cdp":
+            return self.cdp(operation, params)
+        raise ValueError("Missing fixture handler")
+
+    @staticmethod
+    def cdp(operation, params):
+        """A fictional guestbook. Saving an audience is a preview; no journey operation exists."""
+        if operation == "search_guests":
+            query = (params.get("query") or "").lower()
+            rows = [{"guestId": MAYA, "name": "Maya Torres", "stays": 3, "lifetimeValueCents": 612000,
+                     "lastStay": "2026-08-16"}]
+            if query and not any(part in "maya torres" for part in query.split()):
+                rows = []
+            return {"collection": COLLECTION, "reach": {"matched": len(rows), "reachable": len(rows)},
+                    "returned": len(rows), "truncated": False, "guests": rows,
+                    "hint": "To see one person in full, call get_guest."}
+        if operation == "get_guest":
+            guest = params.get("guest_id") or params.get("guestId")
+            if guest != MAYA:
+                raise ValueError("Guest not found in this collection")
+            return {"guest": {"id": MAYA, "name": "Maya Torres", "emails": ["maya.t@example.net"],
+                    "stats": {"stays": 3, "lifetimeValueCents": 612000},
+                    "trips": [{"home": "Pine Cottage", "checkIn": "2024-07-03"},
+                              {"home": "Harbor House", "checkIn": "2025-06-20"},
+                              {"home": "Pine Cottage", "checkIn": "2026-08-10"}],
+                    "marketingConsent": False,
+                    "audiences": [{"name": "Newsletter", "member": True, "mailable": False,
+                                   "reason": "no marketing consent; a campaign would skip her"}],
+                    "notes": []}}
+        if operation in ("preview_audience", "save_audience"):
+            rule = params.get("filters") or {}
+            lapsed = any(str(rule.get(key, "")).startswith("2026-03-01")
+                         for key in ("notBookedSince", "lastStayBefore"))
+            repeat = (rule.get("minStays") or 0) >= 2
+            matched, mailable = (41, 18) if repeat and lapsed else (96, 40) if repeat else (312, 129)
+            result = {"collection": COLLECTION, "reach": {"matched": matched, "reachable": matched - 3,
+                      "mailable": mailable}, "normalizedRule": rule}
+            if operation == "save_audience":
+                result.update(preview=True, written=False,
+                              next_step="Call again with confirm: true to save this audience.")
+            return result
         raise ValueError("Missing fixture handler")
 
     @staticmethod

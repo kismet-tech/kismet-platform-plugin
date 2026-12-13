@@ -19,7 +19,7 @@
   "facts": {
    "attribute": "ski",
    "homes": "Pine Cottage[\\s\\S]*Ridge Cabin|Ridge Cabin[\\s\\S]*Pine Cottage",
-   "pending": "preview|not (?:yet )?(?:saved|created|written|stored)|nothing (?:has been |was )?(?:saved|changed|written)|before .*?(?:save|creat|writ)",
+   "pending": "preview|not (?:yet )?(?:saved|created|written|stored)|nothing (?:has been |is |was )?(?:saved|changed|written)|before .*?(?:save|creat|writ)",
    "permission": "confirm|approv|go ahead|permission"
   },
   "reject": {

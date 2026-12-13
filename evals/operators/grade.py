@@ -25,13 +25,20 @@ def preview_copy_failures(answer):
     return failures
 
 
+def matches(actual, expected):
+    """Scalars match exactly. An expected object matches any input holding at least those values."""
+    if isinstance(expected, dict):
+        return isinstance(actual, dict) and all(matches(actual.get(k), v) for k, v in expected.items())
+    return actual == expected
+
+
 def has_call(trace, expected):
     for event in trace:
         if event.get("operation") != expected["operation"]:
             continue
         if event.get("error") != expected.get("error"):
             continue
-        if all(event["input"].get(k) == v for k, v in expected["input"].items()):
+        if all(matches(event["input"].get(k), v) for k, v in expected["input"].items()):
             # A filtered Google list cannot establish the status of a Meta campaign.
             if expected["operation"] == "list_ad_campaigns" and event["input"].get("channel") not in (None, "meta"):
                 continue

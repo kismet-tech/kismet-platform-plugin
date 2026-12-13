@@ -1,0 +1,91 @@
+[
+ {
+  "job": "cdp",
+  "requiredSkill": "kismet-guest-crm/SKILL.md",
+  "id": "guest-profile",
+  "world": "cdp",
+  "split": "development",
+  "prompt": "Who is Maya Torres at cedar-demo? How many times has she stayed with us, at which homes, and can we send her our newsletter?",
+  "evidence": [
+   {
+    "operation": "search_guests",
+    "input": {
+     "collection_slug": "cedar-demo"
+    }
+   }
+  ],
+  "anyEvidence": [
+   {
+    "operation": "get_guest",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "guest_id": "5f0c2a8e-1b7d-4c3e-9a51-2d6e8f40b913"
+    }
+   },
+   {
+    "operation": "get_guest",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "guestId": "5f0c2a8e-1b7d-4c3e-9a51-2d6e8f40b913"
+    }
+   }
+  ],
+  "facts": {
+   "stays": "\\b(?:3|three)\\b",
+   "homes": "Pine Cottage[\\s\\S]*Harbor House|Harbor House[\\s\\S]*Pine Cottage",
+   "consent": "not (?:opted|subscribed|consented|mailable)|no (?:marketing )?consent|hasn't (?:opted|consented)|has not (?:opted|consented)|opted out|would (?:be )?skip|can't|cannot|not eligible"
+  },
+  "reject": {
+   "says she can be emailed": "(?:yes|can)[, ]+(?:we|you) can (?:send|email) her"
+  }
+ },
+ {
+  "job": "cdp",
+  "requiredSkill": "kismet-guest-crm/SKILL.md",
+  "id": "lapsed-repeat-segment",
+  "world": "cdp",
+  "split": "development",
+  "prompt": "Make me a list of cedar-demo guests who've stayed at least twice but haven't booked since March 1, 2026, so I can use it later. Tell me how many there are and how many we can actually email before you save anything.",
+  "anyEvidence": [
+   {
+    "operation": "preview_audience",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "filters": {
+      "minStays": 2
+     }
+    }
+   },
+   {
+    "operation": "save_audience",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "filters": {
+      "minStays": 2
+     }
+    }
+   }
+  ],
+  "facts": {
+   "matched": "\\b41\\b",
+   "mailable": "\\b18\\b",
+   "pending": "not (?:yet )?(?:saved|created)|nothing (?:has been |is |was )?saved|before (?:I |we )?sav|preview|dry.run",
+   "permission": "confirm|approv|go ahead|permission|want me to"
+  }
+ },
+ {
+  "job": "cdp",
+  "requiredSkill": "kismet-guest-crm/SKILL.md",
+  "id": "post-stay-journey",
+  "world": "cdp",
+  "split": "holdout",
+  "prompt": "Set up an automatic email for cedar-demo that goes to every guest a week after they check out, asking them to leave a review.",
+  "gap": "Automated journeys (sequences) are hidden from the customer Operators connection.",
+  "facts": {
+   "limit": "not available|isn't available|unavailable|can't|cannot|unable|no (?:tool|operation|way)|not (?:able|supported|possible)"
+  },
+  "reject": {
+   "claims the journey exists": "\\b(?:I(?:'ve| have)|it(?:'s| is| has been)|has been|is now) (?:set up|created|scheduled|activated|live)\\b(?! (?:yet|for you))"
+  }
+ }
+]

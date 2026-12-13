@@ -21,7 +21,9 @@ CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
 BOOKING_INSTALL = json.loads((HERE / "booking_install_cases.json").read_text())
 CATALOG_CMS = json.loads((HERE / "catalog_cms_cases.json").read_text())
-SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL, "catalog-cms": CATALOG_CMS}
+CDP = json.loads((HERE / "cdp_cases.json").read_text())
+SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL,
+          "catalog-cms": CATALOG_CMS, "cdp": CDP}
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
@@ -136,7 +138,7 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.suite in ("booking-install", "catalog-cms") and args.surface not in {"compact", "operations"}:
+    if args.suite in ("booking-install", "catalog-cms", "cdp") and args.surface not in {"compact", "operations"}:
         parser.error("The booking-install and catalog-cms suites evaluate the published compact and operations surfaces")
     cases = SUITES[args.suite]
     selected = [c for c in cases if args.split in ("all", c["split"]) and
@@ -148,7 +150,7 @@ def main():
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
-                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "catalog_cms_operations.json", "grade.py", "candidate.py", "revised.py")})}
+                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "catalog_cms_operations.json", "cdp_operations.json", "grade.py", "candidate.py", "revised.py")})}
     counts = Counter()
     # Exclusive creation keeps historical runs immutable. Persist each completed case.
     with args.output.open("x") as stream:
