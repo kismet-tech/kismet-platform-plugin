@@ -1,7 +1,7 @@
 {
   "name": "kismet-operators",
   "version": "0.3.5",
-  "description": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
+  "description": "Grow direct bookings for your hotel or vacation rental business. Preview the path from search to reservation on your own website. Make your properties and rates easier for AI travel assistants to find when travelers ask where to stay. Find open nights worth promoting, build an audience of past guests, and draft an email that gives them a reason to return. Run targeted ads and see which campaigns led to reservations.",
   "author": {
     "name": "Kismet"
   },
@@ -16,8 +16,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Kismet for Operators",
-    "shortDescription": "Get started with Kismet and grow direct bookings.",
-    "longDescription": "Kismet for Operators helps vacation rental managers and hoteliers learn how to sign up and plan direct bookings on their website. Sign in to preview the booking experience, manage listings and guest audiences, review email and ad performance, trace bookings to campaigns and configure webhooks.",
+    "shortDescription": "Win more direct bookings",
+    "longDescription": "Grow direct bookings for your hotel or vacation rental business. Preview the path from search to reservation on your own website. Make your properties and rates easier for AI travel assistants to find when travelers ask where to stay. Find open nights worth promoting, build an audience of past guests, and draft an email that gives them a reason to return. Run targeted ads and see which campaigns led to reservations.",
     "developerName": "Kismet",
     "category": "Productivity",
     "capabilities": [
@@ -27,9 +27,9 @@
     ],
     "websiteURL": "https://kismet.travel/",
     "defaultPrompt": [
-      "How do I sign up for Kismet and get my first property ready for direct bookings?",
-      "Analyze performance across my Kismet collections.",
-      "Help me safely preview a Kismet catalog or campaign change."
+      "Show me what booking direct could look like on my website. Can AI travel assistants find my properties?",
+      "Which nights should I promote, and which past guests should I invite back?",
+      "Which ads led to bookings, and where should I spend next?"
     ],
     "brandColor": "#111827",
     "composerIcon": "./assets/kismet-icon.png",

@@ -4,7 +4,7 @@ The official plugin marketplace for building on and operating
 [Kismet](https://kismet.travel). It contains two deliberately separate
 plugins:
 
-- `kismet-operators` helps operators get started with Kismet and grow direct bookings.
+- `kismet-operators` helps hotels and vacation rental managers win more direct bookings.
 - `kismet-developer` gives coding agents public, build-time guidance for the
   Developer API, SDK, Fixtures, and integration validation.
 
@@ -13,12 +13,13 @@ Developer MCP because it does not install repository-backed plugin bundles.
 
 ## Kismet for Operators
 
-New to Kismet? [Check signup availability](https://kismet.travel/create) and
-ask your assistant what you need to get your first property ready for direct
-bookings. If access is by invitation, the signup page offers a demo.
+Preview the path from search to booking on your own website and get your
+properties ready for AI travel assistants to discover. Find nights worth
+promoting, build audiences of past guests, draft email campaigns, and see
+which ads led to reservations.
 
-Once you sign in, ask your assistant to preview booking on your website,
-find open nights worth promoting or see which campaigns led to bookings.
+New to Kismet? [Check signup availability](https://kismet.travel/create).
+If access is by invitation, the signup page offers a demo.
 Your role and enabled features determine the actions available for each collection.
 
 ## What you get
