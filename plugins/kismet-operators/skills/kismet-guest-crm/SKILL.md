@@ -1,6 +1,6 @@
 ---
 name: kismet-guest-crm
-description: Work a collection's guest CRM/CDP through the authenticated Kismet User MCP — find repeat guests, whales, and win-back candidates; read one guest's full record (addresses, trips, live audience membership); write internal team notes; and turn any search into a saved, targetable audience. Use for guest lookups, relationship questions ("who has stayed more than once?"), pre-send audience checks, and CRM note-keeping.
+description: Work a collection's guest CRM/CDP through the authenticated Kismet User MCP — find repeat guests, whales, and win-back candidates; read one guest's full record (addresses, trips, live audience membership); write internal team notes; and turn any search into a saved, targetable audience. Use for guest lookups, relationship questions ("who has stayed more than once?"), pre-send audience checks, and CRM note-keeping. Mailable counts (marketing consent) come from preview_audience, not search_guests. Automated journeys (sequences) are not available on this connection: say so plainly and never describe one as set up.
 ---
 
 # Kismet Guest CRM

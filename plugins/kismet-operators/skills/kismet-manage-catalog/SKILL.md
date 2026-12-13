@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet Platform collections, property groups, properties, stored attributes (metafields), FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating a group landing page on Kismet (draft or published), updating group content, recording or reading a fact kept on each home, a group or the collection (for example ski-in, hot tub, view), editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet groups through the authenticated User MCP.
+description: Manage Kismet Platform collections, property groups, properties, stored attributes (metafields), FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating a group landing page on Kismet (draft or published), updating group content, recording or reading a fact kept on each home, a group or the collection (for example ski-in, hot tub, view), editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet groups through the authenticated User MCP. For metafields a home is owner_type product, with its slug as owner_id; define before set.
 ---
 
 # Kismet Catalog Management
