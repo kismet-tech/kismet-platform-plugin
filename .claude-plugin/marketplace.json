@@ -12,7 +12,7 @@
     {
       "name": "kismet-operators",
       "source": "./plugins/kismet-operators",
-      "description": "Grow direct bookings for your hotel or vacation rental business. Preview the path from search to reservation on your own website. Make your properties and rates easier for AI travel assistants to find when travelers ask where to stay. Find open nights worth promoting, build an audience of past guests, and draft an email that gives them a reason to return. Run targeted ads and see which campaigns led to reservations.",
+      "description": "Your guestbook tells the story of your hotel or vacation rental business. See who comes back year after year, where they stayed, and who might be ready for another visit. Build an audience of guests who opted in and draft a personal invitation to return. Reach new guests with targeted ads, see which campaigns led to reservations, and preview a website where travelers can book direct and AI travel assistants can find your properties and rates.",
       "version": "0.3.5",
       "author": {
         "name": "Kismet",
