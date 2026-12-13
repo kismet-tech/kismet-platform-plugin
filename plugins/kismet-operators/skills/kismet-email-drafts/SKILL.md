@@ -1,26 +1,16 @@
 ---
 name: kismet-email-drafts
-description: Find an existing unscheduled email campaign and its dashboard review link, save a requested draft, or write guestbook copy. Look up a named campaign with get_campaign_stats. When asked for wording, write the subject and guest message here directly. When asked to leave emails in the dashboard, find the audiences and save unscheduled campaigns. Report a save only with its returned draft ID and review link.
+description: Save an unscheduled guest email, retrieve a named campaign and its review link, or write copy in chat. Use execute for campaign records. Only report a saved draft after the action returns its ID and standalone review URL.
 ---
 
-# Prepare email drafts
+# Guest email drafts
 
-For a copy request, write the actual emails in chat. Label each audience, give its subject and guest-facing body, and stop there. Use only supplied facts about the property, guest, and offer. Keep shared copy consistent and include an incentive only for the audience the operator specified. Use booking links or coupon codes only when supplied by the operator or an authorized tool.
+**Find a draft.** Run the read action even if the operator only asks whether the draft exists. In the compact connector, call `search` with `operation: get_campaign_stats` to see the schema. Call `execute` with that operation and an input containing `collection_slug` and `campaign_name` from the request. If the operator gives the draft ID, pass `campaign_id` instead. Searching the tool catalog or listing audiences checks zero campaigns.
 
-When someone asks whether an email was saved or where to open it, call `get_campaign_stats` with the original campaign name and collection slug, or its known campaign ID. An audience list identifies groups of people and cannot establish whether a campaign exists. If several campaigns match, ask which one. If the lookup says “not found or not accessible,” say you could not find it in the accessible collection. A stored unscheduled draft has status DRAFT and an empty schedule. Give its ID and the returned standalone preview URL. A results link opens analytics.
+Report the ID and exact `campaign.previewUrl` when the returned campaign is a DRAFT and `scheduledAt` is null. If there are multiple matches, ask which campaign. If no accessible campaign matches, say so. A results URL opens analytics.
 
-For a new dashboard draft, look up the named audience in the signed-in collection. A saved audience's size can differ from the number eligible to receive a send. Preserve the audience, subject and body through confirmation. Leave the send time empty.
+**Save an unscheduled draft.** Inspect the `create_email_campaign` operation, then execute it. Use `collection_slug`, campaign `name`, `subject`, exact saved `audience_name` and guest-facing `body_text` if the schema offers them. For a connection using rich content, look up the audience ID and supply the body as a document containing paragraph blocks with text nodes.
 
-If the connection offers `create_email_campaign`, put the returned audience ID in `audience_ids`. Supply the subject separately. For plain guest copy, use one paragraph per block, shaped like this:
+An explicit request to save authorizes the unscheduled write. After the preview, execute `nextCallIfSaveRequested` when supplied, or repeat the verified inputs with `confirm: true`. A note promising to call the tool leaves the dashboard untouched. Use the returned ID and exact standalone review URL for each saved draft. If either is missing, run the scoped campaign lookup before retrying. Another create may duplicate the draft. Sending and scheduling require separate instructions.
 
-```json
-{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"We would love to welcome you back."}]}]}
-```
-
-If body validation fails, correct the content and keep the verified collection and audience IDs. A body error says nothing about audience access.
-
-A preview is a separate step. When the operator asked to save, follow the tool's confirmation instructions for those exact inputs. A preview ID identifies proposed copy. Only a successful write or scoped readback can identify a stored draft.
-
-Report each saved audience with its persisted draft ID and the exact review link returned for that ID. Verify draft status and an empty schedule. If a write returns an incomplete receipt, use a scoped readback when available. Otherwise say which draft you could not verify. Retrying an uncertain write can create duplicates. Report partial success per audience.
-
-Sending and scheduling require separate authorization. A delivery blocker can still allow an unscheduled draft.
+**Write copy only.** Put the subject and guest-facing body in chat. Leave the dashboard untouched. Use the facts supplied, keep shared copy consistent and apply any incentive only to the designated audience.

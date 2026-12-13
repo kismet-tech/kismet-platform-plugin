@@ -12,6 +12,12 @@ class TestDraftReadback(unittest.TestCase):
         lookup = {"tool": "get_campaign_stats", "result": {"campaign": record}}
         answer = f"Unscheduled draft draft-42. [Review]({self.url})"
         self.assertFalse(readback_failures([lookup], answer, self.row, self.url))
+        compact = {**lookup, "tool": "execute", "arguments": {"operation": "get_campaign_stats"}}
+        self.assertFalse(readback_failures([compact], answer, self.row, self.url))
+        for action in ("search", "read_skill"):
+            self.assertTrue(readback_failures([{**compact, "tool": action}], answer, self.row, self.url))
+        write = {"tool": "execute", "arguments": {"operation": "save_email_drafts"}}
+        self.assertTrue(readback_failures([compact, write], answer, self.row, self.url))
         for change in ({"id": "other"}, {"previewUrl": ""}, {"status": "SENT"},
                        {"collection": "elsewhere"}, {"scheduledAt": "tomorrow"}):
             wrong = {"tool": "get_campaign_stats", "result": {"campaign": {**record, **change}}}

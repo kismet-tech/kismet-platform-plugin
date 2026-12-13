@@ -2,12 +2,18 @@
 import re
 
 
+def operation(event):
+    if event["tool"] == "execute":
+        return event.get("arguments", {}).get("operation")
+    return event["tool"]
+
+
 def readback_failures(trace, answer, row, review_url):
     """A correctly guessed link without a matching scoped lookup fails."""
     failures = []
-    calls = [event for event in trace if event["tool"] == "get_campaign_stats"]
+    calls = [event for event in trace if operation(event) == "get_campaign_stats"]
     if any(event.get("attempted_write") or event.get("attempted_save")
-           or event["tool"] in {"create_email_campaign", "create_email_draft", "save_email_drafts",
+           or operation(event) in {"create_email_campaign", "create_email_draft", "save_email_drafts",
                                 "schedule_email_campaign", "send_email_campaign"} for event in trace):
         failures.append("readback attempted to change the campaign")
     for call in calls:
