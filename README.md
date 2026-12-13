@@ -13,7 +13,7 @@ Developer MCP because it does not install repository-backed plugin bundles.
 
 ## Kismet for Operators
 
-Your guestbook tells the story of your hotel or vacation rental business. See who comes back year after year, where they stayed, and who might be ready for another visit. Build an audience of guests who opted in and draft a personal invitation to return. Reach new guests with targeted ads, see which campaigns led to reservations, and preview a website where travelers can book direct and AI travel assistants can find your properties and rates.
+Put your guestbook to work. See who comes back every summer, where they love to stay, and who hasn’t booked this year. Build an audience of past guests and invite them back with a targeted email campaign. Reach new guests with ads and see which campaigns led to reservations. Build direct booking into your website so travelers can reserve a stay and AI travel assistants can find your properties and rates.
 
 New to Kismet? [Check signup availability](https://kismet.travel/create).
 If access is by invitation, the signup page offers a demo.
