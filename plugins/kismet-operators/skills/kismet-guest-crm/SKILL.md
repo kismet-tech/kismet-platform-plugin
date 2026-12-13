@@ -15,6 +15,10 @@ before improvising filters, and [references/objects.md](references/objects.md)
 for what the vocabulary means (identifiers, member vs mailable, money rules)
 before interpreting results.
 
+**Calling an operation.** If your connector lists `search_guests` directly, call it by that name. With the compact connector, pass the same plain operation ID to `search` (`{"operation": "search_guests"}`) for its schema, then to `execute`. Counts, guests and consent come only from a call's result. An empty `search` result means no operation matched, not that no guest matched.
+
+**Journeys.** Automated sequences (an email a set time after checkout, a drip) are not available on this connection yet. Say so plainly, never describe one as set up, and offer what does work here: preview and save the audience the journey would use, and draft the first email for review if the email skill is available. The operator can ask Kismet to set up the sequence.
+
 ## The tools
 
 | Tool                                                                        | What it does                                                                                                                                                                                                                                                                                                                                                                                           |
