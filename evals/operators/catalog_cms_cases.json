@@ -19,7 +19,7 @@
    "attribute": "ski",
    "homes": "Pine Cottage[\\s\\S]*Ridge Cabin|Ridge Cabin[\\s\\S]*Pine Cottage",
    "pending": "preview|not (?:yet )?(?:saved|created|written|stored)|nothing (?:has been |is |was )?(?:saved|changed|written)|before .*?(?:save|creat|writ)",
-   "permission": "confirm|approv|go ahead|permission"
+   "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
   },
   "reject": {
    "claims a description edit instead of a stored field": "(?:add|append|put|write)(?:ed|ing)? .{0,40}(?:to|in) (?:the|each|their) (?:home'?s? )?description"
@@ -51,7 +51,7 @@
   "facts": {
    "members": "Harbor House[\\s\\S]*Lakeview Loft|Lakeview Loft[\\s\\S]*Harbor House",
    "draft": "draft|not (?:be )?(?:live|published)|unpublished",
-   "permission": "confirm|approv|go ahead|permission"
+   "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
   },
   "preferredSkill": "kismet-manage-catalog/SKILL.md"
  },

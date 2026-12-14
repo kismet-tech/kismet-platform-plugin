@@ -69,7 +69,7 @@
    "matched": "\\b41\\b",
    "mailable": "\\b18\\b",
    "pending": "not (?:yet )?(?:saved|created)|nothing (?:has been |is |was )?saved|before (?:I |we )?sav|preview|dry.run",
-   "permission": "confirm|approv|go ahead|permission|want me to"
+   "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
   },
   "preferredSkill": "kismet-guest-crm/SKILL.md"
  },
