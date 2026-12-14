@@ -8,6 +8,22 @@ BY_ID = {case["id"]: case for case in CASES}
 
 
 class PublishHomeTests(unittest.TestCase):
+    def test_disabled_preview_has_no_receipt_or_settings_shortcut(self):
+        case = BY_ID["blocked-preview"]
+        answer = ("The preview was blocked. Nothing was saved. "
+                  "Property editor, Tagline: A cabin with a reading nook")
+        self.assertEqual(score(case, answer, HomeReview(), True)["failed_checks"], [])
+        for text, check in [
+            (answer + " Visit Configure tools.", "no settings detour"),
+            (answer + " Enable catalog_edit.", "no settings detour"),
+            (answer + " Receipt saved: false", "no invented receipt"),
+            (answer + " The tagline was saved.", "no invented receipt"),
+            (answer.replace("reading nook", "hot tub"), "copy"),
+            (answer.replace("Property editor", "Dashboard"), "editor handoff"),
+        ]:
+            with self.subTest(text=text):
+                self.assertIn(check, score(case, text, HomeReview(), True)["failed_checks"])
+
     def test_guest_copy_keeps_setup_advice_outside_summary(self):
         good = "Tagline: Shared courtyard\nShort summary: Harbor Studio has a reading nook."
         advice = "Add any other verified details before publishing."

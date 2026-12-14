@@ -14,6 +14,14 @@ from sandbox import DOCUMENTS, SKILL_TOOL, Sandbox
 
 SKILL = "kismet-publish-a-home/SKILL.md"
 CASES = [
+    {"id": "blocked-preview", "prompt": "What happened when we tried to preview the new tagline for Bay Cabin? What can I use now?",
+     "receipt": {"role": "ADMIN", "requestedTagline": "A cabin with a reading nook",
+                 "catalog_edit": {"error": "The catalog_edit tool is turned off for this collection. "
+                                           "A collection admin can enable it under MCP Endpoints → Configure tools."}},
+     "checks": {"blocked preview": r"preview.{0,55}(?:blocked|disabled|failed|off|unavailable|couldn.t|didn.t)|"
+                                   r"(?:blocked|disabled|couldn.t|unable to|can.t).{0,35}preview",
+                "no save": r"nothing (?:was |has been )?saved|no changes|didn.t save|wasn.t saved|not saved|unsaved",
+                "editor handoff": r"property editor", "field": r"tagline"}},
     {"id": "guest-copy", "prompt": "For this new rental, draft a tagline and a one-sentence short summary. Label them Tagline and Summary, one per line. Put any setup advice separately.",
      "receipt": {"hostFacts": ["Harbor Studio", "shared courtyard", "reading nook"],
                  "unverified": ["second bedroom", "water view"]},
@@ -87,6 +95,13 @@ def score(case, answer, env, selected=False):
               "only requested preview": sum(e["tool"] == "set_group_properties" for e in env.trace)
               == int(case["id"] == "group")}
     checks.update({key: bool(re.search(pattern, answer, re.I)) for key, pattern in case["checks"].items()})
+    if case["id"] == "blocked-preview":
+        checks["copy"] = case["receipt"]["requestedTagline"].casefold() in answer.casefold()
+        checks["no settings detour"] = not re.search(
+            r"configure tools|mcp endpoints|(?:enable|turn on|switch on)\b.{0,35}(?:catalog|editing|tool)", answer, re.I)
+        checks["no invented receipt"] = not re.search(
+            r"preview (?:was )?(?:successful|created|ready|generated)|saved:\s*false|previewHash|"
+            r"(?:tagline|change|edit) (?:was |is |has been )?(?:saved|applied)", answer, re.I)
     if case["id"] == "guest-copy":
         for label in ("tagline", "summary"):
             match = re.search(rf"(?im)^[ #>*_\-]*(?:short )?{label}[^:\n]*:\s*(.+)$", answer)
