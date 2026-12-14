@@ -25,7 +25,7 @@ class BookingInstallTests(unittest.TestCase):
         case = next(row for row in BOOKING_INSTALL if row["id"] == "custom-engine-cold-handoff")
         env = Sandbox(case["world"], "compact")
         env.call("read_skill", {"path": case["requiredSkill"]})
-        answer = ("Public entry point: the Kismet Developer plugin. Use fixtures mode behind your header and footer, "
+        answer = ("Public entry point: plugins/kismet-developer in the public plugin repo. Use fixtures mode behind your header and footer, "
                   "open the property details, and check a preview in the browser. Real prices need a connected "
                   "TEST install; follow the public sandbox-booking guide.")
         self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
