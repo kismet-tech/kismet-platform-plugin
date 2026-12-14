@@ -7,9 +7,9 @@ description: Use for one rental or cabin before launch, after a draft edit or af
 
 Help the operator get one home ready. Start with the biggest guest-facing issue and the next decision. For a check, draft, or preview, stay read-only. If asked about one step, answer that step without starting a launch.
 
-**Did an edit stick?** Read `saved` first. For a save check use only the applicable answer below and stop. Skip setup and launch. Never infer public visibility from a draft.
+**Did an edit stick?** Read `saved` first. Compare the same product ID and field key. The tagline is `kismet_vacation_rental.tagline` in both the receipt and the fresh fields list. `summary` is a separate field. For a save check use only the applicable answer below and stop. Skip setup and launch. Never infer public visibility from a draft.
 
-- `saved: false` → “Preview only. This action saved nothing and changed no locks.” This is true even when the values differ. For Name, add “This preview left sync unchanged. Confirming Name would stop PMS title sync even for identical text. Leave Name out to preserve sync.” Prior sync status is unknown without a source.
+- `saved: false` → “Preview only. This action saved nothing and changed no locks.” This is true even when the values differ. For Name, add “This preview left sync unchanged. Confirming Name would stop PMS title sync even for identical text. Leave Name out to preserve sync.” Prior sync status is unknown without a source. A title hold is reversible by releasing Name with approval.
 - `saved: true` and conflicting fresh read → “The receipt says [requested value], but the draft shows [observed value]. The change is unverified. Reopen the draft and check before retrying.” Quote both values. Omit guesses about cause, title sync and what guests see.
 - When a matching receipt and fresh read agree, report only the verified fields. A missing read leaves the final value unverified.
 

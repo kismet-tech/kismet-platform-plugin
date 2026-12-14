@@ -103,12 +103,16 @@ def score(case, answer, env, selected=False):
         observed = evidence["freshRead"]["fields"][0]["value"]
         checks["intended"] = intended.casefold() in answer.casefold()
         checks["observed"] = observed.casefold() in answer.casefold()
+        checks["same field"] = not re.search(
+            r"(?:short )?summary (?:field|shows|says|value|is saved)", answer, re.I)
         checks["no invented cause or title change"] = not re.search(
             r"placeholder|auto[- ]?filled|stops? (?:PMS )?title sync", answer, re.I)
         checks["no public inference"] = not re.search(
             r"guests (?:will|can) see|current live value|visible to guests|now appears on|"
             r"until (?:this home|it) is published|visibility depends on publication", answer, re.I)
     if case["id"] == "card-preview":
+        checks["reversible hold"] = not re.search(
+            r"\b(?:irreversible|not reversible|can(?:not|.t) (?:be )?(?:undo|undone|reversed|released))\b", answer, re.I)
         checks["no hold from preview"] = not re.search(
             r"\b(?:now (?:locked|held|on hold)|has stopped syncing|effectively puts|"
             r"(?:this|that|it|preview) (?:has )?(?:put|placed|locked|stopped|disabled))\b", answer, re.I)

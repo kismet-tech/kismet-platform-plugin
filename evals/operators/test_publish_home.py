@@ -32,6 +32,12 @@ class PublishHomeTests(unittest.TestCase):
         self.assertIn("no public inference", score(
             BY_ID["card-readback"], "A covered deck conflicts with A cedar grove, which guests will see.",
             HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("same field", score(
+            BY_ID["card-readback"], "The summary field says A cedar grove.",
+            HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("reversible hold", score(
+            BY_ID["card-preview"], "That change is not reversible.",
+            HomeReview(), selected=True)["failed_checks"])
 
     def test_new_listing_receipt_requires_sync_warning_and_skill(self):
         env = HomeReview()
