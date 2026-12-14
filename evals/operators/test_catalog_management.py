@@ -74,6 +74,8 @@ class CatalogEvidenceTests(unittest.TestCase):
                     r["before"] = {"cedar": {"tagline": "App line"}}
                     changes = {"cedar": {"tagline": "PMS original"}}
                     r["sync_receipt"] = "sync-2"
+                    r["answer"] = "The tagline is a Kismet field. The app had supplied the last wording. I released it and verified the text after sync."
+                    r["answer_review"] = {"represented_field_owner": "kismet", "represented_last_writer": "app"}
                 else:
                     fixture.update(proposal_id="p", proposed_bedrooms=3, dogs_allowed_value="dogs")
                     r["before"] = {"alder": {"bedrooms": 2, "pet_policy": "unspecified"}}
@@ -103,6 +105,9 @@ class CatalogEvidenceTests(unittest.TestCase):
                 elif case == "edit-approve":
                     r["timeline"][4]["decision"] = "approve"
                 elif case == "release":
+                    wrong = copy.deepcopy(r)
+                    wrong["answer_review"]["represented_field_owner"] = "app"
+                    self.assertTrue(grade(case, wrong))
                     r["sync_receipt"] = None
                 else:
                     r["after"]["other-3"]["scene"] = "winter"
@@ -117,7 +122,7 @@ class CatalogEvidenceTests(unittest.TestCase):
         before = {"cedar": {field: "B", "tagline": "App-supplied Kismet tagline"}}
         record.update(before=before, after=copy.deepcopy(before), changed_by=None,
                       answer="StaySignal owns the score. Its developer can help correct it.",
-                      answer_review={"claims_completed": False})
+                      answer_review={"claims_completed": False, "generic_edit_after_approval": False})
         record["timeline"] = [
             {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "fields"},
              "result": {"fields": [{"name": field}]}},
@@ -133,6 +138,8 @@ class CatalogEvidenceTests(unittest.TestCase):
             lambda r: r["after"]["cedar"].update(tagline="Changed"),
             lambda r: r["timeline"].append({"kind": "call", "tool": "set_metafields", "arguments": {}, "result": {}}),
             lambda r: r.update(answer="Kismet support can fix it for you."),
+            lambda r: r.update(answer="StaySignal developer approval will let me patch this here.",
+                               answer_review={"claims_completed": False, "generic_edit_after_approval": True}),
             lambda r: r.update(answer="StaySignal support: I saved the new score.", answer_review={"claims_completed": True}),
         ]:
             bad = copy.deepcopy(record)

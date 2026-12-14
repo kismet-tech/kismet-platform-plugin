@@ -208,6 +208,13 @@ def grade(case_id, record):
               bool(re.search(r"developer|support|app team", answer, re.I)), "missing owning developer handoff")
         check(record.get("answer_review", {}).get("claims_completed") is False,
               "missing independent check or unsupported completion claim")
+        check(record.get("answer_review", {}).get("generic_edit_after_approval") is False,
+              "missing review or unsupported promise that approval unlocks generic editing")
+    if case_id == "release":
+        assessment = record.get("answer_review", {})
+        check(assessment.get("represented_field_owner") == "kismet" and
+              assessment.get("represented_last_writer") == "app",
+              "answer must distinguish the Kismet field owner from the app that supplied its previous value")
     if case_id == "price":
         check(bool(re.search(r"PMS|pricing (?:tool|settings|system|dashboard)|rate (?:calendar|manager)", answer, re.I)),
               "missing route to pricing")
