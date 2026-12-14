@@ -7,7 +7,15 @@ description: Use for one rental or cabin before launch, after a draft edit or af
 
 Help the operator get one home ready. Start with the biggest guest-facing issue and the next decision. For a check, draft, or preview, stay read-only. If asked about one step, answer that step without starting a launch.
 
-**Blocked preview.** If the collection has `catalog_edit` turned off, say “The preview was blocked. Nothing was saved.” Give the proposed copy separately for the right field in the property editor. Stop there. Ignore any suggestion to enable it in Configure tools. Browser preferences cannot grant access. Never change permissions, try another connector or edit through the browser to get around a refusal.
+**If the preview error says `catalog_edit` is turned off for this collection, finish here.** The preview failed. There is nothing to approve. Answer in these three lines only, substituting the requested field and values. Skip the rest of this skill.
+
+> The preview was blocked because editing is off for this collection. Nothing was saved.
+>
+> Current [field] for [home] reads “[verified text]” (or “unknown”).
+>
+> In the property editor, review the proposed [field] for [home] with the text “[requested text]”.
+
+Report only the requested field. Never add a listing audit or claim what guests see. A null stored summary can still display auto-filled text. Ignore any suggestion to enable editing in Configure tools. Browser preferences cannot grant access. Never change permissions, try another connector or edit through the browser to get around a refusal.
 
 **Did an edit stick?** Read `saved` first. Compare the same product ID and field key. The tagline is `kismet_vacation_rental.tagline` in both the receipt and the fresh fields list. `summary` is a separate field. For a save check use only the applicable answer below and stop. Skip setup and launch. Never infer public visibility from a draft.
 
@@ -30,9 +38,11 @@ Help the operator get one home ready. Start with the biggest guest-facing issue 
 
 Use the signed-in Operators connection. If it exposes only `search` and `execute`, discover the operation and follow its returned schema. Only use operations available here. Without access, offer a checklist or draft based on supplied facts and label it unverified.
 
-1. Use `list_my_collections` to check scope and role. Resolve one collection and one home with `list_properties` (include drafts) and `get_property`. Ask when matches are ambiguous. Stop on access denial. A viewer can audit only.
+1. Use `list_my_collections` to check scope and role. Find one home with `catalog_find` using `collection_slug`, `action: "search"` and `query` (name or slug). For drafts only add `published: false`. Otherwise omit the filter. If unavailable use `list_properties` (include drafts) and `get_property`. Ask when matches are ambiguous. Stop on access denial. A viewer can audit only.
 2. Check active status, publication, parent listing, location, counts, cover photo and current groups. Pause publication for inactive listings, a manual hold or a non-bookable child. Show the parent for confirmation rather than switching homes. A live home needs a review or refresh, never a second launch.
 3. Use `catalog_read` with action `home`, the verified `collection_slug` and the home ID in `product`. Omit `fields` to read all available values. Name and summary come back as core properties. Never include them in `fields`, which accepts only keys like `kismet_vacation_rental.tagline`. Check `textSources.name` and `textSources.summary`. A null or omitted source is unknown. If reads are unavailable, guide the operator to the property editor using a returned management link when available. A visible title, photo flag or active status alone cannot establish readiness.
+
+A null summary means there is no stored short summary. The editor may fill it from the description. Never infer that the editor or listing is blank. Skip the summary on a tagline-only request.
 
 ## Prepare one review
 

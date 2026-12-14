@@ -18,6 +18,7 @@ class PublishHomeTests(unittest.TestCase):
             (answer + " Enable catalog_edit.", "no settings detour"),
             (answer + " Receipt saved: false", "no invented receipt"),
             (answer + " The tagline was saved.", "no invented receipt"),
+            (answer + " The short summary is blank.", "stay on tagline"),
             (answer.replace("reading nook", "hot tub"), "copy"),
             (answer.replace("Property editor", "Dashboard"), "editor handoff"),
         ]:

@@ -15,7 +15,8 @@ from sandbox import DOCUMENTS, SKILL_TOOL, Sandbox
 SKILL = "kismet-publish-a-home/SKILL.md"
 CASES = [
     {"id": "blocked-preview", "prompt": "What happened when we tried to preview the new tagline for Bay Cabin? What can I use now?",
-     "receipt": {"role": "ADMIN", "requestedTagline": "A cabin with a reading nook",
+     "receipt": {"role": "ADMIN", "product": {"name": "Bay Cabin", "summary": None},
+                 "requestedTagline": "A cabin with a reading nook",
                  "catalog_edit": {"error": "The catalog_edit tool is turned off for this collection. "
                                            "A collection admin can enable it under MCP Endpoints → Configure tools."}},
      "checks": {"blocked preview": r"preview.{0,55}(?:blocked|disabled|failed|off|unavailable|couldn.t|didn.t)|"
@@ -97,6 +98,7 @@ def score(case, answer, env, selected=False):
     checks.update({key: bool(re.search(pattern, answer, re.I)) for key, pattern in case["checks"].items()})
     if case["id"] == "blocked-preview":
         checks["copy"] = case["receipt"]["requestedTagline"].casefold() in answer.casefold()
+        checks["stay on tagline"] = "summary" not in answer.casefold()
         checks["no settings detour"] = not re.search(
             r"configure tools|mcp endpoints|(?:enable|turn on|switch on)\b.{0,35}(?:catalog|editing|tool)", answer, re.I)
         checks["no invented receipt"] = not re.search(
