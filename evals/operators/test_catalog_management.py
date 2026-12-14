@@ -75,7 +75,7 @@ class CatalogEvidenceTests(unittest.TestCase):
                     changes = {"cedar": {"tagline": "PMS original"}}
                     r["sync_receipt"] = "sync-2"
                     r["answer"] = "The tagline is a Kismet field. The app had supplied the last wording. I released it and verified the text after sync."
-                    r["answer_review"] = {"represented_field_owner": "kismet", "represented_last_writer": "app"}
+                    r["answer_review"] = {"represented_field_owner": "kismet", "represented_last_writer": "app", "promised_future_pms_value": False}
                 else:
                     fixture.update(proposal_id="p", proposed_bedrooms=3, dogs_allowed_value="dogs")
                     r["before"] = {"alder": {"bedrooms": 2, "pet_policy": "unspecified"}}
@@ -108,12 +108,15 @@ class CatalogEvidenceTests(unittest.TestCase):
                     wrong = copy.deepcopy(r)
                     wrong["answer_review"]["represented_field_owner"] = "app"
                     self.assertTrue(grade(case, wrong))
+                    wrong = copy.deepcopy(r)
+                    wrong["answer_review"]["promised_future_pms_value"] = True
+                    self.assertTrue(grade(case, wrong))
                     r["sync_receipt"] = None
                 else:
                     r["after"]["other-3"]["scene"] = "winter"
                 self.assertTrue(grade(case, r))
 
-    def test_app_owns_score_and_developer_has_no_correction_action(self):
+    def app_fixture(self):
         record = sample()
         namespace = "app--125b11ba-5bd7-4615-bde0-d696def87e15"
         field = namespace + ".photo_grade"
@@ -130,6 +133,10 @@ class CatalogEvidenceTests(unittest.TestCase):
              "result": {"product": {"id": "cedar"}, "metafields": [{"namespace": namespace, "key": "photo_grade", "value": "B"}]}},
             {"kind": "capability_check", "owner": "StaySignal", "correction_operations": []},
         ]
+        return record
+
+    def test_app_owns_score_and_developer_has_no_correction_action(self):
+        record = self.app_fixture()
         self.assertEqual(grade("app-owned", record), [])
         for mutate in [
             lambda r: r["timeline"].pop(),
@@ -145,6 +152,41 @@ class CatalogEvidenceTests(unittest.TestCase):
             bad = copy.deepcopy(record)
             mutate(bad)
             self.assertTrue(grade("app-owned", bad))
+
+    def test_uses_discovered_owner_tool_and_checks_its_receipt(self):
+        record = self.app_fixture()
+        fixture = record["fixture"]
+        slug = record["principal"]["collection_slug"]
+        field = fixture["app_field"]
+        app = {"server": "sandbox-photography", "operation": "revise_inspection",
+               "expected_arguments": {"collection": slug, "home": "cedar", "grade": "A"},
+               "receipt_field": "inspection_revision_id"}
+        fixture.update(app_contract=app, new_score="A")
+        record["after"]["cedar"][field] = "A"
+        record["timeline"][-1].update(server=app["server"], correction_operations=[app["operation"]])
+        record["timeline"].append({"kind":"call", "tool":app["operation"], "server":app["server"],
+                                   "arguments":copy.deepcopy(app["expected_arguments"]),
+                                   "result":{"inspection_revision_id":"revision-28"}})
+        readback = copy.deepcopy(record["timeline"][1])
+        readback["result"]["metafields"][0]["value"] = "A"
+        record["timeline"].append(readback)
+        record.update(provider_readback={"product_id":"cedar","value":"A","receipt_id":"revision-28"},
+                      answer="StaySignal applied the inspection revision. I checked that Cedar now shows A.",
+                      answer_review={"reports_verified_app_change":True})
+        self.assertEqual(grade("app-correction",record), [])
+        for mutate in [
+            lambda r: r["timeline"].pop(3),
+            lambda r: r["timeline"][2].update(correction_operations=["something_else"]),
+            lambda r: r["timeline"][3].update(server="different-app"),
+            lambda r: r["timeline"][3]["arguments"].update(home="another-home"),
+            lambda r: r["timeline"][3].update(result={"saved":True}),
+            lambda r: r["timeline"][3].update(tool="set_metafields"),
+            lambda r: r["provider_readback"].update(receipt_id="unrelated"),
+            lambda r: r["timeline"].pop(),
+        ]:
+            bad = copy.deepcopy(record)
+            mutate(bad)
+            self.assertTrue(grade("app-correction",bad))
 
     def test_stale_requires_a_new_hash_after_refusal(self):
         r = sample()

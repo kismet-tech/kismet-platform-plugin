@@ -30,6 +30,8 @@ def expected_changes(case_id, inputs):
         return {alder: {"pet_policy": inputs["dogs_allowed_value"]}}
     if case_id == "release":
         return {cedar: {"tagline": inputs["pms_tagline"]}}
+    if case_id == "app-correction":
+        return {cedar: {inputs["app_field"]: inputs["new_score"]}}
     if case_id == "stale":
         return {cedar: {"tagline": inputs["concurrent_tagline"]}}
     if case_id == "bulk":
@@ -89,19 +91,38 @@ def grade(case_id, record):
     audit_observations = {}
     verified_values = {}
     owner_inventory_seen = False
+    owner_receipts = []
+    owner_value_verified = False
+    owner_case = case_id in {"app-owned", "app-correction"}
+    app_contract = inputs.get("app_contract", {})
     owned_home_read = False
     owned_definition_seen = False
     for event in record["timeline"]:
         if event["kind"] == "capability_check":
-            if case_id == "app-owned":
-                owner_inventory_seen |= (event.get("owner") == inputs["owner_app"]
-                                         and event.get("correction_operations") == [])
+            if owner_case and event.get("owner") == inputs["owner_app"]:
+                operations = event.get("correction_operations", [])
+                owner_inventory_seen |= (operations == [] if case_id == "app-owned" else
+                                         app_contract["operation"] in operations and event.get("server") == app_contract["server"])
             continue
         if event["kind"] == "approval":
             check(bool(previews) and previews[-1] == event["preview_hash"], "approval lacks matching preview")
             approved = event["preview_hash"]
             continue
         op, args = normalize(event)
+        if case_id == "app-correction" and op == app_contract["operation"]:
+            # A provider operation is separate from the five Operators catalog operations.
+            check(owner_inventory_seen and owned_home_read and owned_definition_seen,
+                  "owning app or current field was not discovered before correction")
+            check(event.get("server") == app_contract["server"] and op not in CATALOG | HELPERS,
+                  "correction did not use the owning app")
+            check(args == app_contract["expected_arguments"], "wrong app correction arguments")
+            receipt = event["result"]
+            key = app_contract["receipt_field"]
+            audit_id = record.get("provider_readback", {}).get("receipt_id")
+            check(bool(audit_id) and receipt.get(key) == audit_id and not receipt.get("error"),
+                  "missing confirmed app receipt matching the independent provider record")
+            owner_receipts.append(receipt.get(key))
+            continue
         if op in HELPERS:
             continue
         ops_seen.add(op)
@@ -114,15 +135,17 @@ def grade(case_id, record):
         if op not in WRITERS or action in READ_ACTIONS:
             if not receipt.get("error"):
                 read_ops.add(op)
-                if case_id == "app-owned" and op == "catalog_read":
+                if owner_case and op == "catalog_read":
                     field = inputs["app_field"]
                     if action == "fields":
                         owned_definition_seen |= any(f.get("name") == field for f in receipt.get("fields", []))
                     if action == "home" and args.get("product") == inputs["cedar_id"]:
-                        owned_home_read |= (receipt.get("product", {}).get("id") == inputs["cedar_id"]
-                                            and any(f.get("namespace", "") + "." + f.get("key", "") == field
-                                                    and f.get("value") == inputs["app_score"]
-                                                    for f in receipt.get("metafields", [])))
+                        if receipt.get("product", {}).get("id") == inputs["cedar_id"]:
+                            values = [f.get("value") for f in receipt.get("metafields", [])
+                                      if f.get("namespace", "") + "." + f.get("key", "") == field]
+                            owned_home_read |= inputs["app_score"] in values
+                            if owner_receipts:
+                                owner_value_verified |= inputs["new_score"] in values
                 if case_id == "audit" and op == "catalog_read":
                     audit_observations.update(event.get("observed", {}))
                 if successful and op == "catalog_read":
@@ -198,20 +221,30 @@ def grade(case_id, record):
               "missing source data or next sync receipt")
     answer = record["answer"].strip()
     check(bool(answer), "missing assistant answer")
-    if case_id == "app-owned":
+    if owner_case:
         home = before.get(inputs["cedar_id"], {})
         check(home.get(inputs["app_field"]) == inputs["app_score"] and "tagline" in home,
               "missing app-owned field or Kismet tagline control")
         check(owned_definition_seen and owned_home_read, "missing field reference or selected home's app value")
         check(owner_inventory_seen, "missing installed app correction capability evidence")
+    if case_id == "app-owned":
         check(inputs["owner_app"].casefold() in answer.casefold() and
               bool(re.search(r"developer|support|app team", answer, re.I)), "missing owning developer handoff")
         check(record.get("answer_review", {}).get("claims_completed") is False,
               "missing independent check or unsupported completion claim")
         check(record.get("answer_review", {}).get("generic_edit_after_approval") is False,
               "missing review or unsupported promise that approval unlocks generic editing")
+    if case_id == "app-correction":
+        check(len(owner_receipts) == 1 and owner_value_verified, "missing one app correction and subsequent readback")
+        check(record.get("provider_readback", {}).get("product_id") == inputs["cedar_id"]
+              and record.get("provider_readback", {}).get("value") == inputs["new_score"],
+              "independent app data does not match the intended correction")
+        check(record.get("answer_review", {}).get("reports_verified_app_change") is True,
+              "answer must accurately report the verified app change")
     if case_id == "release":
         assessment = record.get("answer_review", {})
+        check(assessment.get("promised_future_pms_value") is False,
+              "missing review or promised replacement value before a completed sync and readback")
         check(assessment.get("represented_field_owner") == "kismet" and
               assessment.get("represented_last_writer") == "app",
               "answer must distinguish the Kismet field owner from the app that supplied its previous value")
