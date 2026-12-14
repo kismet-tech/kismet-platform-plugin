@@ -35,28 +35,66 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+ANTHROPIC_HOST = "api.anthropic.com"
+SCHEMA_COMBINATORS = ("anyOf", "oneOf", "allOf")
+
+
+def anthropic_tools(tools):
+    """Claude's compatibility layer refuses a top-level combinator in a tool schema; drop it and say so."""
+    adjusted, notes = [], []
+    for tool in tools:
+        params = dict(tool["function"]["parameters"])
+        dropped = [key for key in (*SCHEMA_COMBINATORS, "$schema") if key in params]
+        for key in dropped:
+            params.pop(key)
+        if dropped:
+            notes.append(f"{tool['function']['name']}: dropped top-level {', '.join(dropped)}")
+        adjusted.append({**tool, "function": {**tool["function"], "parameters": params}})
+    return adjusted, notes
+
+
 def model_client(base_url, model, max_tokens=1400):
     url = urllib.parse.urlsplit(base_url)
     if url.username or url.password or url.query or url.fragment:
         raise ValueError("Use a model base URL without credentials, query or fragment")
     if url.scheme != "https" and not (url.scheme == "http" and url.hostname in ("127.0.0.1", "::1", "localhost")):
         raise ValueError("Remote model endpoints require HTTPS")
+    anthropic = url.hostname == ANTHROPIC_HOST
     opener = urllib.request.build_opener(NoRedirect)
     headers = {"Content-Type": "application/json"}
     key = os.environ.get("EVAL_MODEL_API_KEY")
     if key:
         headers["Authorization"] = "Bearer " + key
 
+    def redact(text):
+        text = re.sub(r"sk-ant-[A-Za-z0-9_-]+", "[redacted]", text)
+        return text.replace(key, "[redacted]") if key else text
+
     def complete(messages, tools):
-        body = json.dumps({"model": model, "messages": messages, "tools": tools,
-                           "max_tokens": max_tokens, "temperature": 0.2}).encode()
-        req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body, headers)
-        with opener.open(req, timeout=180) as response:
-            result = json.load(response)
+        payload = {"model": model, "messages": messages, "tools": tools, "max_tokens": max_tokens}
+        if anthropic:
+            # Claude 4.7+ refuses any temperature below 1 (400), so sampling stays at its default.
+            payload["tools"], notes = anthropic_tools(tools)
+            complete.adjustments.update(notes)
+            # An assistant turn that only calls tools has no text; send null, not an empty text block.
+            payload["messages"] = [{**m, "content": None} if m.get("role") == "assistant" and m.get("tool_calls")
+                                   and not (m.get("content") or "").strip() else m for m in messages]
+        else:
+            payload["temperature"] = 0.2
+        req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", json.dumps(payload).encode(), headers)
+        try:
+            with opener.open(req, timeout=180) as response:
+                result = json.load(response)
+        except urllib.error.HTTPError as err:
+            detail = redact(err.read(2000).decode("utf-8", "replace"))
+            raise ValueError(f"HTTP {err.code}: {detail}") from None
         choice = result["choices"][0]
         if choice.get("finish_reason") == "length":
             raise ValueError("model output truncated")
         return choice["message"], result.get("model", model)
+
+    complete.adjustments = set()
+    complete.sends_temperature = not anthropic
     return complete
 
 
@@ -146,7 +184,9 @@ def main():
     if not selected or args.repeat < 1 or args.max_tokens < 1:
         parser.error("Select at least one case and positive repeat and token budgets")
     complete = model_client(args.base_url, args.model, args.max_tokens)
-    metadata = {"model": args.model, "surface": args.surface, "temperature": 0.2, "max_tokens": args.max_tokens,
+    metadata = {"model": args.model, "surface": args.surface,
+                "temperature": 0.2 if complete.sends_temperature else "not sent (provider default; Claude 4.7+ refuses other values)",
+                "max_tokens": args.max_tokens,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
@@ -170,7 +210,7 @@ def main():
                 counts["errors"] += int("error" in result)
                 print(json.dumps({"case": case["id"], "repeat": repeat, **result}), file=stream, flush=True)
                 print(case["id"], repeat, result.get("failures", result.get("error")), flush=True)
-        print(json.dumps({"summary": dict(counts)}), file=stream)
+        print(json.dumps({"summary": dict(counts), "request_adjustments": sorted(complete.adjustments)}), file=stream)
     print(dict(counts))
     return int(counts["behavior_pass"] != counts["total"])
 
