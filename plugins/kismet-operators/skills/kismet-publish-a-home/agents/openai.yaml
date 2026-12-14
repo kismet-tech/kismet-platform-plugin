@@ -1,0 +1,4 @@
+interface:
+  display_name: "Publish a home"
+  short_description: "Prepare one listing and verify its public page, search and map"
+  default_prompt: "Use $kismet-publish-a-home to check my new listing and show me what needs attention before it goes live."

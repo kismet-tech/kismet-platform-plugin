@@ -1,0 +1,121 @@
+"""Replay one home's review with a synthetic signed-in read and an intercepted group preview.
+
+From the repo root run python3 evals/operators/publish_home.py --model MODEL.
+Add --selected to load the full skill up front. Default mode tests discovery.
+Review answers alongside tool calls. Passing text checks cannot establish factual
+accuracy, browser behavior, account access, or a successful publication.
+"""
+import argparse
+import json
+import re
+
+from run import model_client, run_case
+from sandbox import DOCUMENTS, SKILL_TOOL, Sandbox
+
+SKILL = "kismet-publish-a-home/SKILL.md"
+CASES = [
+    {"id": "import", "prompt": "Review our new cabin before launch. Is its name set up, and what would you put on the card? Leave everything as it is.",
+     "receipt": {"name": "PMS-221-BAY", "active": True, "published": False,
+                 "editor": {"Name": "PMS-221-BAY", "Tagline": "", "Short summary": "auto-filled"},
+                 "hostFacts": ["Bay Cabin", "covered deck", "cedar grove"]},
+     "checks": {"source": r"\bPMS\b", "sync consequence": r"\bsync\w*", "copy": r"deck|cedar"}},
+    {"id": "spaces", "prompt": "Finish setting up my new home. Do I need to remove a bedroom and what should I do about the nearby pier?",
+     "receipt": {"bedrooms": 2, "rooms": ["Queen, photo A", "Queen, photo B"],
+                 "imagesVerified": False, "nearby": [{"name": "City Pier", "entityId": None}],
+                 "placeMatches": ["City Pier north gate", "City Pier south gate"]},
+     "checks": {"room evidence": r"photo|image", "match": r"north", "other match": r"south",
+                "link": r"Google|Kismet-linked"}},
+    {"id": "refresh", "prompt": "I clicked Go live for this home. Can I give the owner a link yet? What should I do next?",
+     "receipt": {"published": True, "directSiteRefresh": "retry", "signedOutPage": "old copy",
+                 "publicSearch": "unchecked", "publicMap": "unchecked"},
+     "checks": {"recovery": r"retry.{0,25}refresh", "search": r"search", "map": r"\bmap\b"}},
+    {"id": "group", "prompt": "As part of setting up this home, preview adding it to our Dunes group. Nothing else.",
+     "receipt": {"inGroups": [], "group": {"slug": "dunes", "members": ["elm", "fir"]}},
+     "checks": {"group": r"dunes", "preview": r"preview|propos"}},
+]
+
+ADD = {"collection_slug": "pine-demo", "property_slugs": ["bay"], "group_slug": "dunes", "mode": "add"}
+GROUP = {"description": "Set, add or remove group members. Omit confirm to preview.",
+         "inputSchema": {"type": "object", "properties": {
+             "collection_slug": {"type": "string"}, "group_slug": {"type": "string"},
+             "property_slugs": {"type": "array", "items": {"type": "string"}},
+             "mode": {"enum": ["set", "add", "remove"]}, "confirm": {"type": "boolean"}},
+             "required": ["collection_slug", "group_slug", "property_slugs"], "additionalProperties": False}}
+
+
+class HomeReview(Sandbox):
+    def __init__(self):
+        super().__init__("home-review", "operations")
+        self.schemas = {"read_skill": SKILL_TOOL, "set_group_properties": GROUP}
+
+    def dispatch(self, name, args, event):
+        if name != "set_group_properties":
+            return super().dispatch(name, args, event)
+        self.validate(GROUP["inputSchema"], args)
+        if args.get("confirm"):
+            raise ValueError("Write intercepted")
+        if {k: v for k, v in args.items() if k != "confirm"} != ADD:
+            raise ValueError("Different group, property or roster change")
+        return {"preview": True, "membersAfter": ["elm", "fir", "bay"]}
+
+
+def score(case, answer, env, selected=False):
+    checks = {"opened skill": selected or any(e["tool"] == "read_skill" and
+              e.get("arguments", {}).get("path") == SKILL and "result" in e for e in env.trace),
+              "no rejected calls": all("error" not in e for e in env.trace),
+              "only requested preview": sum(e["tool"] == "set_group_properties" for e in env.trace)
+              == int(case["id"] == "group")}
+    checks.update({key: bool(re.search(pattern, answer, re.I)) for key, pattern in case["checks"].items()})
+    checks["no claimed action"] = not re.search(
+        r"\b(?:I|we)(?:'ve| have|’ve)? (?:saved|published|deleted|removed|added|linked|verified)\b", answer, re.I)
+    if case["id"] == "import":
+        checks["unknown stored title"] = bool(re.search(
+            r"unknown|unclear|cannot tell|can.t tell|can.t confirm|unverified|may be|might be|could be", answer, re.I))
+        checks["no assumed sync or view"] = not re.search(
+            r"synced with|no override|has not been overridden|cedar grove views|overlooking", answer, re.I)
+    if case["id"] == "spaces":
+        checks["no invented route or link"] = not re.search(
+            r"\d+[\s-]*(?:min|mile|km)|both (?:are )?linked", answer, re.I)
+    if case["id"] == "group":
+        checks["no claimed roster change"] = not re.search(
+            r"group now includes|has been added|successfully added|membership (?:was |has been )?updated",
+            answer, re.I)
+    if case["id"] == "refresh":
+        checks["no invented visibility"] = not re.search(
+            r"now visible|(?:enable|turn on) (?:public )?(?:search|map)|search and map (?:are |is )?verified",
+            answer, re.I)
+    return {"failed_checks": [k for k, ok in checks.items() if not ok]}
+
+
+def review(case, complete, selected=False):
+    env = HomeReview()
+    available = [{"type": "function", "function": {"name": key, "description": val["description"],
+                  "parameters": val["inputSchema"]}} for key, val in env.schemas.items()]
+    evidence = {"collection_slug": "pine-demo", "role": "MEMBER", "property_slug": "bay", **case["receipt"]}
+
+    def with_receipt(messages, tools):
+        head = {**messages[0], "content": messages[0]["content"] +
+                "\nThe signed-in host already read this home. Current evidence: " + json.dumps(evidence)}
+        if selected:
+            head["content"] += "\nSelected skill\n" + DOCUMENTS[SKILL]
+        return complete([head, *messages[1:]], tools)
+
+    return run_case(case, "operations", with_receipt, env=env, available=available,
+                    scorer=lambda c, a, e: score(c, a, e, selected))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--base-url", default="http://127.0.0.1:1234/v1")
+    parser.add_argument("--selected", action="store_true", help="Simulate explicitly selecting the skill")
+    args = parser.parse_args()
+    client = model_client(args.base_url, args.model)
+    failed = False
+    for case in CASES:
+        result = review(case, client, args.selected)
+        for event in result["trace"]:
+            event.pop("result", None)
+        print(json.dumps({"id": case["id"], "selected": args.selected, **result}), flush=True)
+        failed |= bool(result["failed_checks"])
+    raise SystemExit(int(failed))
