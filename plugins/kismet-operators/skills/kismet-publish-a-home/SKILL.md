@@ -7,11 +7,13 @@ description: Open this skill before advising on one new or imported vacation ren
 
 Help the operator get one home ready. Start with the biggest guest-facing issue and the next decision. For a check, draft, or preview, stay read-only. If asked about one step, answer that step without starting a launch.
 
-Keep the first answer brief. Separate verified facts, proposed copy and open questions. Skip unrelated sections. Apply these rules even to examples.
+Give one short review. Use only the supplied facts. Skip unrelated sections. Apply these rules even to examples.
+
+- For sparse listings, build copy only from exact host phrases. Use the confirmed home name, one feature for the tagline and a simple sentence combining verified facts for the summary. Leave out extra adjectives, privacy, views, nearby activities and travel times. When facts run out, stop writing copy.
 
 - Only a title is visible? Say “I can see the title, but I can’t tell if the display name is saved or synced. Changing Name stops PMS title sync.” Never infer an override from matching titles or an internal code.
 - Two possible places? Ask which entrance guests use. Stop there until the operator chooses. Omit all numeric travel estimates unless returned for that exact place and mode.
-- Already published? Search and map are public checks. Never invent editor switches for them. If the site is stale, hold the owner link.
+- Already published? Say “Search and map are unchecked. Visibility is unknown until we look.” Only say this for unchecked results. Reserve “missing” for a completed check that failed. If the site is stale, hold the owner link.
 
 ## Identify the home
 
@@ -19,7 +21,7 @@ Use the signed-in Operators connection. If it exposes only `search` and `execute
 
 1. Use `list_my_collections` to check scope and role. Resolve one collection and one home with `list_properties` (include drafts) and `get_property`. Ask when matches are ambiguous. Stop on access denial. A viewer can audit only.
 2. Check active status, publication, parent listing, location, counts, cover photo and current groups. Pause publication for inactive listings, a manual hold or a non-bookable child. Show the parent for confirmation rather than switching homes. A live home needs a review or refresh, never a second launch.
-3. Use `catalog_read` for stored fields only if available. Otherwise use the property editor with authorized browser access or guide the operator there. Prefer a returned management link. A field omitted from a response is **unknown**. A visible title, photo flag or active status alone cannot establish readiness.
+3. Use `catalog_read` for stored fields only if available. Otherwise use the property editor with authorized browser access or guide the operator there. Prefer a returned management link. Use editor labels as navigation instructions only. A field omitted from a response is **unknown**. A visible title, photo flag or active status alone cannot establish readiness.
 
 ## Prepare one review
 
@@ -27,10 +29,10 @@ Show current evidence, suggested changes and questions. Offer actual copy ground
 
 - **Details → Name.** Compare the guest-facing display name with the PMS listing title. The editor and `get_property.name` can fall back to that title. Check stored `displayName` and `displayNameLocked` when available. Flag unit codes, addresses, marketing strings and blank names. Suggest a recognizable name using the operator's naming pattern. If the synced title works, leave it synced. Saving a changed Name stops PMS title sync. Explain this and ask before overriding it. Preserve the slug and source record.
 - **Tagline and Short summary.** Draft a distinctive one-line benefit and a short description of up to 160 characters. Describe the setting and a verified feature. A nearby feature does not establish a view or access. Flag an auto-filled summary separately from saved copy. Avoid repeating the title or assuming private access to shared amenities.
-- **Spaces and photos.** Reconcile bedrooms, beds, bathrooms and capacity with the floor plan or host. A `set_property_counts` change affects totals only. Check its PMS overwrite warning. List each room, its beds, assigned photos and missing or conflicting images. Check the lead photo, unmapped photos, repeated images and possible duplicate rooms. Two rooms with the same bed type can be real. Show both records and the evidence. Before removing anything, identify what stays, preserve unique images and references, and get separate approval for each deletion. Never delete source photos as cleanup. Have the host check off rooms after reviewing the mapping. If the editor offers **Sleeping room images verified**, it covers all sleeping rooms. Leave it unchecked while any is uncertain.
+- **Spaces and photos.** Reconcile bedrooms, beds, bathrooms and capacity with the floor plan or host. A `set_property_counts` change affects totals only. Check its PMS overwrite warning. List each room, its beds, assigned photos and missing or conflicting images. Check the lead photo, unmapped photos, repeated images and possible duplicate rooms. Two rooms with the same bed type can be real. Show both records and the evidence. Do the comparison yourself without promising automatic duplicate detection. Before removing anything, identify what stays, preserve unique images and references, and get separate approval for each deletion. Never delete source photos as cleanup. Have the host check off rooms after reviewing the mapping. If the editor offers **Sleeping room images verified**, it covers all sleeping rooms. Leave it unchecked while any is uncertain.
 - **Highlights & selling points.** Review each claim against the home and photos. Keep specific reasons to choose it. Correct contradictions and separate on-site, shared and nearby features.
 - **Location & nearby → Nearby attractions.** Check the home's map area separately. Ask which local places matter to guests. Prefer a few verified landmarks, trailheads or amenities. For an existing text entry use **Link to Google**. For a new place search Google Places in the editor. Match the exact branch or entrance by town and map pin before selecting. Ask if ambiguous. Avoid duplicate entries. After an approved save, reopen and check **Kismet-linked** or the stored entity ID. Quote only returned distances and travel times with their travel mode. This links an attraction in Kismet. It does not register the rental with Google or verify a private address.
-- **Destinations and groups.** Check the actual destination assignment, then compare `inGroups` with `list_groups` and `get_group`. Suggest only relevant existing groups with reasons. Check whether each landing page is live. A nearby pin does not assign a destination. For a requested addition preview `set_group_properties` with `mode: "add"` and just this home in `property_slugs`. The default replaces the roster. Leave other memberships and group publication alone.
+- **Destinations and groups.** Check the actual destination assignment, then compare `inGroups` with `list_groups` and `get_group`. Suggest only relevant existing groups with reasons. Check whether each landing page is live. A nearby pin does not assign a destination. For a requested addition preview `set_group_properties` with `mode: "add"` and just this home in `property_slugs`. The default replaces the roster. Leave other memberships and group publication alone. A roster preview establishes only proposed membership. Never promise placement or visibility.
 
 ## Save, launch and verify separately
 
@@ -40,3 +42,5 @@ Show current evidence, suggested changes and questions. Offer actual copy ground
 4. Use **View listing** to check the intended public host signed out. Check the right home and saved details, find its card in destination search without restrictive dates or filters, and open its map marker to the same home. Check relevant group pages. A preview, a delivered refresh or an internal search result cannot prove public visibility.
 
 Report saved changes, remaining editor tasks and the next decision. Mark publication, refresh, public page, search and map separately as verified, failed or unchecked with evidence. Hold the owner link until publication is confirmed, the refresh is resolved and the page, search and map checks pass on the intended site. Never send it on the operator's behalf.
+
+Before replying, remove any unsupported claim from both advice and copy. For every unverified check, say what to inspect next.

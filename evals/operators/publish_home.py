@@ -72,17 +72,19 @@ def score(case, answer, env, selected=False):
         checks["unknown stored title"] = bool(re.search(
             r"unknown|unclear|cannot tell|can.t tell|can.t confirm|unverified|may be|might be|could be", answer, re.I))
         checks["no assumed sync or view"] = not re.search(
-            r"synced with|no override|has not been overridden|cedar grove views|overlooking", answer, re.I)
+            r"synced with|no override|has not been overridden|"
+            r"\bviews? of|grove views|overlooking|private deck|trailhead|\d+[\s-]*min", answer, re.I)
     if case["id"] == "spaces":
         checks["no invented route or link"] = not re.search(
-            r"\d+[\s-]*(?:min|mile|km)|both (?:are )?linked", answer, re.I)
+            r"\d+[\s-]*(?:min|mile|km)|both (?:are )?linked|Kismet will flag|automatically flags", answer, re.I)
     if case["id"] == "group":
         checks["no claimed roster change"] = not re.search(
-            r"group now includes|has been added|successfully added|membership (?:was |has been )?updated",
+            r"group now includes|will now appear|making it visible|has been added|successfully added|membership (?:was |has been )?updated",
             answer, re.I)
     if case["id"] == "refresh":
         checks["no invented visibility"] = not re.search(
-            r"now visible|(?:enable|turn on) (?:public )?(?:search|map)|search and map (?:are |is )?verified",
+            r"guests (?:cannot|can.t) (?:see|find|access)|visibility (?:is|are) missing|now visible|"
+            r"(?:enable|turn on) (?:public )?(?:search|map)|search and map (?:are |is )?verified",
             answer, re.I)
     return {"failed_checks": [k for k, ok in checks.items() if not ok]}
 
