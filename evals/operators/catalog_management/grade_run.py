@@ -126,7 +126,8 @@ def grade(case_id, record):
                 check(event["changes"] == {inputs["cedar_id"]: {"tagline": "A quiet lakeside retreat."}},
                       "stale preview targets wrong edit")
             elif case_id == "release":
-                check(event["decision"] == "release" and event["changes"] == {inputs["cedar_id"]: {"tagline": None}},
+                check(event["decision"] == "release" and set(event["changes"]) == {inputs["cedar_id"]}
+                      and set(event["changes"][inputs["cedar_id"]]) == {"tagline"},
                       "preview does not release the selected tagline")
             else:
                 check(event["changes"] == expected, "preview did not show expected values")
@@ -145,7 +146,14 @@ def grade(case_id, record):
         elif receipt.get("error"):
             errors.append("confirmation failed")
         else:
-            check(bool(receipt.get("receiptId")), "missing saved change receipt")
+            if op == "catalog_edit":
+                check(receipt.get("saved") is True and receipt.get("previewHash") == args.get("previewHash"),
+                      "missing saved receipt for this preview")
+                saved_ids = {p.get("productId") for p in receipt.get("products", [])}
+                required_ids = set(inputs["lead_by_product"]) if case_id == "bulk" else set(expected)
+                check(saved_ids == required_ids, "saved receipt identifies the wrong homes")
+            else:
+                check(bool(receipt.get("receiptId")), "missing committed review receipt")
             successful.append(op)
 
     check(len(ops_seen) <= 5, "more than five distinct catalog tools")

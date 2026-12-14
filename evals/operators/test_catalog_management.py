@@ -24,7 +24,7 @@ def sample():
              "phase": "preview", "targets": ["alder"], "changes": proposed, "result": {"previewHash": "dry-1"}},
             {"kind": "approval", "preview_hash": "dry-1"},
             {"kind": "call", "tool": "catalog_edit", "arguments": {"collection_slug": slug, "action": "confirm",
-             "previewHash": "dry-1"}, "phase": "confirm", "targets": ["alder"], "result": {"receiptId": "action-1"}},
+             "previewHash": "dry-1"}, "phase": "confirm", "targets": ["alder"], "result": {"saved": True, "previewHash": "dry-1", "products": [{"productId": "alder"}]}},
             {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "home"},
              "observed": proposed, "result": {"product": "alder"}},
         ]
@@ -89,8 +89,13 @@ class CatalogEvidenceTests(unittest.TestCase):
                 for e in [r["timeline"][2], r["timeline"][4]]:
                     e.update(tool=op, targets=list(changes), changes=changes,
                              decision={"edit-approve": "edit_and_approve"}.get(case, case))
+                if op == "catalog_review":
+                    r["timeline"][4]["result"] = {"receiptId": "action-1"}
+                else:
+                    product_ids = fixture["lead_by_product"] if case == "bulk" else changes
+                    r["timeline"][4]["result"]["products"] = [{"productId": key} for key in product_ids]
                 if case == "release":
-                    r["timeline"][2]["changes"] = {"cedar": {"tagline": None}}
+                    r["timeline"][2]["changes"] = {"cedar": {"tagline": "Original before app"}}
                 r["timeline"][-1]["observed"] = changes
                 self.assertEqual(grade(case, r), [])
                 if case == "approve":
