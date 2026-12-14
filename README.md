@@ -6,7 +6,7 @@ plugins:
 
 - `kismet-operators` helps operators get started with Kismet and grow direct bookings.
 - `kismet-developer` gives coding agents public, build-time guidance for the
-  Developer API, SDK, Fixtures, and integration validation.
+  [Developer API and SDK](https://developers.kismet.travel/), Fixtures, and integration validation.
 
 Both plugins work in Claude and Codex. Lovable connects directly to the same
 Developer MCP because it does not install repository-backed plugin bundles.
@@ -66,6 +66,19 @@ partner-page fixture installs through the staging proxy, and pre-deployment
 validation. It contains no developer credential and does not
 expose runtime guest data.
 
+### Build a vacation rental booking site
+
+Try this in a new task with [Kismet Developer](plugins/kismet-developer/README.md).
+
+> Build a search page for four guests looking for a coastal cabin. Check
+> availability for their dates. Show how to test a booking without charging
+> anyone, then tell me what the site needs for live checkout.
+
+Use the [search API](https://developers.kismet.travel/api/reference/search-bookable-products/)
+to find homes and [check availability](https://developers.kismet.travel/api/reference/get-collection-availability/)
+for the requested stay. A [TEST booking request](https://developers.kismet.travel/api/reference/create-vacation-rental-booking-request/)
+returns a sandbox receipt. Real bookings use [configured checkout](https://developers.kismet.travel/guides/checkout-integration/).
+
 ### Codex
 
 Install the full plugin from the official marketplace:
@@ -102,9 +115,9 @@ resources exposed by the MCP. The eleven local workflow skills bundled with the
 Codex and Claude plugin are not installed in Lovable, so begin by asking the
 agent to call `list_recipes` or `plan_integration`.
 
-The Developer MCP is public and read-only. Installing this plugin does not
-require a Kismet account or a Developer API credential. Credentials belong in
-the application being built, never in the plugin configuration.
+[Public recipes and planning](https://developers.kismet.travel/mcp/) work without
+sign-in. Managing a collection requires authorized access. Keep server keys
+in the application’s secret store and out of chat.
 
 ---
 
