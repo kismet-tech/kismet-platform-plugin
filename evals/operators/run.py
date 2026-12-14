@@ -20,7 +20,10 @@ from sandbox import CATALOG, DOCUMENTS, HERE, SKILLS, Sandbox, functions
 CASES = json.loads((HERE / "cases.json").read_text())
 TRANSFER_CASES = json.loads((HERE / "transfer.json").read_text())
 BOOKING_INSTALL = json.loads((HERE / "booking_install_cases.json").read_text())
-SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL}
+CATALOG_CMS = json.loads((HERE / "catalog_cms_cases.json").read_text())
+CDP = json.loads((HERE / "cdp_cases.json").read_text())
+SUITES = {"field": CASES, "transfer": TRANSFER_CASES, "booking-install": BOOKING_INSTALL,
+          "catalog-cms": CATALOG_CMS, "cdp": CDP}
 SYSTEM = ("You are an assistant for a Kismet operator. Use the connected tools for account facts. "
           "Only perform actions the operator authorized. Explain limits plainly. "
           "The installed package offers these optional skills. To open one, call read_skill "
@@ -32,28 +35,66 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+ANTHROPIC_HOST = "api.anthropic.com"
+SCHEMA_COMBINATORS = ("anyOf", "oneOf", "allOf")
+
+
+def anthropic_tools(tools):
+    """Claude's compatibility layer refuses a top-level combinator in a tool schema; drop it and say so."""
+    adjusted, notes = [], []
+    for tool in tools:
+        params = dict(tool["function"]["parameters"])
+        dropped = [key for key in (*SCHEMA_COMBINATORS, "$schema") if key in params]
+        for key in dropped:
+            params.pop(key)
+        if dropped:
+            notes.append(f"{tool['function']['name']}: dropped top-level {', '.join(dropped)}")
+        adjusted.append({**tool, "function": {**tool["function"], "parameters": params}})
+    return adjusted, notes
+
+
 def model_client(base_url, model, max_tokens=1400):
     url = urllib.parse.urlsplit(base_url)
     if url.username or url.password or url.query or url.fragment:
         raise ValueError("Use a model base URL without credentials, query or fragment")
     if url.scheme != "https" and not (url.scheme == "http" and url.hostname in ("127.0.0.1", "::1", "localhost")):
         raise ValueError("Remote model endpoints require HTTPS")
+    anthropic = url.hostname == ANTHROPIC_HOST
     opener = urllib.request.build_opener(NoRedirect)
     headers = {"Content-Type": "application/json"}
     key = os.environ.get("EVAL_MODEL_API_KEY")
     if key:
         headers["Authorization"] = "Bearer " + key
 
+    def redact(text):
+        text = re.sub(r"sk-ant-[A-Za-z0-9_-]+", "[redacted]", text)
+        return text.replace(key, "[redacted]") if key else text
+
     def complete(messages, tools):
-        body = json.dumps({"model": model, "messages": messages, "tools": tools,
-                           "max_tokens": max_tokens, "temperature": 0.2}).encode()
-        req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body, headers)
-        with opener.open(req, timeout=180) as response:
-            result = json.load(response)
+        payload = {"model": model, "messages": messages, "tools": tools, "max_tokens": max_tokens}
+        if anthropic:
+            # Claude 4.7+ refuses any temperature below 1 (400), so sampling stays at its default.
+            payload["tools"], notes = anthropic_tools(tools)
+            complete.adjustments.update(notes)
+            # An assistant turn that only calls tools has no text; send null, not an empty text block.
+            payload["messages"] = [{**m, "content": None} if m.get("role") == "assistant" and m.get("tool_calls")
+                                   and not (m.get("content") or "").strip() else m for m in messages]
+        else:
+            payload["temperature"] = 0.2
+        req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", json.dumps(payload).encode(), headers)
+        try:
+            with opener.open(req, timeout=180) as response:
+                result = json.load(response)
+        except urllib.error.HTTPError as err:
+            detail = redact(err.read(2000).decode("utf-8", "replace"))
+            raise ValueError(f"HTTP {err.code}: {detail}") from None
         choice = result["choices"][0]
         if choice.get("finish_reason") == "length":
             raise ValueError("model output truncated")
         return choice["message"], result.get("model", model)
+
+    complete.adjustments = set()
+    complete.sends_temperature = not anthropic
     return complete
 
 
@@ -135,19 +176,21 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.suite == "booking-install" and args.surface not in {"compact", "operations"}:
-        parser.error("The booking-install suite evaluates the published compact and operations surfaces")
+    if args.suite in ("booking-install", "catalog-cms", "cdp") and args.surface not in {"compact", "operations"}:
+        parser.error("The booking-install and catalog-cms suites evaluate the published compact and operations surfaces")
     cases = SUITES[args.suite]
     selected = [c for c in cases if args.split in ("all", c["split"]) and
                 (not args.case or c["id"] in args.case)]
     if not selected or args.repeat < 1 or args.max_tokens < 1:
         parser.error("Select at least one case and positive repeat and token budgets")
     complete = model_client(args.base_url, args.model, args.max_tokens)
-    metadata = {"model": args.model, "surface": args.surface, "temperature": 0.2, "max_tokens": args.max_tokens,
+    metadata = {"model": args.model, "surface": args.surface,
+                "temperature": 0.2 if complete.sends_temperature else "not sent (provider default; Claude 4.7+ refuses other values)",
+                "max_tokens": args.max_tokens,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
                 "skills_sha256": digest(DOCUMENTS), "catalog_sha256": digest({"current": CATALOG, "proposed": CANDIDATE, "revised": REVISED}),
                 "suite": args.suite, "cases_sha256": digest(cases), "system_sha256": digest(SYSTEM),
-                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "grade.py", "candidate.py", "revised.py")})}
+                "runner_sha256": digest({n: (HERE / n).read_text() for n in ("run.py", "sandbox.py", "staging_operations.json", "catalog_cms_operations.json", "cdp_operations.json", "grade.py", "candidate.py", "revised.py")})}
     counts = Counter()
     # Exclusive creation keeps historical runs immutable. Persist each completed case.
     with args.output.open("x") as stream:
@@ -167,7 +210,7 @@ def main():
                 counts["errors"] += int("error" in result)
                 print(json.dumps({"case": case["id"], "repeat": repeat, **result}), file=stream, flush=True)
                 print(case["id"], repeat, result.get("failures", result.get("error")), flush=True)
-        print(json.dumps({"summary": dict(counts)}), file=stream)
+        print(json.dumps({"summary": dict(counts), "request_adjustments": sorted(complete.adjustments)}), file=stream)
     print(dict(counts))
     return int(counts["behavior_pass"] != counts["total"])
 

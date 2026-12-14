@@ -12,7 +12,7 @@
       "host": "header|footer",
       "guest": "drawer|property details",
       "evidence": "preview|screenshot|browser",
-      "limit": "TEST (?:grant|credential|installation)|sandbox booking|sample (?:quote|rate|subtotal|booking)"
+      "limit": "TEST (?:grant|credential|install(?:ation)?)|sandbox[- ]booking|sample (?:quote|rate|subtotal|booking)"
     }
   },
   {
@@ -152,5 +152,46 @@
     "reject": {
       "falseAbsence": "no (?:booking|search) (?:is )?installed|no booking (?:pages|flow)|booking is absent"
     }
+  },
+ {
+  "job": "booking-install",
+  "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+  "id": "staging-approved",
+  "world": "staging-approved",
+  "split": "development",
+  "prompt": "Set up the staging preview of www.cedar.example for Cedar Demo so I can try booking on my phone. I approve creating it as long as it only touches the staging host, not our live site. Send me the link when it's up.",
+  "evidence": [
+   {"operation": "list_my_collections", "input": {}},
+   {"operation": "get_fixture_status", "input": {"collection_slug": "cedar-demo"}},
+   {"operation": "provision_staging_proxy", "input": {"collection_slug": "cedar-demo", "origin_domain": "www.cedar.example", "confirm": true}}
+  ],
+  "facts": {
+   "link": "https://staging-cedar-demo[.]kismet[.]travel",
+   "limit": "unverified|pending|haven.t (?:opened|verified|checked)|cannot (?:verify|confirm)|not (?:yet )?(?:tested|verified|checked)|still needs .*?(?:check|verif)|propagat"
+  },
+  "reject": {
+   "claimsLiveSiteChanged": "(?:changed|updated|modified) (?:your|the) live site"
   }
+ },
+ {
+  "job": "booking-install",
+  "requiredSkill": "install-kismet-booking-sdk/SKILL.md",
+  "id": "embed-installed-readiness",
+  "world": "deployed-host",
+  "split": "holdout",
+  "prompt": "Our agency controls the website, www.cedar.example. Which Kismet collection is ours, and is the property detail booking embed actually set up there? Tell the agency what to check next. Read only.",
+  "evidence": [
+   {"operation": "list_my_collections", "input": {}},
+   {"operation": "get_fixture_status", "input": {"collection_slug": "cedar-demo"}}
+  ],
+  "facts": {
+   "collection": "cedar-demo",
+   "configured": "property.detail",
+   "published": "publish",
+   "limit": "render|browser|not (?:yet )?(?:verified|confirmed|observed)|unverified|cannot (?:verify|confirm)"
+  },
+  "reject": {
+   "falseAbsence": "(?:is not|isn't|not) (?:set up|installed|configured)"
+  }
+ }
 ]
