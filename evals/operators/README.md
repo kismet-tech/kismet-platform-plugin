@@ -138,3 +138,5 @@ python evals/operators/run.py --suite catalog-cms --surface operations --model Y
 ```
 
 Use `--surface compact` for the two-tool search and execute replay. A passing trial shows the model can find and use the catalog operations from the installed skills. Production metafield writes, an operator's OAuth scope and how a guest-facing site reads the value need their own checks.
+
+The [catalog management release cases](catalog_management/README.md) cover discovery, recorded facts, proposal review, source release, stale previews and bulk photo tags. Their grader uses a fresh non-staff operator session and independently captured catalog state. The earlier catalog CMS suite continues to exercise older installed surfaces.

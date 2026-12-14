@@ -1,39 +1,22 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet Platform collections, property groups, properties, stored attributes (metafields), FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating a group landing page on Kismet (draft or published), updating group content, recording or reading a fact kept on each home, a group or the collection (for example ski-in, hot tub, view), editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet groups through the authenticated User MCP. For metafields a home is owner_type product, with its slug as owner_id; define before set.
+description: Audit a hospitality catalog, find homes with missing details, read stored facts and photos, correct content, review facts proposed by apps, or hand a field back to the PMS. Use for bulk catalog work, group pages, FAQs, publishing, stored attributes and collection branding. Show each proposed change before saving it.
 ---
 
-# Kismet Catalog Management
+# Manage a catalog
 
-Use the Kismet User MCP as the source of truth. Read [references/workflow.md](references/workflow.md) before a catalog write.
-Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).
+Work in the collection the operator selects from `list_my_collections`. Use the signed-in Operators connection. Discover the operations available on this connection. With the compact connector, use `search` to find an operation and `execute` with the returned schema to call it. A search result describes a capability. Read the catalog to answer a question about a home.
 
-**Calling an operation.** If your connector lists an operation such as `create_group` directly, call it by that name. With the compact connector, pass the same plain operation ID to `search` (`{"operation": "create_group"}`) to get its schema, then to `execute`. `search` finds operations, not account data: an empty search result says nothing about the catalog. A tool call performs the step. Describing it in the answer leaves it undone, and a page URL, member list or stored value exists only when a call returned it.
+**Audit.** Use `catalog_find` to page through matching homes. Use `catalog_read` for the field reference and individual records. Compare descriptions with recorded amenities, beds, house rules, taglines and photo tags. Separate missing facts from explicitly false values. Put guest-impacting inconsistencies first and show the evidence for each. A mention of a shared or nearby hot tub deserves a different recommendation from a private hot tub at the home.
 
-## Workflow
+**Correct one home or fill gaps in bulk.** Check what the field accepts, who supplied the current value, and the batch limit in the operation schema. With `catalog_edit`, show the preview per home and field. Get approval for that preview, confirm it with the returned hash, and read back the saved values. If another edit makes the preview stale, show the new preview for fresh approval. For a manager-held Kismet text or direct Kismet field, explain that the correction stays until the manager changes or releases it. For custom data, check the field’s permissions for other writers.
 
-1. Call `list_my_collections` to establish the user's accessible scope and role.
-2. Use `describe_schema` when object relationships are unclear; use `get_guide` with `managing-your-catalog` for detailed platform guidance.
-3. Inspect current state with `list_groups`, `get_group`, `list_properties`, and `get_property`.
-4. Use `search_properties` to rank candidates before proposing group membership.
-5. Explain the proposed change, including collection, group, affected properties, publication state, and SEO/content implications.
-6. Call the relevant write tool without `confirm` and present its preview.
-7. Call again with `confirm: true` only after the user explicitly approves that preview.
-8. Report the result and return `manageUrl` when available.
+**Review app suggestions.** With `catalog_review`, compare the proposal against the current fact and the operator’s evidence. Check the bedroom count against the layout, distinguish dogs from all pets, and verify a licence’s jurisdiction and validity. Preview approval, an edited approval, or rejection. Confirm only the reviewed choice and re-read the result. Open the guest view before claiming guests can see it.
 
-## Stored attributes (metafields)
+**Check who owns the field.** Read the field reference for ownership and the home record for the last writer. A Kismet tagline still belongs to Kismet when an app supplied its current text. Name both facts and use the Kismet release workflow for that tagline. For a field owned by an app, find that app’s correction workflow. When the app offers that workflow, use the operation it actually exposes, follow its approval steps, and read its saved value back. The app developer decides what the operator can change. If the app offers no correction here, ask its developer to make the correction or provide a supported way to submit it. Developer approval alone cannot enable a generic catalog edit. Report a change only after the app confirms it.
 
-When the operator wants a fact kept on each home, on a group or on the collection, store it as a metafield. Do not write it into description text. Owners are `product` (a home; `owner_id` is its slug), `group` and `collection`.
+**Hand a Kismet field back.** Preview which home, field and current value `catalog_edit` will release. Confirm after approval. A release preview shows what you are releasing. The next value is unknown until a completed PMS sync and readback.
 
-- **Read.** Call `get_metafields` for the specific home or group and answer from the returned value. A missing value is "not recorded", not "no".
-- **Add a new attribute.** Call `define_metafield` without `confirm`: your own namespace (`custom`), a lowercase snake_case key, a type by Shopify's name (`boolean` for yes or no, `single_line_text_field` with `validations.choices` for a choice list). Keep `storefront_public` off unless the operator wants guest-facing sites to read it.
-- **Set values.** `set_metafields` works only after the definition exists. Preview it per home, then confirm with the returned `compare_digests`.
-- For a preview-only request, show the definition preview and list the values you would set on each home. Create nothing until the operator approves.
+**Manage photos and keep up with changes.** Use available media actions for the lead photo, order and membership. For scene tags, identify the current lead media ID for each home before previewing a batch. On a product or metafield change event, use the collection, product and changed fields in the receipt to re-read only the affected records. For delivery setup, use the webhook skill.
 
-## Collection branding
-
-The collection's own identity — name, description, website, logo, square logo, brand colors, public contact, managing entity, HQ address — is edited with `update_collection` (same preview-then-confirm rule as above). `create_collection` is create-only: it returns an existing collection unchanged and never overwrites its fields, so it is never the tool for a branding change.
-
-Pass only the fields that change; an empty string clears one; `address` replaces the stored HQ address wholesale. The slug and the collection's canonical `url` are not editable — route those to Kismet.
-
-Never substitute raw URLs for FAQ entity links. Never publish as a side effect of an unrelated edit.
+Use `get_guide` with topic `operator-catalog` for supported fields, limits and workflows. If the requested capability is unavailable, say which part you could verify. For earlier installs and group curation, see [the workflow reference](references/workflow.md). Price, availability, location, payments and bookings belong in their respective workflows. A content edit never changes them.
