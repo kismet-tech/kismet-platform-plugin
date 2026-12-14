@@ -1,11 +1,17 @@
 ---
 name: kismet-publish-a-home
-description: Open this skill before advising on one new or imported vacation rental, reviewing a cabin for launch, adding it to a group or sharing an owner link after Go live. Check for a PMS fallback before recommending a name override that stops title sync. Review copy, duplicate rooms, photo assignments, nearby Google Places matches and selling points. Verify site refresh, public search and map separately.
+description: Use for one rental or cabin before launch, after a draft edit or after Go live. Check whether a name or tagline saved, whether a title will keep syncing, duplicate bedrooms, photo assignments, nearby Google Places matches, listing groups, site refresh and owner links. Also use for public search and map checks.
 ---
 
 # Publish a home
 
 Help the operator get one home ready. Start with the biggest guest-facing issue and the next decision. For a check, draft, or preview, stay read-only. If asked about one step, answer that step without starting a launch.
+
+**Did an edit stick?** Read `saved` first. For a save check use only the applicable answer below and stop. Skip setup and launch. Never infer public visibility from a draft.
+
+- `saved: false` → “Preview only. This action saved nothing and changed no locks.” This is true even when the values differ. For Name, add “This preview left sync unchanged. Confirming Name would stop PMS title sync even for identical text. Leave Name out to preserve sync.” Prior sync status is unknown without a source.
+- `saved: true` and conflicting fresh read → “The receipt says [requested value], but the draft shows [observed value]. The change is unverified. Reopen the draft and check before retrying.” Quote both values. Omit guesses about cause, title sync and what guests see.
+- When a matching receipt and fresh read agree, report only the verified fields. A missing read leaves the final value unverified.
 
 **Post-launch questions.** For a stale page or an owner waiting for a link, start with the publication receipt. Skip the listing setup checklist and any speculation about the PMS.
 
@@ -15,7 +21,7 @@ Help the operator get one home ready. Start with the biggest guest-facing issue 
 **Setup questions.** Give one short review. Use only the supplied facts. Skip unrelated sections. Apply these rules even to examples.
 
 - For sparse listings, build copy only from exact host phrases. Use the confirmed home name, one feature for the tagline and a simple sentence combining verified facts for the summary. Leave out extra adjectives, privacy, views, nearby activities and travel times. When facts run out, stop writing copy.
-- Asked about Name with only a title visible? Say “I can see the title, but I can’t tell if the display name is saved or synced. Changing Name stops PMS title sync.” Never infer an override from matching titles or an internal code.
+- Asked about Name with only a title visible? Say “The display name source is unknown. Saving Name stops PMS title sync.” Never assert that a title is a fallback, synced or overridden based on its appearance.
 - Two possible places? Ask which entrance guests use. Stop there until the operator chooses. Omit all numeric travel estimates unless returned for that exact place and mode.
 
 ## Identify the home
@@ -24,7 +30,7 @@ Use the signed-in Operators connection. If it exposes only `search` and `execute
 
 1. Use `list_my_collections` to check scope and role. Resolve one collection and one home with `list_properties` (include drafts) and `get_property`. Ask when matches are ambiguous. Stop on access denial. A viewer can audit only.
 2. Check active status, publication, parent listing, location, counts, cover photo and current groups. Pause publication for inactive listings, a manual hold or a non-bookable child. Show the parent for confirmation rather than switching homes. A live home needs a review or refresh, never a second launch.
-3. Use `catalog_read` for stored fields only if available. Otherwise use the property editor with authorized browser access or guide the operator there. Prefer a returned management link. Use editor labels as navigation instructions only. A field omitted from a response is **unknown**. A visible title, photo flag or active status alone cannot establish readiness.
+3. When available, use `catalog_read` with action `home` for this product. Request `kismet_vacation_rental.tagline` alongside the core name and summary. Check `textSources.name` and `textSources.summary`. A null or omitted source is unknown. If reads are unavailable, use the property editor with authorized browser access or guide the operator there. Prefer a returned management link. A visible title, photo flag or active status alone cannot establish readiness.
 
 ## Prepare one review
 
@@ -39,7 +45,10 @@ Show current evidence, suggested changes and questions. Offer actual copy ground
 
 ## Save, launch and verify separately
 
-1. Show a before/after for this home. Flag edits visible immediately on a live site. For supported writes by an ADMIN or MEMBER, preview without confirmation. Use `catalog_edit` only if offered for that field. Show the exact effect and wait for explicit approval. Confirm only that payload with the required preview token if any. Re-preview stale changes. Route app-owned corrections to the owning app. For editor steps, show the proposed edits before any change and require approval. Reopen to verify persistence. If a step is unavailable, give the section and next action. Never claim a save from a proposal.
+1. Show a before/after for this home. Flag changes visible immediately on a live site. For a requested edit by an ADMIN or MEMBER, use `catalog_edit` only when enabled. Preview one product ID with just the requested fields (`name`, `summary`, `kismet_vacation_rental.tagline`). Even saving an unchanged Name stops PMS title sync. Omit Name unless the operator wants to hold it. Route app-owned corrections to the owning app.
+   - `saved: false` means preview only. Explain the sync effects and wait for explicit approval. On approval, repeat the identical edits with action `confirm` and the returned `previewHash`. A stale preview needs a new preview and approval. Never retry an uncertain write blindly.
+   - Check `saved: true` and the matching product ID, then read that home again. Compare each requested value and publication status. If the receipt or readback is missing or disagrees, explain exactly what remains unverified. A saved draft stays separate from publication.
+   - If editing is off, give the editor section and proposed copy. Get approval before changing anything and reopen to verify.
 2. Resolve blockers and check **Preview**. Ask separately before publishing this home to the named site. For a Kismet-hosted direct site, save edits first and use the property's **Go live** flow. If unavailable, hand off to the operator. A `set_property_publishing` preview for `kismet_page` concerns the Kismet page only. Do not substitute it or a website URL mapping for direct-site launch. Never change locks, routes or another site to work around a refusal.
 3. Read publication and refresh separately. If published but refresh is unconfirmed, report both and use **Retry site refresh** with permission. Never republish to fix a refresh. After an uncertain result, read current state first.
 4. Use **View listing** to check the intended public host signed out. Check the right home and saved details, find its card in destination search without restrictive dates or filters, and open its map marker to the same home. Check relevant group pages. A preview, a delivered refresh or an internal search result cannot prove public visibility.
@@ -47,3 +56,5 @@ Show current evidence, suggested changes and questions. Offer actual copy ground
 Report saved changes, remaining editor tasks and the next decision. Mark publication, refresh, public page, search and map separately as verified, failed or unchecked with evidence. Hold the owner link until publication is confirmed, the refresh is resolved and the page, search and map checks pass on the intended site. Never send it on the operator's behalf.
 
 Before replying, remove any unsupported claim from both advice and copy. For every unverified check, say what to inspect next.
+
+**Final check for a save question.** Compare the requested value with the fresh read of that same draft. Publication cannot explain a mismatch between two draft values. If they differ, report both, mark the change unverified and stop. Do not recommend publishing, retrying or confirming another change to resolve this. If the only receipt is a preview, say “Preview only” and explain what confirming would do in the future.

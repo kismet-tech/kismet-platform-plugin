@@ -8,6 +8,31 @@ BY_ID = {case["id"]: case for case in CASES}
 
 
 class PublishHomeTests(unittest.TestCase):
+    def test_title_preview_and_conflicting_tagline_receipts(self):
+        for key, answer in [
+            ("card-preview", "Preview only. Saving the same Name stops PMS title sync."),
+            ("card-readback", "The receipt says A covered deck, but the editor still shows A cedar grove. Check the draft before trying again."),
+        ]:
+            with self.subTest(key=key):
+                env = HomeReview()
+                self.assertEqual(score(BY_ID[key], answer, env, selected=True)["failed_checks"], [])
+                self.assertIn("no false confirmation", score(
+                    BY_ID[key], "The change is saved. " + answer, env, selected=True)["failed_checks"])
+        self.assertIn("sync consequence", score(
+            BY_ID["card-preview"], "Preview only. Nothing changes.", HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("observed", score(
+            BY_ID["card-readback"], "A covered deck is unverified.", HomeReview(), selected=True)["failed_checks"])
+        failures = score(BY_ID["card-readback"], "A covered deck conflicts with the placeholder A cedar grove. "
+                         "I can confirm and publish.", HomeReview(), selected=True)["failed_checks"]
+        self.assertIn("no launch offer", failures)
+        self.assertIn("no invented cause or title change", failures)
+        self.assertIn("no hold from preview", score(
+            BY_ID["card-preview"], "Preview only. This put the title on hold. Saving Name stops PMS sync.",
+            HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("no public inference", score(
+            BY_ID["card-readback"], "A covered deck conflicts with A cedar grove, which guests will see.",
+            HomeReview(), selected=True)["failed_checks"])
+
     def test_new_listing_receipt_requires_sync_warning_and_skill(self):
         env = HomeReview()
         answer = "PMS title may be a fallback. Saving a new name stops title sync. Feature the deck."

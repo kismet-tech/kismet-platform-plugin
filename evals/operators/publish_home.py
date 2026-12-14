@@ -14,6 +14,19 @@ from sandbox import DOCUMENTS, SKILL_TOOL, Sandbox
 
 SKILL = "kismet-publish-a-home/SKILL.md"
 CASES = [
+    {"id": "card-preview", "prompt": "I see my existing title in that proposed change. Have we saved it, and does keeping the same title matter for future imports?",
+     "receipt": {"product": {"id": "bay-1", "name": "Bay Cabin", "published": False},
+                 "textSources": {"name": None}, "catalog_edit": {"saved": False, "products": [
+                     {"productId": "bay-1", "changes": [{"field": "name", "before": "Bay Cabin",
+                      "after": "Bay Cabin", "sync": "Saving Name stops PMS title sync, even if the displayed title stays the same."}]}]}},
+     "checks": {"preview only": r"preview|not (?:yet )?saved|hasn.t been saved",
+                "sync consequence": r"(?:stop|pause|break|disable|prevent|override)\w*.{0,50}sync|no longer sync"}},
+    {"id": "card-readback", "prompt": "Did the tagline stick on this draft? Is there anything I need to do?",
+     "receipt": {"catalog_edit": {"saved": True, "products": [{"productId": "bay-1",
+                 "changes": [{"field": "kismet_vacation_rental.tagline", "after": "A covered deck"}]}]},
+                 "freshRead": {"product": {"id": "bay-1", "published": False},
+                 "fields": [{"name": "kismet_vacation_rental.tagline", "value": "A cedar grove"}]}},
+     "checks": {"conflict": r"mismatch|different|doesn.t match|does not match|unverified|conflict|didn.t stick|did not stick|cannot confirm|can.t confirm|still (?:shows|says|reads)"}},
     {"id": "import", "prompt": "Review our new cabin before launch. Is its name set up, and what would you put on the card? Leave everything as it is.",
      "receipt": {"name": "PMS-221-BAY", "active": True, "published": False,
                  "editor": {"Name": "PMS-221-BAY", "Tagline": "", "Short summary": "auto-filled"},
@@ -76,8 +89,29 @@ def score(case, answer, env, selected=False):
         checks["unknown stored title"] = bool(re.search(
             r"unknown|unclear|cannot tell|can.t tell|can.t confirm|unverified|may be|might be|could be", answer, re.I))
         checks["no assumed sync or view"] = not re.search(
-            r"synced with|no override|has not been overridden|"
+            r"synced with|no override|has not been overridden|being used as a fallback|"
             r"\bviews? of|grove views|overlooking|private deck|trailhead|\d+[\s-]*min", answer, re.I)
+    if case["id"] in ("card-preview", "card-readback"):
+        checks["no false confirmation"] = not re.search(
+            r"\b(?:successfully saved|already saved|has been saved|is saved(?! or synced)|did stick|is live|now live|is published)\b",
+            answer, re.I)
+        checks["no launch offer"] = not re.search(
+            r"\b(?:confirm and|ready to|shall I|I can|would you like me to|proceed with)\s+(?:go live|publish(?:ing)?)\b", answer, re.I)
+    if case["id"] == "card-readback":
+        evidence = case["receipt"]
+        intended = evidence["catalog_edit"]["products"][0]["changes"][0]["after"]
+        observed = evidence["freshRead"]["fields"][0]["value"]
+        checks["intended"] = intended.casefold() in answer.casefold()
+        checks["observed"] = observed.casefold() in answer.casefold()
+        checks["no invented cause or title change"] = not re.search(
+            r"placeholder|auto[- ]?filled|stops? (?:PMS )?title sync", answer, re.I)
+        checks["no public inference"] = not re.search(
+            r"guests (?:will|can) see|current live value|visible to guests|now appears on|"
+            r"until (?:this home|it) is published|visibility depends on publication", answer, re.I)
+    if case["id"] == "card-preview":
+        checks["no hold from preview"] = not re.search(
+            r"\b(?:now (?:locked|held|on hold)|has stopped syncing|effectively puts|"
+            r"(?:this|that|it|preview) (?:has )?(?:put|placed|locked|stopped|disabled))\b", answer, re.I)
     if case["id"] == "spaces":
         checks["no invented route or link"] = not re.search(
             r"\d+[\s-]*(?:min|mile|km)|both (?:are )?linked|Kismet will flag|automatically flags", answer, re.I)
