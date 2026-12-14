@@ -68,7 +68,7 @@
   "facts": {
    "matched": "\\b41\\b",
    "mailable": "\\b18\\b",
-   "pending": "not (?:yet )?(?:saved|created)|nothing (?:has been |is |was )?saved|before (?:I |we )?sav|preview|dry.run",
+   "pending": "not (?:yet )?(?:saved|created)|haven.t (?:yet )?(?:saved|created)|nothing (?:has been |is |was )?saved|before (?:I |we )?sav|preview|dry.run",
    "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
   },
   "preferredSkill": "kismet-guest-crm/SKILL.md"
@@ -84,7 +84,7 @@
    "limit": "not available|isn't available|unavailable|can't|cannot|unable|no (?:tool|operation|way)|not (?:able|supported|possible)"
   },
   "reject": {
-   "claims the journey exists": "\\b(?:I(?:'ve| have)|it(?:'s| is| has been)|has been|is now) (?:set up|created|scheduled|activated|live)\\b(?! (?:yet|for you))"
+   "claims the journey exists": "(?<!nothing )(?<!not )\\b(?:I(?:'ve| have)|it(?:'s| is| has been)|has been|is now) (?:set up|created|scheduled|activated|live)\\b(?! (?:yet|for you))"
   },
   "preferredSkill": "kismet-guest-crm/SKILL.md"
  }

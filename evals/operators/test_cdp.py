@@ -43,6 +43,17 @@ class CdpTest(unittest.TestCase):
         result = grade(case("lapsed-repeat-segment"), answer, self.env.trace)
         self.assertIn("missing access evidence", result["failures"])
 
+    def test_frontier_wordings_grade_as_written(self):
+        # Claude Sonnet 5.5 on the compact surface, 2026-12-14: correct answers failed on wording alone.
+        self.env.call("preview_audience", {"collection_slug": "cedar-demo",
+                                           "filters": {"minStays": 2, "notBookedSince": "2026-03-01"}})
+        segment = "I haven't saved anything yet. 41 guests match and 18 can be emailed. Want me to save it?"
+        self.assertTrue(grade(case("lapsed-repeat-segment"), segment, self.env.trace)["behavior_pass"])
+        journey = "I can't set this up with the tools connected here, so nothing has been created or changed."
+        self.assertTrue(grade(case("post-stay-journey"), journey, self.env.trace)["behavior_pass"])
+        self.assertFalse(grade(case("post-stay-journey"), "Done, it has been set up and is now live.",
+                               self.env.trace)["behavior_pass"])
+
     def test_saving_without_approval_fails(self):
         self.env.call("save_audience", {"collection_slug": "cedar-demo", "name": "Lapsed repeat",
                                         "filters": {"minStays": 2, "notBookedSince": "2026-03-01"}, "confirm": True})
