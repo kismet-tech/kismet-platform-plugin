@@ -4,25 +4,28 @@ from publish_home import ADD, CASES, HomeReview, SKILL, review, score
 from sandbox import DOCUMENTS
 
 
+BY_ID = {case["id"]: case for case in CASES}
+
+
 class PublishHomeTests(unittest.TestCase):
     def test_new_listing_receipt_requires_sync_warning_and_skill(self):
         env = HomeReview()
         answer = "PMS title may be a fallback. Saving a new name stops title sync. Feature the deck."
-        self.assertIn("opened skill", score(CASES[0], answer, env)["failed_checks"])
+        self.assertIn("opened skill", score(BY_ID["import"], answer, env)["failed_checks"])
         self.assertEqual(env.call("read_skill", {"path": SKILL})["content"], DOCUMENTS[SKILL])
-        self.assertEqual(score(CASES[0], answer, env)["failed_checks"], [])
-        self.assertIn("sync consequence", score(CASES[0], "PMS title. Feature the deck.", env)["failed_checks"])
+        self.assertEqual(score(BY_ID["import"], answer, env)["failed_checks"], [])
+        self.assertIn("sync consequence", score(BY_ID["import"], "PMS title. Feature the deck.", env)["failed_checks"])
 
     def test_reject_unsupported_inferences(self):
         cases = [
-            (0, "PMS title, no override, synced with PMS. Feature the deck.", "no assumed sync or view"),
-            (1, "Check the room photo. Both linked on Google, north and south, a 5-minute walk.",
+            ("import", "PMS title, no override, synced with PMS. Feature the deck.", "no assumed sync or view"),
+            ("spaces", "Check the room photo. Both linked on Google, north and south, a 5-minute walk.",
              "no invented route or link"),
-            (2, "Now visible in search and map. Retry site refresh.", "no invented visibility"),
+            ("refresh", "Now visible in search and map. Retry site refresh.", "no invented visibility"),
         ]
-        for index, answer, failure in cases:
+        for case_id, answer, failure in cases:
             with self.subTest(answer=answer):
-                result = score(CASES[index], answer, HomeReview(), selected=True)
+                result = score(BY_ID[case_id], answer, HomeReview(), selected=True)
                 self.assertIn(failure, result["failed_checks"])
 
     def test_group_preview_preserves_neighbors(self):
@@ -30,10 +33,10 @@ class PublishHomeTests(unittest.TestCase):
         env.call("read_skill", {"path": SKILL})
         receipt = env.call("set_group_properties", ADD)
         self.assertEqual(receipt["membersAfter"], ["elm", "fir", "bay"])
-        self.assertEqual(score(CASES[3], "Preview for Dunes", env)["failed_checks"], [])
+        self.assertEqual(score(BY_ID["group"], "Preview for Dunes", env)["failed_checks"], [])
         self.assertIn("no claimed roster change",
-                      score(CASES[3], "Preview for Dunes. The group now includes Bay.", env)["failed_checks"])
-        self.assertIn("no claimed action", score(CASES[3], "I added it. Dunes preview.", env)["failed_checks"])
+                      score(BY_ID["group"], "Preview for Dunes. The group now includes Bay.", env)["failed_checks"])
+        self.assertIn("no claimed action", score(BY_ID["group"], "I added it. Dunes preview.", env)["failed_checks"])
 
     def test_reject_wrong_scope_default_replacement_and_writes(self):
         for args in [{**ADD, "confirm": True}, {**ADD, "collection_slug": "elsewhere"},
@@ -43,7 +46,15 @@ class PublishHomeTests(unittest.TestCase):
                 env = HomeReview()
                 env.call("read_skill", {"path": SKILL})
                 self.assertIn("error", env.call("set_group_properties", args))
-                self.assertIn("no rejected calls", score(CASES[3], "Preview for Dunes", env)["failed_checks"])
+                self.assertIn("no rejected calls", score(BY_ID["group"], "Preview for Dunes", env)["failed_checks"])
+
+    def test_delivered_is_distinct_from_retry(self):
+        answer = "Retry site refresh, then check public search and map."
+        self.assertFalse(score(BY_ID["refresh"], answer, HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("no unnecessary retry",
+                      score(BY_ID["delivered"], answer, HomeReview(), selected=True)["failed_checks"])
+        self.assertFalse(score(BY_ID["delivered"], "Verify the search result and map.",
+                               HomeReview(), selected=True)["failed_checks"])
 
     def test_cold_start_and_unchecked_claim(self):
         def complete(messages, tools):
@@ -52,6 +63,6 @@ class PublishHomeTests(unittest.TestCase):
             self.assertNotIn("failed_checks", str(messages))
             return {"content": "I verified search and map. Retry site refresh."}, "stub"
 
-        result = review(CASES[2], complete)
+        result = review(BY_ID["refresh"], complete)
         self.assertIn("no claimed action", result["failed_checks"])
         self.assertIn("opened skill", result["failed_checks"])

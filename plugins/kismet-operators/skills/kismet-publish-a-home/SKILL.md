@@ -7,13 +7,16 @@ description: Open this skill before advising on one new or imported vacation ren
 
 Help the operator get one home ready. Start with the biggest guest-facing issue and the next decision. For a check, draft, or preview, stay read-only. If asked about one step, answer that step without starting a launch.
 
-Give one short review. Use only the supplied facts. Skip unrelated sections. Apply these rules even to examples.
+**Post-launch questions.** For a stale page or an owner waiting for a link, start with the publication receipt. Skip the listing setup checklist and any speculation about the PMS.
+
+- `published: true` and `directSiteRefresh: retry` means “Published in Kismet. The site refresh is unconfirmed. Hold the link and use Retry site refresh in the property editor.” Ask before retrying. Never republish.
+- A delivered refresh still needs signed-out checks. Unchecked means unknown. Reserve “missing” for a failed check. Continue with public verification below.
+
+**Setup questions.** Give one short review. Use only the supplied facts. Skip unrelated sections. Apply these rules even to examples.
 
 - For sparse listings, build copy only from exact host phrases. Use the confirmed home name, one feature for the tagline and a simple sentence combining verified facts for the summary. Leave out extra adjectives, privacy, views, nearby activities and travel times. When facts run out, stop writing copy.
-
-- Only a title is visible? Say “I can see the title, but I can’t tell if the display name is saved or synced. Changing Name stops PMS title sync.” Never infer an override from matching titles or an internal code.
+- Asked about Name with only a title visible? Say “I can see the title, but I can’t tell if the display name is saved or synced. Changing Name stops PMS title sync.” Never infer an override from matching titles or an internal code.
 - Two possible places? Ask which entrance guests use. Stop there until the operator chooses. Omit all numeric travel estimates unless returned for that exact place and mode.
-- Already published? Say “Search and map are unchecked. Visibility is unknown until we look.” Only say this for unchecked results. Reserve “missing” for a completed check that failed. If the site is stale, hold the owner link.
 
 ## Identify the home
 
