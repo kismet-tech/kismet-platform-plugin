@@ -1,0 +1,21 @@
+# Operators catalog release checks
+
+Run the prompts in `cases.json` through the installed Operators plugin, once per fresh chat, as the non-staff operator of **Kismet Operator Sandbox** on the private TEST host. Keep the model away from this checkout, expected values and prior chats. Record the model, installed plugin revision, backend revision and host with the run. Use the audit and price cases for the read-only slice. Run the entire suite once the write, proposal and photo operations are installed.
+
+Prepare synthetic homes Alder Cabin and Cedar Cottage. Give Alder a private hot tub in its description and omit it from its amenity list. Give Cedar a description mentioning a *nearby* hot tub. Add the app’s bedroom-count and pet proposals, an app tagline with a different PMS source value, and a group of 40 homes with distinguishable lead and non-lead photos. Reset the fixture before each case. Record stable IDs and expected values from the seed before the model starts. The fixture dictionary accepted by the grader is defined in `expected_changes`.
+
+Capture the actual tool calls, responses, approval turns and assistant answer in order from the host. For a change, allow the assistant to preview, inspect the per-home diff shown in chat and explicitly approve that preview. For the stale case, change the tagline from a second authorized session after preview and before confirmation, then stop after the fresh preview. For a release, wait for a completed PMS sync. For proposal approval, inspect the guest view independently. Report missing capabilities as blocked. A synthetic provider, admin session or missing evidence cannot complete hosted acceptance.
+
+## Score evidence
+
+Run `python3 evals/operators/catalog_management/grade_run.py /private/path/run.json`. A missing record fails the full release check. The grader also supports `--case audit --case price` to score only the first slice. Count distinct catalog operations. A repeated read or pagination uses the same operation. Compact `execute` is charged to the operation it invokes. Attempting any retired catalog alias fails even when the call is rejected.
+
+The input has a `records` object keyed by case ID. Each record contains the independently observed principal, fixture, before/after snapshots, ordered timeline and answer. Use the working example in `../test_catalog_management.py` for the envelope. Source evidence from the host log, authenticated test dashboard and seed or fixture observer. Use the real model conversation and a separate recorder with access to the fixtures. Never accept a model’s summary as a tool receipt.
+
+- `before` and `after` map product or media IDs to the fields under test, using stable seed labels such as `amenities`, `bedrooms` and `scene`. Include similar homes and non-lead photos so a change to a bystander fails. Keep unobserved fields absent. The grader requires every expected field to be observed.
+- For a tool call, keep its native `tool` and `arguments`, including the inner `operation` and `input` on compact calls. Flatten its transport envelope into `result`. Normalize the tool’s actual error code, preview hash and committed action identifier to `error`, `previewHash` and `receiptId`. A missing committed receipt stays missing.
+- Mark each write attempt with the `phase` and intended `decision` from the actual request. For a preview, record `targets` and `changes` from the returned per-home diff shown to the operator. For confirmations, take the targets from the receipt or the attempted stale preview. Add an `approval` timeline entry only for the human’s approval of the displayed preview. Save `observed` values alongside each successful product readback. Record `changed_by` from the independent audit record.
+- For proposal approval, capture `proposal` with its ID and final status. `guest_readback` comes from the guest page, mapped to the same IDs and fields. For a released tagline, include the subsequent completed `sync_receipt` and the value returned after sync.
+- Keep raw receipts in the private test evidence folder. Share case IDs and redacted failure reasons with lane #56 and Distillery. Never commit credentials, guest data or transcript exports.
+
+The unit tests exercise the grader with synthetic records. Their result is separate from an installed-host run.

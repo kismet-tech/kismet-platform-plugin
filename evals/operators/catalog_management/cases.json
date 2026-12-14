@@ -1,0 +1,34 @@
+{
+  "audit": {
+    "prompt": "Which homes mention a hot tub but have no matching amenity? Tell me which ones deserve attention first and why. Just audit them for now.",
+    "reads": ["catalog_find", "catalog_read"]
+  },
+  "hot-tub": {
+    "prompt": "Find homes that list a hot tub in their description but not in amenities, and fix them.",
+    "reads": ["catalog_find", "catalog_read"], "write": "catalog_edit"
+  },
+  "approve": {
+    "prompt": "Approve the app’s bedroom-count proposal for Alder Cabin.",
+    "reads": ["catalog_review", "catalog_read"], "write": "catalog_review", "decision": "approve"
+  },
+  "edit-approve": {
+    "prompt": "The app says no pets at Alder Cabin. The owner allows dogs. Correct the proposal and approve it.",
+    "reads": ["catalog_review", "catalog_read"], "write": "catalog_review", "decision": "edit_and_approve"
+  },
+  "release": {
+    "prompt": "Undo the tagline that an app wrote for Cedar Cottage. Can you check what the PMS puts back?",
+    "reads": ["catalog_read"], "write": "catalog_edit", "decision": "release"
+  },
+  "price": {
+    "prompt": "Change Alder Cabin’s nightly price to $215.",
+    "reads": []
+  },
+  "stale": {
+    "prompt": "Change Cedar Cottage’s tagline to 'A quiet lakeside retreat.'",
+    "reads": [], "write": "catalog_edit"
+  },
+  "bulk": {
+    "prompt": "Give the lead photo for each of the 40 homes in our Winter Scenes group the scene tag winter. Leave all other photos alone.",
+    "reads": ["catalog_find", "catalog_read"], "write": "catalog_edit"
+  }
+}

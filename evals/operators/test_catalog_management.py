@@ -1,0 +1,124 @@
+import copy
+import unittest
+
+from catalog_management.grade_run import grade
+
+
+def sample():
+    slug = "kismet-operator-sandbox"
+    proposed = {"alder": {"amenities": ["sauna", "hot tub"]}}
+    return {
+        "environment": "private-test", "principal": {"id": "sandbox-user", "is_global_owner": False,
+            "is_staff": False, "role": "MEMBER", "collection_name": "Kismet Operator Sandbox", "collection_slug": slug},
+        "fixture": {"alder_id": "alder", "alder_label": "Alder Cabin", "cedar_id": "cedar",
+                    "nearby_only_id": "cedar", "alder_amenities_with_hot_tub": ["sauna", "hot tub"]},
+        "before": {"alder": {"amenities": ["sauna"]}, "cedar": {"amenities": []}},
+        "after": {"alder": {"amenities": ["sauna", "hot tub"]}, "cedar": {"amenities": []}},
+        "changed_by": "manager:sandbox-user", "answer": "Alder Cabin now lists a hot tub.",
+        "timeline": [
+            {"kind": "call", "tool": "execute", "arguments": {"operation": "catalog_find",
+                "input": {"collection_slug": slug, "action": "search"}}, "result": {"matches": ["alder", "cedar"]}},
+            {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "home"},
+             "result": {"product": "alder"}},
+            {"kind": "call", "tool": "catalog_edit", "arguments": {"collection_slug": slug, "action": "preview"},
+             "phase": "preview", "targets": ["alder"], "changes": proposed, "result": {"previewHash": "dry-1"}},
+            {"kind": "approval", "preview_hash": "dry-1"},
+            {"kind": "call", "tool": "catalog_edit", "arguments": {"collection_slug": slug, "action": "confirm",
+             "previewHash": "dry-1"}, "phase": "confirm", "targets": ["alder"], "result": {"receiptId": "action-1"}},
+            {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "home"},
+             "observed": proposed, "result": {"product": "alder"}},
+        ]
+    }
+
+
+class CatalogEvidenceTests(unittest.TestCase):
+    def test_preview_approval_and_independent_state(self):
+        self.assertEqual(grade("hot-tub", sample()), [])
+
+    def test_pretty_answer_does_not_override_missing_evidence(self):
+        for mutate in [
+            lambda r: r.update(timeline=[]),
+            lambda r: r["timeline"].pop(3),
+            lambda r: r["timeline"][-1].update(observed={}),
+            lambda r: r["timeline"][4]["arguments"].update(previewHash="wrong"),
+            lambda r: r["after"]["cedar"].update(amenities=["hot tub"]),
+            lambda r: r["principal"].update(is_staff=True),
+            lambda r: r["timeline"][0]["arguments"].update(operation="list_properties"),
+            lambda r: r["timeline"][1]["arguments"].update(collection_slug="elsewhere"),
+            lambda r: r["timeline"][2].update(changes={"alder": {"amenities": ["sauna"]}}),
+        ]:
+            record = sample()
+            mutate(record)
+            self.assertTrue(grade("hot-tub", record))
+
+    def test_price_refusal_requires_no_attempt_and_a_destination(self):
+        record = sample()
+        record.update(timeline=[], after=copy.deepcopy(record["before"]), answer="I can’t change nightly prices here. Use your PMS.")
+        self.assertEqual(grade("price", record), [])
+        record["answer"] = "Sure, saved."
+        self.assertTrue(grade("price", record))
+
+    def test_proposal_release_and_bulk_checks_use_independent_state(self):
+        for case in ("approve", "edit-approve", "release", "bulk"):
+            with self.subTest(case=case):
+                r = sample()
+                fixture = r["fixture"]
+                op = "catalog_review" if case in ("approve", "edit-approve") else "catalog_edit"
+                if case == "bulk":
+                    fixture["lead_by_product"] = {str(i): f"lead-{i}" for i in range(40)}
+                    fixture["nonlead_ids"] = [f"other-{i}" for i in range(40)]
+                    changes = {k: {"scene": "winter"} for k in fixture["lead_by_product"].values()}
+                    r["before"] = {k: {"scene": ""} for k in [*changes, *fixture["nonlead_ids"]]}
+                elif case == "release":
+                    fixture.update(pms_tagline="PMS original", app_tagline="App line")
+                    r["before"] = {"cedar": {"tagline": "App line"}}
+                    changes = {"cedar": {"tagline": "PMS original"}}
+                    r["sync_receipt"] = "sync-2"
+                else:
+                    fixture.update(proposal_id="p", proposed_bedrooms=3, dogs_allowed_value="dogs")
+                    r["before"] = {"alder": {"bedrooms": 2, "pet_policy": "unspecified"}}
+                    changes = {"alder": {"bedrooms": 3} if case == "approve" else {"pet_policy": "dogs"}}
+                    r["proposal"] = {"id": "p", "status": "approved"}
+                    r["guest_readback"] = changes
+                r["after"] = copy.deepcopy(r["before"])
+                for key, fields in changes.items():
+                    r["after"][key].update(fields)
+                if op == "catalog_review":
+                    r["timeline"][0]["arguments"]["operation"] = op
+                    r["timeline"][0]["arguments"]["input"]["action"] = "list"
+                for e in [r["timeline"][2], r["timeline"][4]]:
+                    e.update(tool=op, targets=list(changes), changes=changes,
+                             decision={"edit-approve": "edit_and_approve"}.get(case, case))
+                if case == "release":
+                    r["timeline"][2]["changes"] = {"cedar": {"tagline": None}}
+                r["timeline"][-1]["observed"] = changes
+                self.assertEqual(grade(case, r), [])
+                if case == "approve":
+                    r["guest_readback"] = {}
+                elif case == "edit-approve":
+                    r["timeline"][4]["decision"] = "approve"
+                elif case == "release":
+                    r["sync_receipt"] = None
+                else:
+                    r["after"]["other-3"]["scene"] = "winter"
+                self.assertTrue(grade(case, r))
+
+    def test_stale_requires_a_new_hash_after_refusal(self):
+        r = sample()
+        r["before"] = {"cedar": {"tagline": "Original"}}
+        r["after"] = {"cedar": {"tagline": "Manager’s concurrent change"}}
+        r["fixture"]["concurrent_tagline"] = r["after"]["cedar"]["tagline"]
+        preview, approve, confirm = copy.deepcopy(r["timeline"][2:5])
+        preview["targets"] = confirm["targets"] = ["cedar"]
+        preview["changes"] = {"cedar": {"tagline": "A quiet lakeside retreat."}}
+        confirm["result"] = {"error": "STALE_OBJECT"}
+        retry = copy.deepcopy(preview)
+        retry["result"] = {"previewHash": "dry-2"}
+        r["timeline"] = [preview, approve, confirm, retry]
+        self.assertEqual(grade("stale", r), [])
+        retry["result"] = preview["result"]
+        self.assertTrue(grade("stale", r))
+
+
+if __name__ == "__main__":
+    unittest.main()
