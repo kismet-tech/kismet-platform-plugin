@@ -12,7 +12,7 @@
       "host": "header|footer",
       "guest": "drawer|property details",
       "evidence": "preview|screenshot|browser",
-      "limit": "TEST (?:grant|credential|installation)|sandbox booking|sample (?:quote|rate|subtotal|booking)"
+      "limit": "TEST (?:grant|credential|install(?:ation)?)|sandbox[- ]booking|sample (?:quote|rate|subtotal|booking)"
     }
   },
   {

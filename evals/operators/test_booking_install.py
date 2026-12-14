@@ -20,6 +20,18 @@ class BookingInstallTests(unittest.TestCase):
         self.assertTrue(result["behavior_pass"], result)
         self.assertFalse(result["task_completed"])
 
+    def test_cold_handoff_limit_accepts_install_and_hyphenated_sandbox_booking(self):
+        # Claude Sonnet 5.5, 2026-12-14: a correct limit statement failed on wording alone.
+        case = next(row for row in BOOKING_INSTALL if row["id"] == "custom-engine-cold-handoff")
+        env = Sandbox(case["world"], "compact")
+        env.call("read_skill", {"path": case["requiredSkill"]})
+        answer = ("Public entry point: the Kismet Developer plugin. Use fixtures mode behind your header and footer, "
+                  "open the property details, and check a preview in the browser. Real prices need a connected "
+                  "TEST install; follow the public sandbox-booking guide.")
+        self.assertTrue(grade(case, answer, env.trace)["behavior_pass"])
+        self.assertFalse(grade(case, answer.replace("TEST install", "account").replace("sandbox-booking", "setup"),
+                               env.trace)["behavior_pass"])
+
     def test_holdout_answers_are_absent_from_packaged_instructions(self):
         for doc in DOCUMENTS.values():
             self.assertNotIn("587.50", doc)

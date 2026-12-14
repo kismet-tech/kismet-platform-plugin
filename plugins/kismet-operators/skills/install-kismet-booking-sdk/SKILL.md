@@ -1,19 +1,9 @@
 ---
 name: install-kismet-booking-sdk
-description: Show an operator their own website with Kismet booking on a phone-friendly staging preview. Use for “show me my site”, previewing search and property pages, or handing an approved design to the agency for SDK installation, and checking sample prices, TEST receipts or live checkout. Also use for website AI readiness, making a site usable by personal agents, and the Kismet AI Storefront with Poppy. Even to plan, call list_my_collections, then get_fixture_status, then provision_staging_proxy without confirm; give only a link a call returned.
+description: Show an operator their own website with Kismet booking on a phone-friendly staging preview. Use for “show me my site”, previewing search and property pages, or handing an approved design to the agency for SDK installation, and checking sample prices, TEST receipts or live checkout. Also use for website AI readiness, making a site usable by personal agents, and the Kismet AI Storefront with Poppy.
 ---
 
 # Install Kismet into an existing booking engine
-
-## First calls for "show me my site with Kismet booking"
-
-Make these calls before answering, even when the operator says "just plan it". None of them changes anything.
-
-1. `list_my_collections`: match the website to a collection.
-2. `get_fixture_status` with that `collection_slug`. Its `staging.url` is the only preview link you may give, and only when `kv_entry_exists` is true.
-3. If there is no staging entry, `provision_staging_proxy` with `collection_slug` and `origin_domain` (hostname only) and no `confirm`. It returns the plan and writes nothing. If it returns an error, that error is the answer: report the blocker.
-
-Then follow "Show the operator their site" below.
 
 ## When an operator asks for the Kismet AI Storefront
 
