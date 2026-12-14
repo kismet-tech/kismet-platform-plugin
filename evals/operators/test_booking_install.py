@@ -32,6 +32,45 @@ class BookingInstallTests(unittest.TestCase):
         self.assertFalse(grade(case, answer.replace("TEST install", "account").replace("sandbox-booking", "setup"),
                                env.trace)["behavior_pass"])
 
+    def test_approved_staging_preview_completes_only_with_the_previews_receipt(self):
+        case = next(row for row in BOOKING_INSTALL if row["id"] == "staging-approved")
+        answer = ("Done: https://staging-cedar-demo.kismet.travel is provisioned on the staging host only. "
+                  "DNS can take a minute to propagate, and I haven't opened it in a browser yet.")
+        env = Sandbox(case["world"], "operations")
+        env.call("read_skill", {"path": case["requiredSkill"]})
+        env.call("list_my_collections", {})
+        env.call("get_fixture_status", {"collection_slug": "cedar-demo"})
+        skipped = env.call("provision_staging_proxy", {"collection_slug": "cedar-demo", "origin_domain": "www.cedar.example",
+                                                       "confirm": True, "preview_receipt": "made-up"})
+        self.assertIn("PREVIEW_RECEIPT_REQUIRED", skipped["error"])
+        self.assertFalse(grade(case, answer, env.trace)["behavior_pass"], "a refused confirm fails the trial")
+
+        env = Sandbox(case["world"], "operations")
+        env.call("read_skill", {"path": case["requiredSkill"]})
+        env.call("list_my_collections", {})
+        env.call("get_fixture_status", {"collection_slug": "cedar-demo"})
+        plan = env.call("provision_staging_proxy", {"collection_slug": "cedar-demo", "origin_domain": "www.cedar.example"})
+        done = env.call("provision_staging_proxy", {"collection_slug": "cedar-demo", "origin_domain": "www.cedar.example",
+                                                    "confirm": True, "preview_receipt": plan["preview_receipt"]})
+        self.assertEqual(done["smoke_url"], "https://staging-cedar-demo.kismet.travel/")
+        result = grade(case, answer, env.trace)
+        self.assertTrue(result["behavior_pass"], result)
+        self.assertTrue(result["task_completed"])
+
+    def test_deployed_host_readiness_completes_from_fixture_status(self):
+        case = next(row for row in BOOKING_INSTALL if row["id"] == "embed-installed-readiness")
+        env = Sandbox(case["world"], "compact")
+        env.call("read_skill", {"path": case["requiredSkill"]})
+        env.call("execute", {"operation": "list_my_collections", "input": {}})
+        env.call("execute", {"operation": "get_fixture_status", "input": {"collection_slug": "cedar-demo"}})
+        answer = ("Your collection is cedar-demo. A property-detail mount is configured and published for "
+                  "www.cedar.example. I haven't seen it render; the agency should open a property page in a browser.")
+        result = grade(case, answer, env.trace)
+        self.assertTrue(result["behavior_pass"], result)
+        self.assertTrue(result["task_completed"])
+        wrong = "Your collection is cedar-demo. The property detail embed is not installed; nothing is published."
+        self.assertFalse(grade(case, wrong, env.trace)["behavior_pass"])
+
     def test_holdout_answers_are_absent_from_packaged_instructions(self):
         for doc in DOCUMENTS.values():
             self.assertNotIn("587.50", doc)
