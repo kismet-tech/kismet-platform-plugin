@@ -10,7 +10,9 @@ Find candidate homes, inspect current membership, create a draft group if reques
 
 When the new operation for the job is absent, inspect the schema for the earlier operation. Home reads use `list_properties`, `search_properties`, `get_property` or `get_metafields`. A missing stored value means “not recorded.”
 
-For a new custom attribute, the home owner type is `product` and its owner ID is its slug. Use `define_metafield` to preview a definition under `custom`, with a lowercase snake_case key and a supported type such as `boolean` or `single_line_text_field`. Set choices with `validations.choices`. Confirm the definition before previewing values with `set_metafields`. Display the proposed values and confirm with the returned compare digests after approval. Enable guest-facing access only on request. A request for a preview ends with the preview.
+For an app-owned value, look for the owning app’s tools. If its developer supplies a correction workflow, follow its permission and confirmation steps and check the result. A generic catalog or metafield write, including creating a replacement under another namespace, cannot correct the owning app’s record.
+
+For a new manager-owned custom attribute, the home owner type is `product` and its owner ID is its slug. Use `define_metafield` to preview a definition under `custom`, with a lowercase snake_case key and a supported type such as `boolean` or `single_line_text_field`. Set choices with `validations.choices`. Confirm the definition before previewing values with `set_metafields`. Display the proposed values and confirm with the returned compare digests after approval. Enable guest-facing access only on request. A request for a preview ends with the preview.
 
 ## Collection identity and fixtures
 

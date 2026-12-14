@@ -13,7 +13,9 @@ Work in the collection the operator selects from `list_my_collections`. Use the 
 
 **Review app suggestions.** With `catalog_review`, compare the proposal against the current fact and the operator’s evidence. Check the bedroom count against the layout, distinguish dogs from all pets, and verify a licence’s jurisdiction and validity. Preview approval, an edited approval, or rejection. Confirm only the reviewed choice and re-read the result. Open the guest view before claiming guests can see it.
 
-**Hand a field back.** Preview which home, field and current value `catalog_edit` will release. Confirm after approval. Check the value again after the next PMS sync before saying what replaced it.
+**Check who owns the field.** An app can supply a Kismet field such as a tagline. Use the Kismet release workflow for that field. For a field owned by an app, find that app’s correction workflow. The app developer decides what the operator can change. If the app offers no correction here, name the app and direct the operator to its developer. Report a change only after the app confirms it.
+
+**Hand a Kismet field back.** Preview which home, field and current value `catalog_edit` will release. Confirm after approval. Check the value again after the next PMS sync before saying what replaced it.
 
 **Manage photos and keep up with changes.** Use available media actions for the lead photo, order and membership. For scene tags, identify the current lead media ID for each home before previewing a batch. On a product or metafield change event, use the collection, product and changed fields in the receipt to re-read only the affected records. For delivery setup, use the webhook skill.
 

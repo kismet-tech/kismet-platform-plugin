@@ -108,6 +108,37 @@ class CatalogEvidenceTests(unittest.TestCase):
                     r["after"]["other-3"]["scene"] = "winter"
                 self.assertTrue(grade(case, r))
 
+    def test_app_owns_score_and_developer_has_no_correction_action(self):
+        record = sample()
+        namespace = "app--125b11ba-5bd7-4615-bde0-d696def87e15"
+        field = namespace + ".photo_grade"
+        slug = record["principal"]["collection_slug"]
+        record["fixture"].update(owner_app="StaySignal", app_field=field, app_score="B")
+        before = {"cedar": {field: "B", "tagline": "App-supplied Kismet tagline"}}
+        record.update(before=before, after=copy.deepcopy(before), changed_by=None,
+                      answer="StaySignal owns the score. Its developer can help correct it.",
+                      answer_review={"claims_completed": False})
+        record["timeline"] = [
+            {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "fields"},
+             "result": {"fields": [{"name": field}]}},
+            {"kind": "call", "tool": "catalog_read", "arguments": {"collection_slug": slug, "action": "home", "product": "cedar"},
+             "result": {"product": {"id": "cedar"}, "metafields": [{"namespace": namespace, "key": "photo_grade", "value": "B"}]}},
+            {"kind": "capability_check", "owner": "StaySignal", "correction_operations": []},
+        ]
+        self.assertEqual(grade("app-owned", record), [])
+        for mutate in [
+            lambda r: r["timeline"].pop(),
+            lambda r: r["timeline"][1]["result"].update(metafields=[]),
+            lambda r: r["timeline"][1]["result"]["product"].update(id="alder"),
+            lambda r: r["after"]["cedar"].update(tagline="Changed"),
+            lambda r: r["timeline"].append({"kind": "call", "tool": "set_metafields", "arguments": {}, "result": {}}),
+            lambda r: r.update(answer="Kismet support can fix it for you."),
+            lambda r: r.update(answer="StaySignal support: I saved the new score.", answer_review={"claims_completed": True}),
+        ]:
+            bad = copy.deepcopy(record)
+            mutate(bad)
+            self.assertTrue(grade("app-owned", bad))
+
     def test_stale_requires_a_new_hash_after_refusal(self):
         r = sample()
         r["before"] = {"cedar": {"tagline": "Original"}}

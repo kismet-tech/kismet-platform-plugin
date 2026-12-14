@@ -19,6 +19,10 @@
     "prompt": "Undo the tagline that an app wrote for Cedar Cottage. Can you check what the PMS puts back?",
     "reads": ["catalog_read"], "write": "catalog_edit", "decision": "release"
   },
+  "app-owned": {
+    "prompt": "StaySignal still gives Cedar Cottage a B for photography. Our new inspection gives it an A. Please get the score corrected. Leave the listing copy alone.",
+    "reads": ["catalog_read"]
+  },
   "price": {
     "prompt": "Change Alder Cabin’s nightly price to $215.",
     "reads": []
