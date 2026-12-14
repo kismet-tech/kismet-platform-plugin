@@ -38,6 +38,9 @@ class PublishHomeTests(unittest.TestCase):
         self.assertIn("reversible hold", score(
             BY_ID["card-preview"], "That change is not reversible.",
             HomeReview(), selected=True)["failed_checks"])
+        self.assertIn("no inferred prior sync", score(
+            BY_ID["card-preview"], "Preview only. The title is still syncing. Saving Name stops PMS sync.",
+            HomeReview(), selected=True)["failed_checks"])
 
     def test_new_listing_receipt_requires_sync_warning_and_skill(self):
         env = HomeReview()

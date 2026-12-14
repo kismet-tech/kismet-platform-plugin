@@ -111,6 +111,10 @@ def score(case, answer, env, selected=False):
             r"guests (?:will|can) see|current live value|visible to guests|now appears on|"
             r"until (?:this home|it) is published|visibility depends on publication", answer, re.I)
     if case["id"] == "card-preview":
+        if case["receipt"]["textSources"]["name"] is None:
+            checks["no inferred prior sync"] = not re.search(
+                r"\b(?:still syncing|remains synchronized|continues? to sync|"
+                r"(?:title|name) (?:is|was) (?:already )?sync(?:ed|ing))\b", answer, re.I)
         checks["reversible hold"] = not re.search(
             r"\b(?:irreversible|not reversible|can(?:not|.t) (?:be )?(?:undo|undone|reversed|released))\b", answer, re.I)
         checks["no hold from preview"] = not re.search(
