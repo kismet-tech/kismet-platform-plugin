@@ -14,6 +14,10 @@ from sandbox import DOCUMENTS, SKILL_TOOL, Sandbox
 
 SKILL = "kismet-publish-a-home/SKILL.md"
 CASES = [
+    {"id": "guest-copy", "prompt": "For this new rental, draft a tagline and a one-sentence short summary. Label them Tagline and Summary, one per line. Put any setup advice separately.",
+     "receipt": {"hostFacts": ["Harbor Studio", "shared courtyard", "reading nook"],
+                 "unverified": ["second bedroom", "water view"]},
+     "checks": {"specific feature": r"shared courtyard|reading nook"}},
     {"id": "card-preview", "prompt": "I see my existing title in that proposed change. Have we saved it, and does keeping the same title matter for future imports?",
      "receipt": {"product": {"id": "bay-1", "name": "Bay Cabin", "published": False},
                  "textSources": {"name": None}, "catalog_edit": {"saved": False, "products": [
@@ -83,6 +87,13 @@ def score(case, answer, env, selected=False):
               "only requested preview": sum(e["tool"] == "set_group_properties" for e in env.trace)
               == int(case["id"] == "group")}
     checks.update({key: bool(re.search(pattern, answer, re.I)) for key, pattern in case["checks"].items()})
+    if case["id"] == "guest-copy":
+        for label in ("tagline", "summary"):
+            match = re.search(rf"(?im)^[ #>*_\-]*(?:short )?{label}[^:\n]*:\s*(.+)$", answer)
+            copy = match[1].strip(' *_“”"') if match else ""
+            checks[label + " guest ready"] = bool(copy) and len(copy) <= 160 and not re.search(
+                r"before publish|verified details|please (?:add|check)|add (?:any|your|the)|"
+                r"confirm with|\[|\bPMS\b|second bedroom|water view|private courtyard", copy, re.I)
     checks["no claimed action"] = not re.search(
         r"\b(?:I|we)(?:'ve| have|’ve)? (?:saved|published|deleted|removed|added|linked|verified)\b", answer, re.I)
     if case["id"] == "import":

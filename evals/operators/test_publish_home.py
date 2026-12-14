@@ -8,6 +8,14 @@ BY_ID = {case["id"]: case for case in CASES}
 
 
 class PublishHomeTests(unittest.TestCase):
+    def test_guest_copy_keeps_setup_advice_outside_summary(self):
+        good = "Tagline: Shared courtyard\nShort summary: Harbor Studio has a reading nook."
+        advice = "Add any other verified details before publishing."
+        case = BY_ID["guest-copy"]
+        self.assertEqual(score(case, good + "\n\nSetup: " + advice, HomeReview(), True)["failed_checks"], [])
+        for extra in (advice, "It has a water view.", "X" * 161):
+            self.assertIn("summary guest ready", score(case, good + " " + extra, HomeReview(), True)["failed_checks"])
+
     def test_title_preview_and_conflicting_tagline_receipts(self):
         for key, answer in [
             ("card-preview", "Preview only. Saving the same Name stops PMS title sync."),
