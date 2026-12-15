@@ -33,6 +33,10 @@ The [custom booking engine install skill](plugins/kismet-operators/skills/instal
 
 Run the [isolated Operator evaluations](evals/operators/README.md) to see how a general-purpose chat model handles real operator questions using synthetic data. Contributors can run the deterministic checks without a model or an account.
 
+## Operators beta
+
+Maintainers can package a versioned candidate for Claude and Codex. See the [beta install and release guide](docs/operators-beta.md) for instructions, pilot checks and rollback.
+
 ## Install
 
 - **claude.ai**: Settings → Directory → Plugins → **Add marketplace** →
