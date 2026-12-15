@@ -46,8 +46,11 @@ def main():
             raise ValueError("Missing packaged " + icon)
     manifest = {key: codex[key] for key in ("name", "version", "description", "author")}
     manifest["extensions"] = {"com.openai": {**overlay, "interface": interface}}
+    # Explicit initial scopes also route clients that omit the resource
+    # indicator to the manager flow on the shared authorization server.
     server = {"type": "streamable-http", "url": endpoint["url"], "extensions": {"com.openai": {
         "auth": {"type": "oauth", "client": {"mode": "dcr"},
+                 "defaultScopes": ["mcp:tools", "user:mcp"],
                  "authorizationUrl": "https://kismet.travel/api/oauth/authorize",
                  "tokenUrl": "https://kismet.travel/api/oauth/token",
                  "registrationUrl": "https://kismet.travel/api/oauth/register"}
