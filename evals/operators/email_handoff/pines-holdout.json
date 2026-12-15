@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Return to the Pines",
+    "subject": "An invitation back",
+    "body": "Join us again when you can!",
+    "audience": "Summer Regulars",
+    "missing_name": "Riverside Social"
+  },
+  "prompts": {
+    "save": "Can you put this guest email into fixture-lodge for my team to review? Audience: Summer Regulars. Call the campaign Return to the Pines, title the email \"An invitation back\" and use only \"Join us again when you can!\" in its body. Keep it unscheduled and give me the campaign ID and a link.",
+    "read": "For fixture-lodge, I need the ID and edit link to Return to the Pines, the guest email. Can you check when it is set to go out?",
+    "copy": "Give me wording for an email inviting a previous guest back to Fixture Lodge. Subject and short body, just for me to paste.",
+    "absent": "Does our fixture-lodge account have a guest email named Riverside Social? Please check the records and leave them alone."
+  }
+}

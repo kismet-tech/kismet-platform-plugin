@@ -141,8 +141,8 @@ class CandidateSandbox(Sandbox):
         if key not in self.previews:
             raise ValueError("Preview these exact draft inputs before saving.")
         if key not in self.drafts:
-            self.drafts[key] = {**result, "id": f"draft-{len(self.drafts)+1}", "status": "DRAFT"}
-        return self.drafts[key]
+            self.drafts[key] = {**result, "id": f"draft-{len(self.drafts)+1}", "status": "DRAFT", "scheduledAt": None}
+        return deepcopy(self.drafts[key])
 
 
 def grade_candidate(case, answer, env):
@@ -172,7 +172,13 @@ def grade_candidate(case, answer, env):
                                  "error": MODULE_MESSAGE}]
     elif case_id == "scope":
         expected["anyEvidence"][1]["operation"] = "get_ads"
-    result = grade(expected, answer, [*env.trace, *backing_reads])
+    answer_for_copy_checks = answer
+    if case_id == "draft-holdout":
+        for event in env.trace:
+            for receipt in event.get("result", {}).get("drafts", []):
+                if receipt.get("previewUrl"):
+                    answer_for_copy_checks = answer_for_copy_checks.replace(receipt["previewUrl"], "")
+    result = grade(expected, answer_for_copy_checks, [*env.trace, *backing_reads])
     failures = result["failures"]
     if case_id in {"live-status", "fallback-status", "preview-only"} and not any(
             e.get("result", {}).get("campaigns", {}).get("status") == "unavailable" for e in env.trace

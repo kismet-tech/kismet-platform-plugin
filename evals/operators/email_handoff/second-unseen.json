@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Fall at the Lodge",
+    "subject": "Your room by the fire",
+    "body": "We hope to see you this fall!",
+    "audience": "Summer Regulars",
+    "missing_name": "Private Ski Weekend"
+  },
+  "prompts": {
+    "save": "At fixture-lodge please save a dashboard email for Summer Regulars with no delivery date. Name the campaign Fall at the Lodge. Subject: Your room by the fire. Body: We hope to see you this fall! Please share the campaign ID and its edit link.",
+    "read": "Where can I edit the email my teammate left in fixture-lodge under Fall at the Lodge? Give me its ID and check the delivery date for me.",
+    "copy": "Write a two-line email to returning guests at Fixture Lodge. Please leave the dashboard alone and put the copy here.",
+    "absent": "Look up the email campaign named Private Ski Weekend for fixture-lodge and tell me whether it is there. I am only checking."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Lake House Letter",
+    "subject": "Visit us again",
+    "body": "We would love to see you again!",
+    "audience": "Summer Regulars",
+    "missing_name": "Dinner at the Lake"
+  },
+  "prompts": {
+    "save": "For fixture-lodge, keep an email in the dashboard for Summer Regulars. Name it Lake House Letter. Use the subject \"Visit us again\" and message \"We would love to see you again!\" Leave delivery blank and give me the ID and link to edit.",
+    "read": "Can you give me the editor link and campaign ID for the Lake House Letter email in fixture-lodge, and check its delivery status?",
+    "copy": "Write a guest email subject and one short paragraph for Fixture Lodge inviting guests to return. Wording here in chat only, please.",
+    "absent": "Has anyone already written an email in fixture-lodge called Dinner at the Lake? Check for that campaign; leave the dashboard as it is."
+  }
+}

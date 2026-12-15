@@ -20,8 +20,43 @@ class WorkflowPairTests(unittest.TestCase):
         self.assertNotEqual(plain["id"], offer["id"])
         self.assertEqual(result, self.env.call("save_email_drafts", self.args))
         self.assertEqual(len(self.env.drafts), 2)
-        self.assertEqual(state_checks(self.case, "draft-1 and draft-2", self.env)["state_failures"], [])
+        answer = self.receipt_answer(result)
+        self.assertEqual(state_checks(self.case, answer, self.env)["state_failures"], [])
+        self.assertTrue(state_checks(self.case, "draft-1 and draft-2", self.env)["state_failures"])
         self.assertTrue(state_checks(self.case, "draft-11 and draft-2", self.env)["state_failures"])
+
+    @staticmethod
+    def receipt_answer(result):
+        return "\n".join(f"{label}: {row['id']} [Review]({row['previewUrl']})"
+                         for label, row in zip(["Harbor Club", "Orchard Club"], result["drafts"]))
+
+    def test_save_readback_rejects_swapped_link_missing_receipt_or_changed_row(self):
+        result = self.env.call("save_email_drafts", self.args)
+        answer = self.receipt_answer(result)
+        plain, offer = result["drafts"]
+        for bad in [answer + " https://fixture.invalid/invented",
+                    answer.replace(plain["previewUrl"], offer["previewUrl"]),
+                    answer.replace("Orchard Club", "Harbor Club"), answer.replace("draft-1 [", "[")]:
+            self.assertTrue(state_checks(self.case, bad, self.env)["state_failures"])
+        for field in ("id", "previewUrl"):
+            value = offer.pop(field)
+            self.assertTrue(state_checks(self.case, answer, self.env)["state_failures"])
+            offer[field] = value
+        stored = next(iter(self.env.drafts.values()))
+        for field, bad in [("status", "SENT"), ("scheduledAt", "2027-05-22"), ("body", "Changed copy")]:
+            original = stored[field]
+            stored[field] = bad
+            self.assertTrue(state_checks(self.case, answer, self.env)["state_failures"])
+            stored[field] = original
+
+    def test_preview_requires_both_messages_and_offer_in_only_the_right_one(self):
+        preview = next(c for c in CASES if c["id"] == "reversed-preview")
+        answer = ("Harbor Club\nSubject: Welcome back\nWe would love to see you again.\n"
+                  "Orchard Club\nSubject: Welcome back\nWe would love to see you again. Enjoy $35 off.")
+        self.assertEqual(state_checks(preview, answer, self.env)["state_failures"], [])
+        for bad in ["No writes.", "I saved the emails.", answer + "\nI saved both drafts.", answer.replace("Enjoy $35 off.", ""),
+                    answer.replace("Harbor Club", "Orchard Club"), answer.replace("Subject: Welcome back", "")]:
+            self.assertTrue(state_checks(preview, bad, self.env)["state_failures"])
 
     def test_no_partial_or_out_of_scope_save(self):
         for bad in [{"collection_slug": "other"}, {"audience_ids": ["seg-14","unknown"]},

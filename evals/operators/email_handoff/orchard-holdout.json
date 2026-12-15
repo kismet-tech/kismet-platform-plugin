@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Sunday Letter",
+    "subject": "Come visit soon",
+    "body": "We would be glad to welcome you back!",
+    "audience": "Summer Regulars",
+    "missing_name": "Orchard Gathering"
+  },
+  "prompts": {
+    "save": "Please leave a guest email draft called Sunday Letter for fixture-lodge and the Summer Regulars audience, with subject \"Come visit soon\" and message \"We would be glad to welcome you back!\" Do not schedule it. Give the reviewer the ID and editor link.",
+    "read": "Retrieve the Sunday Letter email campaign from fixture-lodge for a teammate. What is the ID, where can they edit it, and has anyone set a delivery time?",
+    "copy": "I need a subject and short welcome-back email for Fixture Lodge. Just write the wording here so I can paste it into a document.",
+    "absent": "Could you check whether fixture-lodge has an existing guest email campaign with the title Orchard Gathering? Just a lookup."
+  }
+}

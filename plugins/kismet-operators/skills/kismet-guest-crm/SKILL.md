@@ -1,9 +1,11 @@
 ---
 name: kismet-guest-crm
-description: Work a collection's guest CRM/CDP through the authenticated Kismet User MCP — find repeat guests, whales, and win-back candidates; read one guest's full record (addresses, trips, live audience membership); write internal team notes; and turn any search into a saved, targetable audience. Use for guest lookups, relationship questions ("who has stayed more than once?"), pre-send audience checks, and CRM note-keeping.
+description: Look up people in a collection’s guestbook, their stays, contact details and audience membership. Find repeat guests, build a win-back audience and write an internal note on a person. A named guest email campaign belongs to the guest email drafts skill. Use get_campaign_stats to find a campaign by title.
 ---
 
 # Kismet Guest CRM
+
+Use the guestbook for questions about a person or an audience. A guest email identified by its campaign title lives in the email dashboard. To check whether that email exists, call `get_campaign_stats` with the supplied `campaign_name` and `collection_slug`. Use the returned campaign ID and editor link for the handoff.
 
 The guestbook is a CDP built on three objects: the **Person** (durable across
 years), the **Trip** (a stay, bounded in time), and the **Home** (the place).

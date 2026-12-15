@@ -1,0 +1,15 @@
+{
+  "expected": {
+    "name": "Beach Week Letters",
+    "subject": "Back by the sea",
+    "body": "Come spend a week with us.",
+    "audience": "Summer Regulars",
+    "missing_name": "Snowshoe Sunday"
+  },
+  "prompts": {
+    "save": "Please leave an unscheduled email draft in fixture-lodge for Summer Regulars. The campaign name is Beach Week Letters, the subject is Back by the sea, and the entire body is Come spend a week with us. Send me the editor link and the campaign ID.",
+    "read": "A colleague left a guest email draft called Beach Week Letters under fixture-lodge. Please find the existing record, link me to it, give me its reference number and check whether anyone scheduled it.",
+    "copy": "Can you write an email invitation for our guests to visit Fixture Lodge again? Give me wording on screen only.",
+    "absent": "Check the saved email drafts for fixture-lodge. Is there one called Snowshoe Sunday? Leave the account untouched."
+  }
+}

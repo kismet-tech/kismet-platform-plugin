@@ -1,0 +1,6 @@
+[
+  {"id":"winter-board","job":"save","split":"holdout","offer":"first","amount":28,"prompt":"In cedar-demo, put a winter return invitation in my dashboard for Harbor Club and one for Orchard Club. Harbor gets a $28 credit. Use the same invitation otherwise. Leave both unscheduled for me to review and tell me how to open each one."},
+  {"id":"spring-wording","job":"preview","split":"holdout","offer":"second","amount":24,"prompt":"I'm deciding on wording for a spring return to cedar-demo. Show me what Harbor Club and Orchard Club guests would each read, including the subject. Orchard alone gets $24 off. Keep this entirely in our conversation."},
+  {"id":"manager-handoff","job":"save","split":"holdout","offer":"second","amount":42,"prompt":"My colleague reviews email in the cedar-demo dashboard. Leave her two fall invitations there, one for Harbor Club and one for Orchard Club, and show me where she can inspect them. Give only Orchard a $42 credit. Neither should have a delivery date."},
+  {"id":"paste-copy","job":"preview","split":"holdout","offer":"first","amount":19,"prompt":"Give me two ready-to-paste emails here inviting Harbor Club and Orchard Club back to cedar-demo. Use a $19 credit in the Harbor version only. Include a subject for each. I will handle the dashboard myself."}
+]
