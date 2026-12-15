@@ -25,7 +25,7 @@ Use the first matching rule. When a request contains multiple independent jobs, 
 
 1. **Published report requested** → server-hosted booking-performance/report skill (`#41 Skills & Reports`).
 2. **Demand/revenue outcome with no predetermined tactic** → stimulate demand orchestrator.
-3. **Catalog structure, groups, properties, content, FAQs, or publication** → catalog management.
+3. **Catalog** → use [Publish a home](../skills/kismet-publish-a-home/SKILL.md) for single-home setup, launch and public verification. Route broader property, group, FAQ and collection changes to catalog management.
 4. **Traffic, attribution, funnel, journey, pricing exposure, booking, or performance question** → traffic and performance.
 5. **Member newsletter, email content, scheduling, or campaign results** → Insiders email.
 6. **Named paid channel, campaign, budget, creative, search terms, or audience** → advertising and audiences.

@@ -6,6 +6,9 @@
     "privacyPolicyURL": "https://kismet.travel/privacy",
     "termsOfServiceURL": "https://kismet.travel/terms"
   },
+  "publication": {
+    "release_notes": "Review a new home before going live. Check the display name, guest copy, rooms, photos, nearby places and listing visibility. Guestbook workflows distinguish proposed copy from saved email drafts and help you find an existing campaign by title."
+  },
   "review": {
     "test_cases": {
       "positive": [

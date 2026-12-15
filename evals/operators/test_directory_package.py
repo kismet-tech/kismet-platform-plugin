@@ -39,6 +39,17 @@ class DirectoryPackageTest(unittest.TestCase):
                 codex = json.loads(archive.read(".codex-plugin/plugin.json"))
                 self.assertEqual(portable["extensions"], codex["extensions"])
                 self.assertEqual(portable["version"], codex["version"])
+                def tracked_json(path):
+                    return json.loads(subprocess.check_output(["git", "show", "HEAD:" + path], cwd=ROOT))
+                marketplace = tracked_json(".claude-plugin/marketplace.json")
+                operator = next(x for x in marketplace["plugins"] if x["name"] == "kismet-operators")
+                self.assertEqual(operator["version"], portable["version"])
+                self.assertEqual(operator["source"], "./plugins/kismet-operators")
+                self.assertIn("skills/kismet-publish-a-home/SKILL.md", payload)
+                self.assertNotIn(".app.json", archive.namelist())
+                for manifest in (portable, codex):
+                    self.assertIsNone(manifest.get("apps"))
+                    self.assertIsNone(manifest["extensions"]["com.openai"].get("apps"))
                 cases = portable["extensions"]["com.openai"]["review"]["test_cases"]
                 self.assertEqual(len(cases["positive"]), 5)
                 self.assertEqual(len(cases["negative"]), 3)
