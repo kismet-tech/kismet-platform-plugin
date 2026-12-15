@@ -62,3 +62,5 @@ class DirectoryPackageTest(unittest.TestCase):
                     auth = server["extensions"]["com.openai"]["auth"]
                     self.assertEqual(auth["type"], "oauth")
                     self.assertEqual(auth["client"], {"mode": "dcr"})
+                    self.assertEqual(auth["baseScopes"], ["mcp:tools", "user:mcp"])
+                    self.assertEqual(auth["defaultScopes"], [])
