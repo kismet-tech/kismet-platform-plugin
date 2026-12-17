@@ -25,7 +25,7 @@ Use the first matching rule. When a request contains multiple independent jobs, 
 
 1. **Published report requested** → server-hosted booking-performance/report skill (`#41 Skills & Reports`).
 2. **Demand/revenue outcome with no predetermined tactic** → stimulate demand orchestrator.
-3. **Catalog** → use [Publish a home](../skills/kismet-publish-a-home/SKILL.md) for single-home setup, launch and public verification. Route broader property, group, FAQ and collection changes to catalog management.
+3. **Catalog** → use [Publish a home](../skills/kismet-publish-a-home/SKILL.md) for single-home setup, launch and public verification. Route broader property, Line, FAQ and collection changes to catalog management.
 4. **Traffic, attribution, funnel, journey, pricing exposure, booking, or performance question** → traffic and performance.
 5. **Member newsletter, email content, scheduling, or campaign results** → Insiders email.
 6. **Named paid channel, campaign, budget, creative, search terms, or audience** → advertising and audiences.
@@ -45,7 +45,7 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 **Positive triggers**
 
 - Report or explain traffic, acquisition, channel mix, attribution, funnels, journeys, bookings, revenue, lead time, pricing exposure, quote behavior, or conversion signals.
-- Compare periods, properties, groups, collections, or channels.
+- Compare periods, properties, Lines, collections, or channels.
 - Investigate a de-identified guest journey.
 
 **Negative triggers**
@@ -72,20 +72,20 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 
 **Positive triggers**
 
-- Audit or manage collections, groups, properties, membership, descriptions, hero images, FAQs, serving pages, or publication state.
+- Audit or manage collections, Lines, properties, membership, descriptions, hero images, FAQs, serving pages, or publication state.
 - Build a landing page or curated property set.
 
 **Negative triggers**
 
 - Do not own canonical serving URL configuration; hand off to tracking.
-- Do not create a group merely to satisfy an exploratory recommendation.
+- Do not create a Line merely to satisfy an exploratory recommendation.
 - Do not publish as a side effect of content editing.
-- Do not treat guest-saved groups as manager merchandising without explicit intent.
+- Do not treat guest-saved lists as manager merchandising without explicit intent.
 
 **Required first moves**
 
 - Establish collection and role.
-- Inspect existing groups and property state before proposing creation.
+- Inspect existing Lines and property state before proposing creation.
 - Use ranked property search before membership changes when selection is intent-based.
 
 **Handoffs**
@@ -120,7 +120,7 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 
 **Handoffs**
 
-- Landing page/group repair → catalog.
+- Landing page/Line repair → catalog.
 - Member campaign → Insiders email.
 - Paid activation → advertising.
 - Measurement gap → tracking.
@@ -193,7 +193,7 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 
 **Positive triggers**
 
-- Tracking installation, canonical serving URLs, tracked links, collection/property/group attribution setup, WordPress or white-label diagnostics.
+- Tracking installation, canonical serving URLs, tracked links, collection/property/Line attribution setup, WordPress or white-label diagnostics.
 
 **Negative triggers**
 

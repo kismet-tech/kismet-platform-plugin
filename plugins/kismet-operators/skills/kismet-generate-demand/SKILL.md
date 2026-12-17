@@ -20,7 +20,7 @@ Establish:
 
 - Collection or portfolio
 - Stay window and booking window
-- Geography, group, or property scope
+- Geography, Line, or property scope
 - Target guest or use case
 - Desired outcome and acceptable intervention
 - Budget constraints when paid acquisition is possible
@@ -32,7 +32,7 @@ If the user gives no period, use the next 30 stay nights as an exploratory windo
 ## Diagnose before acting
 
 1. Call `list_my_collections` and retain both the requested collection slug and UUID.
-2. Inspect catalog and destination readiness with groups/properties.
+2. Inspect catalog and destination readiness with Lines/properties.
 3. Call `get_data_dictionary` before custom SQL.
 4. Select the requested collection on its active listing roster and join reservations by listing ID. A reservation’s collection ID records the PMS sync owner and can differ from the selected brand.
 5. Enumerate eligible listings from `mgr_insight_v_vacation_rentals`; left join reservations so zero-booking listings remain visible.
@@ -50,7 +50,7 @@ Use the smallest effective intervention:
 
 1. **Measurement repair** — tracking or attribution is missing or unreliable.
 2. **Fix conversion readiness** — destination is unpublished, incomplete, poorly grouped, missing content/hero/FAQs, or not bookable.
-3. **Merchandise demand** — create or improve a group/landing page and internal discovery.
+3. **Merchandise demand** — create or improve a Line/landing page and internal discovery.
 4. **Activate known demand** — send a relevant campaign to consented Insiders.
 5. **Retarget warm demand** — use an opt-in behavioral audience.
 6. **Acquire new demand** — use Google, ChatGPT, or Meta with a ready destination and bounded budget.
@@ -62,13 +62,13 @@ Apply these gates in order:
 
 1. **Trust gate** — is tracking and attribution reliable enough to diagnose?
 2. **Eligibility gate** — is the inventory active, rate-synced, and live-bookable for the target dates?
-3. **Destination gate** — is the relevant group/page published, complete, and fit for the intended guest?
+3. **Destination gate** — is the relevant Line/page published, complete, and fit for the intended guest?
 4. **Intent gate** — is there evidence of awareness, engagement, warm intent, or conversion?
 5. **Economics gate** — is the proposed audience/channel appropriate, bounded, and measurable?
 
 Stop at the first failed gate and recommend fixing it before downstream activation.
 
-Treat absence carefully: no groups, campaigns, audiences, or recent events describes current state; it does not prove that creating them is the right intervention. A missing ad account is never, by itself, a reason to start paid acquisition.
+Treat absence carefully: no Lines, campaigns, audiences, or recent events describes current state; it does not prove that creating them is the right intervention. A missing ad account is never, by itself, a reason to start paid acquisition.
 
 ## Hand off execution
 

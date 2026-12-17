@@ -17,8 +17,8 @@ Generated from authenticated runtime discovery on 2026-07-12. The deployed serve
 | `describe_schema` | Read | Orient | Catalog | Catalog entity model; not the analytics dictionary. |
 | `get_guide` | Read | Orient | Platform guide | Load detailed mechanics only when needed. |
 | `list_skills` | Read | Orient | Plugin/report routing | Discovers server-hosted skills; currently includes booking performance. |
-| `list_groups` | Read | Manage catalog | Catalog | Full group inventory; large collections need summary/pagination. |
-| `get_group` | Read | Manage catalog | Catalog | Group detail and member-property slugs. |
+| `list_groups` | Read | Manage catalog | Catalog | Full Line inventory; large collections need summary/pagination. |
+| `get_group` | Read | Manage catalog | Catalog | Line detail and member-property slugs. |
 | `list_properties` | Read | Manage catalog | Catalog | Roster read; can expose duplicates/inactive listings needing audit. |
 | `get_property` | Read | Manage catalog | Catalog | Property detail. |
 | `search_properties` | Read | Catalog / demand | Catalog or stimulate demand | Ranked discovery and specific-date live availability/pricing. |
@@ -54,7 +54,7 @@ Generated from authenticated runtime discovery on 2026-07-12. The deployed serve
 | `get_campaign_stats` | Read | Communicate | Insiders email | Prefer clicks/clicked-to-session over opens. |
 | `manage_webhooks` | Mixed | Automate operations | Alerts/automation | Multi-action contract for targets, rules, tests, and deliveries. |
 | `setup_tracking` | Write | Configure distribution | Tracking/attribution | Installation/configuration workflow. |
-| `set_group_serving_url` | Write | Configure distribution | Tracking/attribution | Canonical group URL. |
+| `set_group_serving_url` | Write | Configure distribution | Tracking/attribution | Canonical Line URL. |
 | `set_property_serving_url` | Write | Configure distribution | Tracking/attribution | Canonical property URL. |
 | `notify_kismet` | Write/open-world | Automate operations | Advanced notification route | Confirm intended recipient/effect before use. |
 
@@ -70,7 +70,7 @@ Owns analytics orientation, safe SQL, attribution, journey drill-ins, and report
 
 ### Catalog management
 
-Owns collection/group/property reads and group/content writes. Collection creation remains an explicit advanced subflow.
+Owns collection/Line/property reads and Line/content writes. Collection creation remains an explicit advanced subflow.
 
 ### Stimulate demand
 
@@ -123,11 +123,11 @@ Google and ChatGPT creation are separate while list/update are channel-aware. Ke
 
 ### Medium-confidence consolidation: serving URL setters
 
-Group and property setters likely share validation and confirmation behavior. A future `set_serving_url(entity_type, entity_slug, url)` could reduce surface area, provided previews remain explicit and existing tools remain compatible.
+Line and property setters likely share validation and confirmation behavior. A future `set_serving_url(entity_type, entity_slug, url)` could reduce surface area, provided previews remain explicit and existing tools remain compatible.
 
 ### Do not consolidate
 
-- Group creation, group updates, membership changes, and FAQs are materially different writes with different previews.
+- Line creation, Line updates, membership changes, and FAQs are materially different writes with different previews.
 - Email template creation, campaign creation, sending, and measurement are meaningful lifecycle stages.
 - Reports list/get/publish are coherent primitives whose choice is straightforward inside the reporting skill.
 - `manage_webhooks` is already over-consolidated; simplify it through the skill or split its schema, not by adding more actions.

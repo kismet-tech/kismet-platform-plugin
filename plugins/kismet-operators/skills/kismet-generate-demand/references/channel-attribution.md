@@ -49,7 +49,7 @@ Treat Direct as a residual bucket, not a strategy. It can include genuine brand/
 
 ### Google organic
 
-Diagnose search/referral traffic, landing pages, property/group exposure, engagement, and direct-booking outcomes. Interventions include catalog quality, SEO/AEO, structured data, content, and destination conversion—not Google Ads budget changes.
+Diagnose search/referral traffic, landing pages, property/Line exposure, engagement, and direct-booking outcomes. Interventions include catalog quality, SEO/AEO, structured data, content, and destination conversion—not Google Ads budget changes.
 
 ### Google paid
 

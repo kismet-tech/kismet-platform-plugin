@@ -42,7 +42,7 @@
 | Tracking absent or inconsistent | Repair tracking/serving URLs | Do not interpret missing traffic as zero demand. |
 | Unpublished or incomplete destination | Catalog fix | Do not buy traffic to a weak destination. |
 | Zero/low booking listings with valid live inventory | Merchandise or promote | Validate specific-date availability before naming properties. |
-| Strong views, weak CTA | Improve content/fit/price presentation | Diagnose by property/group before channel spend. |
+| Strong views, weak CTA | Improve content/fit/price presentation | Diagnose by property/Line before channel spend. |
 | Strong warm intent, weak return | Insiders or retargeting audience | Respect consent and PII boundaries. |
 | Ready destination, insufficient qualified traffic | Paid acquisition | Bound channel, budget, dates, and success metric. |
 | Repeated operational signal | Alert automation | Prefer a fixed event over scheduled SQL. |
@@ -66,7 +66,7 @@ Do not recommend scaling solely from an aggregate ROAS. Confirm the conversion d
 
 ## Minimum recommendation evidence
 
-- Collection and property/group scope
+- Collection and property/Line scope
 - Analysis and stay periods
 - Eligible listing count
 - Booking/revenue/traffic indicators used
@@ -78,7 +78,7 @@ Do not recommend scaling solely from an aggregate ROAS. Confirm the conversion d
 
 Classify before recommending:
 
-- **Invisible** — eligible inventory with no meaningful recent property exposure. Improve discovery, groups, tracking, or acquisition.
+- **Invisible** — eligible inventory with no meaningful recent property exposure. Improve discovery, Lines, tracking, or acquisition.
 - **Seen, not engaged** — property views with weak CTA/wishlist behavior. Fix fit, merchandising, content, price presentation, or unavailable dates before buying more traffic.
 - **Engaged, not booked** — meaningful CTA/wishlist activity with weak bookings. Validate live availability/pricing and investigate checkout/journey friction; consider warm reactivation.
 - **Underfilled but converting** — some bookings with substantial live inventory remaining. Scale the working message/channel carefully.
@@ -90,7 +90,7 @@ Avoid hard universal thresholds. Compare properties within the same collection, 
 
 - **Invisible + trustworthy tracking:** improve catalog discovery or acquire qualified traffic.
 - **Invisible + untrustworthy tracking:** repair measurement first.
-- **Invisible + no groups/destinations:** establish a useful published destination before considering paid acquisition.
+- **Invisible + no Lines/destinations:** establish a useful published destination before considering paid acquisition.
 - **Seen, not engaged:** fix destination, positioning, content, price presentation, or audience fit.
 - **Engaged, not booked + live availability:** investigate price/checkout/journey friction; use warm reactivation before broad acquisition.
 - **Engaged, not booked + unavailable:** merchandise available substitutes; do not promote the unavailable listing.

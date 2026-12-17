@@ -1,9 +1,11 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet Platform collections, property groups, properties, FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating group landing pages, updating group content, editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet groups through the authenticated User MCP.
+description: Manage Kismet Platform collections, Lines, properties, FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating Line landing pages, updating Line content, editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet Lines through the authenticated User MCP.
 ---
 
 # Kismet Catalog Management
+
+Use **Catalog → Lines** in directions. A Line is the same catalog selection older prompts call a Group or property group. Use `list_groups` and `get_group` to look it up. Keep Group IDs, `group_slug`, tool names and enum values unchanged. Ad groups are separate.
 
 Use the Kismet User MCP as the source of truth. Read [references/workflow.md](references/workflow.md) before a catalog write.
 Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).
@@ -13,8 +15,8 @@ Follow the shared precedence, handoff, and approval rules in [../../references/r
 1. Call `list_my_collections` to establish the user's accessible scope and role.
 2. Use `describe_schema` when object relationships are unclear; use `get_guide` with `managing-your-catalog` for detailed platform guidance.
 3. Inspect current state with `list_groups`, `get_group`, `list_properties`, and `get_property`.
-4. Use `search_properties` to rank candidates before proposing group membership.
-5. Explain the proposed change, including collection, group, affected properties, publication state, and SEO/content implications.
+4. Use `search_properties` to rank candidates before proposing Line membership.
+5. Explain the proposed change, including collection, Line, affected properties, publication state, and SEO/content implications.
 6. Call the relevant write tool without `confirm` and present its preview.
 7. Call again with `confirm: true` only after the user explicitly approves that preview.
 8. Report the result and return `manageUrl` when available.
