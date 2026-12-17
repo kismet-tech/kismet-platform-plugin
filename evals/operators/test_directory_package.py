@@ -46,6 +46,7 @@ class DirectoryPackageTest(unittest.TestCase):
                 self.assertEqual(operator["version"], portable["version"])
                 self.assertEqual(operator["source"], "./plugins/kismet-operators")
                 self.assertIn("skills/kismet-publish-a-home/SKILL.md", payload)
+                self.assertIn("skills/kismet-app-permissions/SKILL.md", payload)
                 self.assertNotIn(".app.json", archive.namelist())
                 for manifest in (portable, codex):
                     self.assertIsNone(manifest.get("apps"))
