@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet Platform collections, Lines, properties, FAQs, SEO content, and publishing. Use for catalog audits, property discovery, creating or curating Line landing pages, updating Line content, editing a collection's own identity and branding (name, logo, square logo, brand colors, public contact, HQ address), or publishing and unpublishing Kismet Lines through the authenticated User MCP.
+description: Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
 ---
 
 # Kismet Catalog Management
@@ -11,6 +11,8 @@ Use the Kismet User MCP as the source of truth. Read [references/workflow.md](re
 Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).
 
 ## Workflow
+
+For a Line landing page, nearby guide or promotion, follow [the landing page recipe](references/line-landing-page.md) first. Check the installed operations. A candidate search cannot tell you what is already saved. A guide save on an already published Line can change what guests see.
 
 1. Call `list_my_collections` to establish the user's accessible scope and role.
 2. Use `describe_schema` when object relationships are unclear; use `get_guide` with `managing-your-catalog` for detailed platform guidance.

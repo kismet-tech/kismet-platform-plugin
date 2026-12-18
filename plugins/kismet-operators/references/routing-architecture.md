@@ -74,6 +74,7 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 
 - Audit or manage collections, Lines, properties, membership, descriptions, hero images, FAQs, serving pages, or publication state.
 - Build a landing page or curated property set.
+- Curate nearby places, a map or seasonal story tiles on an existing Line. Use the [Line landing page recipe](../skills/kismet-manage-catalog/references/line-landing-page.md). Advertising, publishing and email require separate requests.
 
 **Negative triggers**
 
