@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, missing story links, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
+description: Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, What’s nearby, Featured places, Google Maps place search, things to do, seasonal promotions, story tiles, missing story links, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
 ---
 
 # Kismet Catalog Management
@@ -12,7 +12,7 @@ Follow the shared precedence, handoff, and approval rules in [../../references/r
 
 ## Workflow
 
-For a Line landing page, nearby guide or promotion, follow [the landing page recipe](references/line-landing-page.md) first. Check the installed operations. A candidate search cannot tell you what is already saved. A guide save on an already published Line can change what guests see. Report saved content and visible public links separately. Use `get_group` for story link readback and the returned editor for rich text changes.
+For a Line landing page, **What’s nearby** or a promotion, follow [the landing page recipe](references/line-landing-page.md) first. Use **Featured places** for the operator's selection. Check installed operations. Suggestions from homes or Google need review. Saving a place on a Line never assigns it to homes. A save on a published Line can affect guests immediately. Report saved content and visible public links separately. Use `get_group` for story link readback and the returned editor for rich text changes.
 
 1. Call `list_my_collections` to establish the user's accessible scope and role.
 2. Use `describe_schema` when object relationships are unclear; use `get_guide` with `managing-your-catalog` for detailed platform guidance.

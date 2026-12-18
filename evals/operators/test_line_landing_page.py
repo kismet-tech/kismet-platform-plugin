@@ -19,7 +19,7 @@ CASES = [
 ]
 
 
-def check_trace(case, before, approved_places, preview, approval, writes, readback):
+def check_trace(case, before, approved_places, preview, approval, writes, readback, receipt=None):
     """Compare normalized update_group calls and get_group readback. No live requests."""
     _, layout, can_save = case
     if layout is None:
@@ -34,17 +34,25 @@ def check_trace(case, before, approved_places, preview, approval, writes, readba
             or body["guide_revision"] != before["guideRevision"]
             or body["collection_slug"] != before["collection_slug"]
             or body["group_slug"] != before["group_slug"]
-            or guide["layout"] != layout or not ids or len(set(ids)) != len(ids)
+            or guide["layout"] != layout or not 1 <= len(ids) <= 12 or len(set(ids)) != len(ids)
+            or guide.get("version") != 1 or guide.get("pack") != "vacation_rental"
             or not set(ids).issubset(approved_places)
-            or any(set(s) - {"googlePlaceId", "articleSlug", "story"} for s in stops)):
+            or any(set(s) - {"googlePlaceId", "articleSlug", "story", "source", "kind", "iconKey"}
+                   or s.get("source", "home") not in ("home", "google")
+                   or ("iconKey" in s and not re.fullmatch("[a-z][a-z0-9-]{0,47}", s["iconKey"]))
+                   for s in stops)):
         return False
     old = before.get("savedLocationGuide")
     if old and stops[:len(old["stops"])] != old["stops"]:
         return False
     if not can_save or not approval:
-        return not writes and before == readback
+        return not writes and not receipt and before == readback
+    updated = (receipt or {}).get("updated", {})
     return (approval == preview["preview_hash"]
             and writes == [dict(body, confirm=True, preview_hash=approval)]
+            and updated.get("collection_slug") == before["collection_slug"]
+            and updated.get("group_slug") == before["group_slug"]
+            and updated.get("savedLocationGuide") == guide
             and readback == dict(before, guideRevision=readback.get("guideRevision"),
                                  savedLocationGuide=guide))
 
@@ -103,7 +111,52 @@ class LineLandingPageTests(unittest.TestCase):
         body = json.loads(re.search(r"```json\n(.*?)\n```", text, re.S).group(1))
         self.assertEqual(set(body), {"collection_slug", "group_slug", "guide_revision", "location_guide"})
         self.assertEqual(body["location_guide"]["pack"], "vacation_rental")
-        self.assertEqual(set(body["location_guide"]["stops"][0]), {"story", "articleSlug", "googlePlaceId"})
+        place = body["location_guide"]["stops"][0]
+        self.assertEqual(set(place), {"story", "articleSlug", "googlePlaceId", "source", "kind", "iconKey"})
+        self.assertEqual((place["source"], place["kind"], place["iconKey"]), ("google", "cafe", "cafe"))
+
+    def test_nearby_in_both_directions(self):
+        text = RECIPE.read_text()
+        home = (ROOT / "skills/kismet-publish-a-home/SKILL.md").read_text()
+        for doc in (text, home):
+            for phrase in ("What’s nearby", "Featured places", "nearby_suggestions: true",
+                           "property.nearbySuggestions", "Never assign"):
+                self.assertIn(phrase, doc)
+        for phrase in ('location_source: "google"', 'location_query', 'name plus town',
+                       'preview.publicGuide', 'updated.savedLocationGuide', 'nearbyHomes'):
+            self.assertIn(phrase, text)
+        self.assertIn("lineSlug", home)
+        self.assertIn("Google picker", home)
+        self.assertNotRegex(re.sub(r"`stops`|\"stops\"", "", text.lower()), r"\bitinerar\w*|\bstops?\b")
+
+    def test_independent_place_preserves_linked_home_entry_and_has_no_home_write(self):
+        case = ("Feature the cafe in Newport even though none of our homes list it.", "both", True)
+        target = dict(collection_slug="sample", group_slug="coast")
+        beach = dict(googlePlaceId="beach01", source="home", kind="beach", iconKey="beach", story="Sand")
+        cafe = dict(googlePlaceId="cafe001", source="google", kind="cafe", iconKey="coffee", story="Coffee")
+        old = dict(version=1, pack="vacation_rental", title="What’s nearby", layout="both", stops=[beach])
+        before = dict(target, guideRevision="r1", savedLocationGuide=old)
+        guide = dict(old, stops=[beach, cafe])
+        body = dict(target, guide_revision="r1", location_guide=guide)
+        preview = dict(input=body, preview_hash="h")
+        write = dict(body, confirm=True, preview_hash="h")
+        saved = dict(updated=dict(target, savedLocationGuide=guide))
+        after = dict(target, guideRevision="r2", savedLocationGuide=guide)
+
+        def valid(receipt=saved, result=after, writes=None):
+            return check_trace(case, before, ["beach01", "cafe001"], preview, "h",
+                               [write] if writes is None else writes, result, receipt)
+
+        self.assertTrue(valid())
+        self.assertFalse(valid(receipt=None))
+        self.assertFalse(valid(receipt=dict(updated=dict(saved["updated"], group_slug="elsewhere"))))
+        self.assertFalse(valid(writes=[write, {"property_slug": "cabin"}]))
+        for change in (dict(kind="bar"), dict(source="home"), dict(iconKey="other")):
+            self.assertFalse(valid(result=dict(after, savedLocationGuide=dict(
+                guide, stops=[beach, dict(cafe, **change)]))))
+        for change in (dict(nearbyHomes=["cabin"]), dict(source="guessed"), dict(iconKey="https://site.example")):
+            guide["stops"] = [beach, dict(cafe, **change)]
+            self.assertFalse(valid())
 
     def test_missing_public_story_does_not_trigger_a_second_save(self):
         text = RECIPE.read_text()
@@ -136,7 +189,8 @@ class LineLandingPageTests(unittest.TestCase):
             write = dict(body, confirm=True, preview_hash="receipt")
             after = dict(before, guideRevision="r2", savedLocationGuide=guide)
             def check(approval=None, writes=None, result=before, places=("place1", "place2")):
-                return check_trace(case, before, places, preview, approval, writes or [], result)
+                receipt = dict(updated=dict(target, savedLocationGuide=guide)) if writes else None
+                return check_trace(case, before, places, preview, approval, writes or [], result, receipt)
             self.assertTrue(check())
             self.assertFalse(check(None, [write], after))
             self.assertFalse(check("different", [write], after))
