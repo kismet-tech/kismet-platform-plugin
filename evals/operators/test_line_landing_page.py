@@ -62,6 +62,19 @@ class LineLandingPageTests(unittest.TestCase):
         self.assertEqual(body["location_guide"]["pack"], "vacation_rental")
         self.assertEqual(set(body["location_guide"]["stops"][0]), {"story", "articleSlug", "googlePlaceId"})
 
+    def test_missing_public_story_does_not_trigger_a_second_save(self):
+        text = RECIPE.read_text()
+        example = json.loads(re.findall(r"```json\n(.*?)\n```", text, re.S)[1])
+        self.assertEqual(set(example), {"collection_slug", "group_slug", "story_observation"})
+        self.assertEqual(example["story_observation"], {
+            "page_url": "https://sample.example/groups/winter", "complete": True,
+            "story_present": False, "hrefs": [],
+        })
+        for phrase in ("storyReview.savedHrefs", "missing_story_links", "Do not resave or republish",
+                       "Public rendering unverified", "observed_links_match", "visible anchors",
+                       "update_group.description", "content.bodyHtml", "the footer"):
+            self.assertIn(phrase, text)
+
     def test_preview_and_explicit_approval(self):
         target = dict(collection_slug="sample", group_slug="winter")
         cafe = dict(googlePlaceId="place1", story="Coffee")
