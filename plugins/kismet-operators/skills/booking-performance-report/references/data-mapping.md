@@ -28,12 +28,12 @@ Operator SQL: DIRECT bookings (shared basis) joined to citation-bot events (`is_
 Replaced by: `get_group_performance` (which should do all of this server-side — the operator path needs 1 + N calls and is the strongest argument for building the tool).
 Operator path:
 1. `list_groups(collection)` → slugs, labels, memberCount, published.
-2. `get_group` per group → member property slugs (groups overlap; a property counts toward every group it belongs to — never sum group rows).
-3. One SQL for per-property bookings/payout/kid_linked (shared basis) + one for per-property human `property_view` counts; aggregate per group over member slugs.
+2. `get_group` per Line → member property slugs (Lines overlap; a property counts toward every Line it belongs to — never sum Line rows).
+3. One SQL for per-property bookings/payout/kid_linked (shared basis) + one for per-property human `property_view` counts; aggregate per Line over member slugs.
 - `sessions` in report-data.js = **member-property views** (demand proxy; the seeded template and medians use this definition — keep it for comparability).
-- **Group-page traffic is a separate, secondary signal** and is path-convention dependent: Juniper serves theme pages at `/collections/{slug}` and town pages at `/{region}-vacation-rentals/{town}` — NOT `/groups/`. Resolve the convention by listing top path segments first (`split_part` on `page_url`); an all-zero group-page read almost always means the wrong path filter. The same probe tells you the site's **individual-listing** path (Juniper: `/rentals/{slug}`, not the template's `/homes/` example) — use the real convention in the anatomy-card URL chips. Use group-page sessions in `note`s where they change the story (e.g. a development page out-drawing its member listings).
-- `type`: region (place name) vs theme (amenity/occasion). `quadrant`: cut demand (`sessions/members`) and conversion (`bookings/sessions×1000`) at the collection's own medians across included groups → expand/fix/fuel/hold; the ~whole-portfolio group = `baseline`. Include groups with ≥4–5 bookings plus any high-traffic outlier worth surfacing (label small samples). `groupMedians` = the two medians you cut at, rounded (~5s).
-- Long tail: groups below the booking floor → one hygiene note (count, towns, zero-member groups, ungrouped properties, single-home outliers).
+- **Line-page traffic is a separate, secondary signal** and is path-convention dependent: Juniper serves theme pages at `/collections/{slug}` and town pages at `/{region}-vacation-rentals/{town}` — NOT `/groups/`. Resolve the convention by listing top path segments first (`split_part` on `page_url`); an all-zero Line-page read almost always means the wrong path filter. The same probe tells you the site's **individual-listing** path (Juniper: `/rentals/{slug}`, not the template's `/homes/` example) — use the real convention in the anatomy-card URL chips. Use Line-page sessions in `note`s where they change the story (e.g. a development page out-drawing its member listings).
+- `type`: region (place name) vs theme (amenity/occasion). `quadrant`: cut demand (`sessions/members`) and conversion (`bookings/sessions×1000`) at the collection's own medians across included Lines → expand/fix/fuel/hold; the ~whole-portfolio Line = `baseline`. Include Lines with ≥4–5 bookings plus any high-traffic outlier worth surfacing (label small samples). `groupMedians` = the two medians you cut at, rounded (~5s).
+- Long tail: Lines below the booking floor → one hygiene note (count, towns, zero-member Lines, ungrouped properties, single-home outliers).
 
 ## trends[] — the four labeled boxes (labels are lookup keys; keep them verbatim)
 - **"AI assistants"** — linked AI share of directLinked + payout multiple vs referral; caveat line = properties cited (`bot_category='citation'`, distinct slugs of active roster) + inferred overlap from above.
@@ -43,7 +43,7 @@ Operator path:
 
 ## spotlights[] — 2-4 property cards (name / eyebrow / stats / fact / imageUrl)
 Replaced by: nothing — this is pure analyst judgment over the per-property pulls.
-Pick the archetypes the group table hides: top direct earner · premium $/booking outlier · most-viewed home with zero direct bookings · dark horse converting on thin traffic. `stats` = raw mono numbers ("$81,742 direct · 5 bookings · $16.3k/bk"); `fact` = one candid sentence tying the number to an action; `imageUrl` from `get_property`. Same honesty rules: direct-funnel numbers labeled as such, small samples named.
+Pick the archetypes the Line table hides: top direct earner · premium $/booking outlier · most-viewed home with zero direct bookings · dark horse converting on thin traffic. `stats` = raw mono numbers ("$81,742 direct · 5 bookings · $16.3k/bk"); `fact` = one candid sentence tying the number to an action; `imageUrl` from `get_property`. Same honesty rules: direct-funnel numbers labeled as such, small samples named.
 
 ## headlineStats[] — derived from the above
 Total payout + bookings · direct share of payout · the emerging-channel stat (AI share of linked direct) · the biggest caveat stat (linked coverage % — "Fix first" tag when low).
@@ -57,7 +57,7 @@ Replaced by: `get_ads_readiness`. Operator: `list_ad_campaigns(collection)` — 
 ## Sanity checklist before render
 - channels payout sum = headline total; shares sum to ~100.
 - directSources bookings sum = directLinked; linked + unlinked = directTotal.
-- Every groups[] row: bookings ≤ member-slug bookings sum (spot-check one), sessions > 0 for plotted groups.
+- Every groups[] row: bookings ≤ member-slug bookings sum (spot-check one), sessions > 0 for plotted Lines.
 - Medians recomputed this run (not carried over).
 - Trend labels exactly: "AI assistants" · "Organic Google" · "Quote pressure" · "Checkout-intent capture".
 - No blended linked/inferred number anywhere.

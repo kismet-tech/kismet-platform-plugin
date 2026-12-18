@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-icnd-pages
-description: Create or update native collection landing pages on a client's ICND/AXIS website from Kismet groups or property slugs. Use when the page must retain the client's native search, filters, property cards, map, property links, and checkout.
+description: Create or update native collection landing pages on a client's ICND/AXIS website from Kismet Lines or property slugs. Use when the page must retain the client's native search, filters, property cards, map, property links, and checkout.
 ---
 
 # Manage ICND collection pages
@@ -19,7 +19,7 @@ Support both operation paths:
 ## Required inputs
 
 Obtain the client ICND origin, Kismet collection slug, requested page path, and either a Kismet
-group slug or an explicit list of Kismet property slugs. The user must log in to that ICND origin
+Line slug or an explicit list of Kismet property slugs. The user must log in to that ICND origin
 in the browser. Never ask for, copy, or store the password.
 
 ## Discover each client's contract
@@ -52,7 +52,7 @@ instead of guessing.
 ## Resolve Kismet membership to ICND properties
 
 1. Call `list_my_collections` and confirm the requested collection is in scope.
-2. In group mode, call `get_group` and use the exact `members[].slug` list. In explicit mode,
+2. In Line mode, call `get_group` and use the exact `members[].slug` list. In explicit mode,
    call `get_property` for every requested slug.
 3. Fetch `https://kismet.travel/api/infrastructure/public/vrm/<collection-slug>` and join each
    requested Kismet slug to its client `servingUrl`.
@@ -70,14 +70,14 @@ Map the Kismet source into the current client's proven controls:
 
 | Kismet source | ICND destination |
 |---|---|
-| Group label | Page name and H1 |
-| Group region and description | Native editorial blocks |
-| Group hero image | Client image workflow or header-image field |
-| Group members | Exact native property selection |
+| Line label | Page name and H1 |
+| Line region and description | Native editorial blocks |
+| Line hero image | Client image workflow or header-image field |
+| Line members | Exact native property selection |
 | Requested page path | Client-format URL slug |
 | Approved SEO copy | Title, description, canonical, and indexing controls |
 
-Use specific-property selection for arbitrary Kismet groups. Use a native amenity or destination
+Use specific-property selection for arbitrary Kismet Lines. Use a native amenity or destination
 filter only when a read-only simulation proves that its exact property set equals the requested
 Kismet membership.
 

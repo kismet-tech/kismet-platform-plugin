@@ -81,7 +81,7 @@
 
 <p class="kick">Performance report</p>
 <h1 style="font-family:var(--sans);font-weight:600;font-size:2.4rem;line-height:1.08;letter-spacing:-.02em;color:var(--tx);margin:.15rem 0 .55rem;text-wrap:balance">Where your bookings come from</h1>
-<p style="max-width:62ch;color:var(--tx-soft);font-size:1.03rem;line-height:1.6;margin:0">A read on channels, groups, and where paid growth is de-risked — with the tracking caveats called out honestly, so you know which numbers are floors and which are firm. {{ period }}.</p>
+<p style="max-width:62ch;color:var(--tx-soft);font-size:1.03rem;line-height:1.6;margin:0">A read on channels, Lines, and where paid growth is de-risked — with the tracking caveats called out honestly, so you know which numbers are floors and which are firm. {{ period }}.</p>
 
 <!-- ============ HEADLINE STATS ============ -->
 <section data-screen-label="Headline stats" style="margin-top:2rem">
@@ -173,9 +173,9 @@
 
 <!-- ============ GROUP BREAKDOWN ============ -->
 <section data-screen-label="Group breakdown" style="margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)">
-  <p class="kick">Groups</p>
-  <h2 style="font-family:var(--mono);font-weight:500;font-size:1.42rem;letter-spacing:-.01em;color:var(--tx);margin:0 0 .35rem">Group breakdown</h2>
-  <p style="max-width:66ch;color:var(--tx-soft);font-size:.95rem;line-height:1.6;margin:.2rem 0 1.4rem">[N] groups with live pages; below covers groups with ≥5 members and ≥3 direct bookings — the table reads the direct funnel (OTA stays in the channel mix). <b style="color:var(--tx)">Demand</b> = sessions per member home; <b style="color:var(--tx)">conversion</b> = direct bookings per 1,000 member sessions; high/low cut = this collection's own medians ([X] sessions/home, [Y] bookings/1k — keep in sync with groupMedians). [One sentence naming this run's biggest data caveat.]</p>
+  <p class="kick">Lines</p>
+  <h2 style="font-family:var(--mono);font-weight:500;font-size:1.42rem;letter-spacing:-.01em;color:var(--tx);margin:0 0 .35rem">Line breakdown</h2>
+  <p style="max-width:66ch;color:var(--tx-soft);font-size:.95rem;line-height:1.6;margin:.2rem 0 1.4rem">[N] Lines with live pages; below covers Lines with ≥5 members and ≥3 direct bookings — the table reads the direct funnel (OTA stays in the channel mix). <b style="color:var(--tx)">Demand</b> = sessions per member home; <b style="color:var(--tx)">conversion</b> = direct bookings per 1,000 member sessions; high/low cut = this collection's own medians ([X] sessions/home, [Y] bookings/1k — keep in sync with groupMedians). [One sentence naming this run's biggest data caveat.]</p>
 
   <!-- Group table first (it breaks cleanly across pages; thead repeats, rows stay
        atomic). The atomic quadrant plot follows mid-flow so it lands wherever it
@@ -183,7 +183,7 @@
   <table style="width:100%;border-collapse:collapse;font-size:.72rem;margin-bottom:1.6rem">
     <thead>
       <tr>
-        <th style="text-align:left;font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx-faint);padding:.4rem .45rem;border-bottom:1.5px solid var(--line-strong)">Group</th>
+        <th style="text-align:left;font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx-faint);padding:.4rem .45rem;border-bottom:1.5px solid var(--line-strong)">Line</th>
         <th style="text-align:right;font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx-faint);padding:.4rem .35rem;border-bottom:1.5px solid var(--line-strong)">Homes</th>
         <th style="text-align:right;font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx-faint);padding:.4rem .35rem;border-bottom:1.5px solid var(--line-strong)">Sessions</th>
         <th style="text-align:right;font-family:var(--mono);font-size:.6rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--tx-faint);padding:.4rem .35rem;border-bottom:1.5px solid var(--line-strong)">Bk</th>
@@ -253,7 +253,7 @@
       <span style="display:inline-flex;align-items:center;gap:.35rem"><span style="width:10px;height:10px;border-radius:50%;background:#D97706"></span>Fix</span>
       <span style="display:inline-flex;align-items:center;gap:.35rem"><span style="width:10px;height:10px;border-radius:50%;background:#8892A3"></span>Hold / Baseline</span>
     </div>
-    <p style="font-size:.8rem;line-height:1.55;color:var(--tx-faint);margin:.8rem 0 0">Regions capture existing search intent; themes create differentiated demand — they're quadranted on the same axes but shouldn't be ranked against each other. Dot color follows position; where an analyst call moves a borderline group, the table's quadrant chip carries it.</p>
+    <p style="font-size:.8rem;line-height:1.55;color:var(--tx-faint);margin:.8rem 0 0">Regions capture existing search intent; themes create differentiated demand — they're quadranted on the same axes but shouldn't be ranked against each other. Dot color follows position; where an analyst call moves a borderline Line, the table's quadrant chip carries it.</p>
   </div>
 
   <!-- Priority reads -->
@@ -275,20 +275,20 @@
     <p style="margin:0 0 .55rem;font-size:.86rem;line-height:1.55;color:var(--tx-soft)">{{ longTail.note }} <span style="color:var(--tx-faint)">({{ longTail.towns }})</span></p>
     <p style="margin:0 0 .55rem;font-size:.86rem;line-height:1.55;color:var(--tx-soft)">{{ longTail.ungrouped }}</p>
     <sc-if value="{{ showOutlier }}" hint-placeholder-val="true">
-    <p style="margin:0;font-size:.86rem;line-height:1.55;color:var(--tx-soft)"><b style="color:var(--tx)">Outlier worth knowing:</b> the single-home <b style="color:var(--tx)">{{ outlier.name }}</b> page did {{ outlier.bookings }} bookings / {{ outlierPayout }} this month — one home out-earning entire town groups.</p>
+    <p style="margin:0;font-size:.86rem;line-height:1.55;color:var(--tx-soft)"><b style="color:var(--tx)">Outlier worth knowing:</b> the single-home <b style="color:var(--tx)">{{ outlier.name }}</b> page did {{ outlier.bookings }} bookings / {{ outlierPayout }} this month — one home out-earning entire town Lines.</p>
     </sc-if>
   </div>
 </section>
 
 <!-- ============ PROPERTY SPOTLIGHTS ============ -->
 <!-- Data-driven from report-data.js `spotlights[]` — 2-4 individual homes whose
-     stories the group numbers hide (top earner, premium outlier, traffic-no-conversion).
+     stories the Line numbers hide (top earner, premium outlier, traffic-no-conversion).
      Suppress with flags.spotlights:false or an empty array. -->
 <sc-if value="{{ showSpotlights }}" hint-placeholder-val="true">
 <section data-screen-label="Property spotlights" style="margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line)">
   <p class="kick">Property spotlights</p>
   <h2 style="font-family:var(--mono);font-weight:500;font-size:1.42rem;letter-spacing:-.01em;color:var(--tx);margin:0 0 .35rem">Homes behind the numbers</h2>
-  <p style="max-width:64ch;color:var(--tx-soft);font-size:.95rem;line-height:1.6;margin:.2rem 0 1.4rem">Group medians hide individual stories. These are the homes worth acting on this month — what they earned, what they refused, and what that says about where to point effort next.</p>
+  <p style="max-width:64ch;color:var(--tx-soft);font-size:.95rem;line-height:1.6;margin:.2rem 0 1.4rem">Line medians hide individual stories. These are the homes worth acting on this month — what they earned, what they refused, and what that says about where to point effort next.</p>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
     <sc-for list="{{ spotlights }}" as="s" hint-placeholder-count="2">
@@ -318,7 +318,7 @@
       <h3 style="font-family:var(--mono);font-weight:500;font-size:1.1rem;margin:.1rem 0 .6rem;color:var(--tx);letter-spacing:-.01em">[Opportunity 1 — the highest-impact, most de-risked growth move]</h3>
       <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Evidence</span>[The phase 1–3 numbers that make this the top move — quantified: payout shares vs inventory shares, per-booking payout, what's connected and what isn't.]</p>
       <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Mechanism</span>[Why this should produce bookings — the causal story connecting evidence to action. Campaigns always land on a matched page, never the homepage.]</p>
-      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[What the operator does next — channel, campaign targets, destination group pages, geo assumption + how to confirm it, and the sequencing gate.]</p>
+      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[What the operator does next — channel, campaign targets, destination Line pages, geo assumption + how to confirm it, and the sequencing gate.]</p>
     </div>
   </div>
 
@@ -327,9 +327,9 @@
     <div style="flex:none;width:2.4rem;height:2.4rem;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:1.05rem">2</div>
     <div>
       <h3 style="font-family:var(--mono);font-weight:500;font-size:1.1rem;margin:.1rem 0 .6rem;color:var(--tx);letter-spacing:-.01em">[Opportunity 2 — the fix-quadrant page where demand is being refused]</h3>
-      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Evidence</span>[Demand vs conversion numbers for the fix-quadrant group; label small samples.]</p>
+      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Evidence</span>[Demand vs conversion numbers for the fix-quadrant Line; label small samples.]</p>
       <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Mechanism</span>[Why conversion is the bottleneck here — price position, photos/copy, minimum stays, or a measurement gap. High demand + low conversion is the one quadrant where new spend is wasted until fixed.]</p>
-      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[The audit: compare against the collection's best converters on rates, photos, min-stays; when to re-check; which groups get the same treatment next.]</p>
+      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[The audit: compare against the collection's best converters on rates, photos, min-stays; when to re-check; which Lines get the same treatment next.]</p>
     </div>
   </div>
 
@@ -348,10 +348,10 @@
   <div style="display:flex;gap:1rem;margin-bottom:1.7rem;break-inside:avoid">
     <div style="flex:none;width:2.4rem;height:2.4rem;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:1.05rem">4</div>
     <div>
-      <h3 style="font-family:var(--mono);font-weight:500;font-size:1.1rem;margin:.1rem 0 .6rem;color:var(--tx);letter-spacing:-.01em">[Opportunity 4 — the fuel-quadrant group with the best quiet economics]</h3>
+      <h3 style="font-family:var(--mono);font-weight:500;font-size:1.1rem;margin:.1rem 0 .6rem;color:var(--tx);letter-spacing:-.01em">[Opportunity 4 — the fuel-quadrant Line with the best quiet economics]</h3>
       <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Evidence</span>[The fuel-quadrant numbers: conversion rank, payout per booking, total payout, and how little traffic it took.]</p>
       <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0 0 .5rem"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Mechanism</span>[Why demand is the only missing input, and how precisely the audience can be targeted once ads are live.]</p>
-      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[How to thicken the group (thin pages read as dead ends), when to fold it into the ad wave, and the re-verification window for the small sample.]</p>
+      <p style="font-size:.9rem;line-height:1.6;color:var(--tx-soft);margin:0"><span style="font-family:var(--mono);font-size:.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-right:.45rem">Action</span>[How to thicken the Line (thin pages read as dead ends), when to fold it into the ad wave, and the re-verification window for the small sample.]</p>
     </div>
   </div>
 

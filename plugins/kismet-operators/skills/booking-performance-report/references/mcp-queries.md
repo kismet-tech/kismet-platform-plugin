@@ -68,17 +68,17 @@ SELECT count(*) FILTER (WHERE status='ACTIVE' AND active_rates_vendor IS NOT NUL
 FROM mgr_insight_v_vacation_rentals WHERE collection_id = $1::uuid;
 ```
 
-## Phase 2 — groups (demand × conversion)  → `groups`, `groupMedians`, `longTail`
+## Phase 2 — Lines (demand × conversion)  → `groups`, `groupMedians`, `longTail`
 
 > Replaced by one `get_group_performance` call in the User MCP. Today it is list + N + 2 SQL:
 
 ```
-list_groups({ collection_slug: slug })     → group slugs, labels, memberCount
-get_group({ collection_slug: slug, group_slug: g })   → members[].slug   (per group; groups OVERLAP — never sum group rows)
+list_groups({ collection_slug: slug })     → Line slugs, labels, memberCount
+get_group({ collection_slug: slug, group_slug: g })   → members[].slug   (per Line; Lines OVERLAP — never sum Line rows)
 ```
-Save the verbatim `list_groups` output as `pulls/groups_list.json`. Collect the member lists into one or more `pulls/group_members*.json` files shaped `{"<group_slug>": ["<vr_slug>", ...], ...}` (splitting across files is fine — big `get_group` responses may arrive chunked). ⚠️ This is the error-prone pull: most `get_group` responses arrive as inline text you transcribe by hand, and a dropped slug silently shrinks a group's stats. The assembler cross-checks your list lengths against `list_groups.memberCount` and warns on any mismatch — treat every warning as a transcription bug until proven otherwise.
+Save the verbatim `list_groups` output as `pulls/groups_list.json`. Collect the member lists into one or more `pulls/group_members*.json` files shaped `{"<group_slug>": ["<vr_slug>", ...], ...}` (splitting across files is fine — big `get_group` responses may arrive chunked). ⚠️ This is the error-prone pull: most `get_group` responses arrive as inline text you transcribe by hand, and a dropped slug silently shrinks a Line's stats. The assembler cross-checks your list lengths against `list_groups.memberCount` and warns on any mismatch — treat every warning as a transcription bug until proven otherwise.
 
-**Per-property DIRECT funnel** (bookings/payout — group pages drive the direct site, so the group table reads DIRECT only; OTA lives in the channel mix) — save as `pulls/per_property_direct.json`. `params:[collectionId]`:
+**Per-property DIRECT funnel** (bookings/payout — Line pages drive the direct site, so the Line table reads DIRECT only; OTA lives in the channel mix) — save as `pulls/per_property_direct.json`. `params:[collectionId]`:
 ```sql
 SELECT vacation_rental_slug, count(*)::int AS direct_bookings,
        sum(host_payout_cents)::bigint AS direct_payout_cents
@@ -95,7 +95,7 @@ WHERE collection_slug=$1 AND timestamp >= now() - interval '30 days'
   AND is_bot=false AND action_type='property_view' AND vacation_rental_slug IS NOT NULL
 GROUP BY vacation_rental_slug;
 ```
-`scripts/assemble_report_data.py` does the aggregation (per-group over member slugs, inclusion rule `members ≥ 5 AND direct_bookings ≥ 3`, `demand = views/members`, `conv = bookings/views*1000`, median cuts → suggested quadrant, ~whole-portfolio group → `baseline`) — don't hand-compute.
+`scripts/assemble_report_data.py` does the aggregation (per-Line over member slugs, inclusion rule `members ≥ 5 AND direct_bookings ≥ 3`, `demand = views/members`, `conv = bookings/views*1000`, median cuts → suggested quadrant, ~whole-portfolio Line → `baseline`) — don't hand-compute.
 
 **Spotlight images** (after you've picked the 2–4 spotlight properties from the working table): one call per property —
 ```
@@ -164,7 +164,7 @@ Also scan `gclid/gbraid/wbraid` on reservations and session referrers: a click i
 With `pulls/` complete, run `python3 scripts/assemble_report_data.py <workspace> <instance-dir>` — dry run first (working table + rollups), then again after writing `judgment.json` + `final_overrides.json` (writes the instance `report-data.js`). SKILL.md steps 2–3 describe both files.
 
 ### Gotchas proven this run
-- Group-page URLs are per-partner (Juniper: `/collections/{slug}`, `/{region}-vacation-rentals/{town}` — never `/groups/`). If a path-filtered group-page query returns 0, your path pattern is wrong, not the data. Probe top path segments first: `split_part(regexp_replace(split_part(page_url,'?',1),'^https?://[^/]+',''),'/',2)`. If you pull per-path group-page sessions, save them as `pulls/group_page_paths.json` (`[{path, human_sessions}]`) and the assembler prints them for your notes.
+- Line-page URLs are per-partner (Juniper: `/collections/{slug}`, `/{region}-vacation-rentals/{town}` — never `/groups/`). If a path-filtered Line-page query returns 0, your path pattern is wrong, not the data. Probe top path segments first: `split_part(regexp_replace(split_part(page_url,'?',1),'^https?://[^/]+',''),'/',2)`. If you pull per-path Line-page sessions, save them as `pulls/group_page_paths.json` (`[{path, human_sessions}]`) and the assembler prints them for your notes.
 - `date_trunc` needs a real date: cast `stay_check_in::date` (it's stored as text).
 - `mgr_insight_v_quote_tokens` is the AI-surface exposure log, NOT booking-engine quotes and NOT bookings — don't use it for conversion or date pressure.
 - Large `get_group` responses can exceed the tool's inline cap and get redirected to a file; read the file and extract `group.members[].slug`.

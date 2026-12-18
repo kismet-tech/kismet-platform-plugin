@@ -6,7 +6,7 @@ Use one brief to hand an approved strategy into the owning execution skill. A br
 
 - **Owner skill**: catalog, Insiders email, advertising, tracking, alerts, or reporting.
 - **Business outcome**: the booking/demand result sought.
-- **Scope**: collection, market/group/properties, guest/use case.
+- **Scope**: collection, market/Line/properties, guest/use case.
 - **Stay window** and **measurement window**.
 - **Observed evidence**: raw component metrics and live-validation state.
 - **Constraint**: failed gate or opportunity bucket.
@@ -17,9 +17,9 @@ Use one brief to hand an approved strategy into the owning execution skill. A br
 
 ## Catalog brief
 
-Use for a new/improved group, membership, hero, description, FAQ, or publication action.
+Use for a new/improved Line, membership, hero, description, FAQ, or publication action.
 
-Approval fields: collection, group, property slugs, content changes, full FAQ replacement state, hero URL, and publish/unpublish state.
+Approval fields: collection, Line, property slugs, content changes, full FAQ replacement state, hero URL, and publish/unpublish state.
 
 Do not request publication in the same approval as exploratory content drafting unless the server preview makes both effects explicit.
 

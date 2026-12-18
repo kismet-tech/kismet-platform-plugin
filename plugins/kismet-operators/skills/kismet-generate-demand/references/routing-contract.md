@@ -6,7 +6,7 @@ Use Generate Demand only for outcome-first growth requests that may span multipl
 
 - Durable designed report → reporting skill.
 - Outcome-first booking/demand goal → Generate Demand.
-- Catalog/group/property/content action → catalog skill.
+- Catalog/Line/property/content action → catalog skill.
 - Traffic, source, attribution, funnel, or performance question without requested activation → traffic/performance skill.
 - Member email action → Insiders email skill.
 - Named paid campaign, spend, creative, bid, or audience → advertising skill.

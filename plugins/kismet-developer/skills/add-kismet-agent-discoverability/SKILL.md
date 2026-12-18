@@ -15,12 +15,12 @@ Every address below is decided by Kismet, never by the site. Which brief a host 
    const entry = await resolveAgentEntry({ host, collectionSlug, collectionName });
    ```
    `host` is the site's own host. `collectionSlug` is the collection the site is built for (the live key's collection). With sample data or no collection, the answer is `null`: print nothing for every surface below rather than a guess. Wrap it in your framework's per-request cache (React `cache`, or equivalent).
-2. **The marks beside share and save**, on the property page and in the results and group toolbars:
+2. **The marks beside share and save**, on the property page and in the results and Line toolbars:
    ```tsx
    import { AgentMarks } from '@kismet-tech/sdk/react';
    <AgentMarks kind="property" collectionSlug={entry.slug} collectionName={entry.name} briefs={entry.briefs} homeName={home.name} />
    ```
-   `kind` is `property`, `collection` or `group`. `briefs={entry.briefs}` is what puts the brand briefs in the server HTML from the first byte; without it an agent that only fetches the page sees the For AI agents link instead. For a template that is not React, `agentMarksHtml` from `/server` or the served fragment; the agent-marks guide lists the four ways.
+   `kind` is `property`, `collection` or `group` (a catalog Line). `briefs={entry.briefs}` is what puts the brand briefs in the server HTML from the first byte; without it an agent that only fetches the page sees the For AI agents link instead. For a template that is not React, `agentMarksHtml` from `/server` or the served fragment; the agent-marks guide lists the four ways.
 3. **The footer entry row** under the place the footer names Kismet: `<AgentEntryRow entry={entry} />` from `/react`, or `renderAgentEntryRowHtml(entry)` from `/server` for a string. Stacked, in the footer's muted colour.
 4. **llms.txt and robots.txt from the entry.** Tell the site which collection it is and hand the entry to the page adapter:
    ```ts
