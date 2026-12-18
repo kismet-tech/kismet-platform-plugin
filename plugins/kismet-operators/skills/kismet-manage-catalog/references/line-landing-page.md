@@ -21,7 +21,7 @@ Ask which public stops to feature. Keep unapproved candidates out of the page. U
 | New guide for a `DESTINATION` with curated places | Suggest `both` for tiles and a map. |
 | Seasonal things to do on a promotion or `THEME` | Suggest `tiles` without a map. |
 | Explicit `map` | Include an accessible ordered text list. |
-| Unknown classification | Ask. Never classify from a title or slug. |
+| Eligible unclassified Line when a new guide is requested | Suggest `tiles`. Never classify from a title or slug or automatically select stops. |
 | No guide or no approved public stops | Omit the guide, map, empty section and place schema. Preserve an existing guide. |
 
 ## Preview, then stop

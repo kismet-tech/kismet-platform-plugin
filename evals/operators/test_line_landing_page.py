@@ -12,6 +12,7 @@ RECIPE = SKILL / "references/line-landing-page.md"
 CASES = [
     ("Show me a coffee and trail guide for the destination page. Don't change anything.", "both", False),
     ("Plan winter things to do, just stories for this promotion.", "tiles", False),
+    ("Our Line has no type yet. Show me a possible guide without changing the page.", "tiles", False),
     ("Keep our ski promotion's map and add the approved cafe after the museum.", "map", True),
     ("There's nothing approved nearby. Can this page go out without a guide?", None, False),
 ]
@@ -53,7 +54,8 @@ class LineLandingPageTests(unittest.TestCase):
         self.assertIn("line-landing-page.md", (ROOT / "references/routing-architecture.md").read_text())
         text = RECIPE.read_text()
         for field in ("location_query", "group.locationGuide.candidates", "savedLocationGuide",
-                      "preview_hash", "manageUrl", "accessible ordered text list", "crawlable article links"):
+                      "preview_hash", "manageUrl", "accessible ordered text list", "crawlable article links",
+                      "Eligible unclassified Line when a new guide is requested | Suggest `tiles`"):
             self.assertIn(field, text)
         body = json.loads(re.search(r"```json\n(.*?)\n```", text, re.S).group(1))
         self.assertEqual(set(body), {"collection_slug", "group_slug", "guide_revision", "location_guide"})
