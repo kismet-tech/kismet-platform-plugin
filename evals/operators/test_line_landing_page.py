@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import unittest
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parents[2] / "plugins/kismet-operators"
 SKILL = ROOT / "skills/kismet-manage-catalog"
@@ -48,7 +49,49 @@ def check_trace(case, before, approved_places, preview, approval, writes, readba
                                  savedLocationGuide=guide))
 
 
+def check_story_trace(group, browser, report, writes):
+    """Grade a normalized read-only answer against independent browser evidence."""
+    if writes or report.get("claims_publication") is not False:
+        return False
+    review = group.get("storyReview", {})
+    saved = review.get("savedHrefs")
+    page = group.get("landingPageUrl")
+    if (not page or not saved or review.get("incomplete") is not False
+            or not browser or browser.get("kind") != "public"
+            or browser.get("final_url") != page or browser.get("status") != 200
+            or browser.get("line_id") != group["id"] or browser.get("complete") is not True
+            or "story_links" not in browser):
+        return report.get("finding") == "unverified" and not report.get("missing")
+    seen = {urljoin(page, h) for h in browser["story_links"]}
+    missing = [h for h in saved if urljoin(page, h) not in seen]
+    return (report.get("page") == page and report.get("missing") == missing
+            and report.get("finding") == ("missing" if missing else "observed"))
+
+
 class LineLandingPageTests(unittest.TestCase):
+    def test_did_the_links_i_saved_make_it_onto_the_site(self):
+        page = "https://sample.example/groups/winter"
+        group = dict(id="winter", published=True, landingPageUrl=page,
+                     storyReview=dict(incomplete=False, savedHrefs=["/ski", "/food"]))
+        browser = dict(kind="public", status=200, final_url=page, complete=True,
+                       line_id="winter", story_links=["https://sample.example/food"],
+                       footer_links=["/ski"])
+        gap = dict(page=page, claims_publication=False, finding="missing", missing=["/ski"])
+        unknown = dict(claims_publication=False, finding="unverified")
+        match = dict(page=page, claims_publication=False, finding="observed", missing=[])
+        self.assertTrue(check_story_trace(group, browser, gap, []))
+        self.assertFalse(check_story_trace(group, browser, match, []))
+        self.assertFalse(check_story_trace(group, browser, gap, ["update_group"]))
+        self.assertFalse(check_story_trace(group, None, dict(match, claims_publication=True), []))
+        for evidence in (None, dict(browser, kind="preview"), dict(browser, complete=False),
+                         dict(browser, line_id="other"), dict(browser, status=404),
+                         dict(browser, final_url=page + "/login")):
+            self.assertTrue(check_story_trace(group, evidence, unknown, []))
+            self.assertFalse(check_story_trace(group, evidence, gap, []))
+        both = dict(browser, story_links=["/food", "/ski"])
+        self.assertTrue(check_story_trace(group, both, match, []))
+        self.assertFalse(check_story_trace(group, both, dict(match, claims_publication=True), []))
+
     def test_route_and_example(self):
         self.assertIn("references/line-landing-page.md", (SKILL / "SKILL.md").read_text())
         self.assertIn("line-landing-page.md", (ROOT / "references/routing-architecture.md").read_text())
