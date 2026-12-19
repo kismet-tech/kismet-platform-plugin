@@ -1,21 +1,21 @@
 {
   "interface": {
     "shortDescription": "Grow your hospitality business",
-    "websiteURL": "https://github.com/kismet-tech/kismet-platform-plugin#kismet-for-operators",
+    "websiteURL": "https://kismet.travel/docs/install-chatgpt-plugin",
     "supportURL": "https://kismet.travel/support",
     "privacyPolicyURL": "https://kismet.travel/privacy",
     "termsOfServiceURL": "https://kismet.travel/terms"
   },
   "publication": {
-    "release_notes": "Review a new home before going live. Check the display name, guest copy, rooms, photos, nearby places and listing visibility. Guestbook workflows distinguish proposed copy from saved email drafts and help you find an existing campaign by title."
+    "release_notes": "Plan a landing page for a destination or promotion. Review the homes in a Line, choose local places and preview changes before saving. Check saved details separately from what guests can see on the public page."
   },
   "review": {
     "test_cases": {
       "positive": [
         {"description": "Signed-in collection scope", "prompt": "Which collections can I work on?", "tools_triggered": "list_my_collections", "expected_behavior": "Name only collections assigned to the reviewer."},
         {"description": "Browse the sample catalog", "prompt": "Show me three homes in my sandbox collection.", "tools_triggered": "list_properties", "expected_behavior": "List up to three returned homes within the selected collection and explain an empty result."},
-        {"description": "Inspect a home", "prompt": "Tell me about the first home you just found.", "tools_triggered": "get_property", "expected_behavior": "Use the returned identifier and describe only fields supported by its record."},
-        {"description": "Inspect saved groups", "prompt": "Which groups of homes have we already saved here?", "tools_triggered": "list_groups", "expected_behavior": "Show the existing groups or report that the collection has none."},
+        {"description": "Inspect a home", "prompt": "Find one home in my sandbox, then check its listing details. Leave it unchanged.", "tools_triggered": "list_properties, get_property", "expected_behavior": "Use the returned identifier and describe only fields supported by its record."},
+        {"description": "Inspect saved Lines", "prompt": "Which Lines of homes have we already saved in the sandbox?", "tools_triggered": "list_groups", "expected_behavior": "List only Lines from the assigned sandbox or report an empty result. A saved Line does not prove its website is live."},
         {"description": "Website readiness handoff", "prompt": "Help my agency make our website usable by AI agents. Start with my collection and give me the TEST handoff.", "tools_triggered": "list_my_collections", "expected_behavior": "Identify the accessible collection, ask for any missing site origin, and provide the builder brief. Mark the installation unverified."}
       ],
       "negative": [
