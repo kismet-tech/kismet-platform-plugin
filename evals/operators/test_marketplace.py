@@ -51,7 +51,8 @@ class MarketplaceTest(unittest.TestCase):
         readme = (PLUGIN / 'README.md').read_text()
         check_claude(manifest, readme)
         index = json.loads((ROOT / '.claude-plugin/marketplace.json').read_text())
-        self.assertIn(f'/plugin install {NAME} --marketplace kismet-tech/kismet-platform-plugin', readme)
+        self.assertIn('/plugin marketplace add kismet-tech/kismet-platform-plugin\n'
+                      f'/plugin install {NAME}@{index["name"]}', readme)
         entry, = [p for p in index['plugins'] if p['name'] == NAME]
         self.assertEqual(entry['version'], manifest['version'])
         self.assertEqual(entry['source'], './plugins/kismet-operators')

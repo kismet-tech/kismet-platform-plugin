@@ -7,7 +7,8 @@ Grow your hospitality business with the guestbook, listings and marketing tools 
 In Claude Code, install from the Kismet marketplace.
 
 ```text
-/plugin install kismet-operators --marketplace kismet-tech/kismet-platform-plugin
+/plugin marketplace add kismet-tech/kismet-platform-plugin
+/plugin install kismet-operators@kismet-platform
 ```
 
 Connect Kismet and sign in using your operator account. Ask “Which collections can I work on?” Choose one before asking about guests or listings. Your role and enabled modules determine which actions are available.
