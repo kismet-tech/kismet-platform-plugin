@@ -1,5 +1,8 @@
 name: Operator eval contracts
 on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 1'
   pull_request:
     paths:
       - 'evals/operators/**'
@@ -10,6 +13,7 @@ on:
       - '.agents/skills/operators-release-check/**'
       - 'release/operators/**'
       - 'scripts/build-operators-directory.py'
+      - 'scripts/operators-marketplace.py'
       - '.github/workflows/operator-evals.yml'
 permissions:
   contents: read
@@ -18,8 +22,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r evals/operators/requirements.txt
       - run: python -m unittest discover -s evals/operators -v
+      - name: Build review candidates and report exact revisions
+        run: |
+          mkdir -p candidates
+          python scripts/build-operators-directory.py --ref HEAD --output candidates/openai-review.zip
+          git archive --format=zip --output=candidates/operators-install.zip HEAD:plugins/kismet-operators
+          python scripts/operators-marketplace.py >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operators-review-${{ github.sha }}
+          path: candidates/*.zip
+          retention-days: 14
+          if-no-files-found: error
+  public-discovery:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the public signed-out challenge and OAuth metadata only
+        run: python3 scripts/operators-marketplace.py --discovery | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

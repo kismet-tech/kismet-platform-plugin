@@ -16,3 +16,7 @@ Start with the operator's words, the supported host and the exact release ref. D
 6. **Give a release decision per host.** Record ref, artifact digest, UTC time, host/model, data mode, scenario ID, expected and observed tool/state, evidence link and unresolved owner. Label each item passed, failed, blocked or unrun. Treat missing receipts, missing authorizations and unfinished scans as open items. Distinguish ready for a draft scan, ready for human review, approved and published. Leave submission, attestations and publication to the authorized release owner.
 
 A release report should let a teammate reproduce one successful task and one failure from the installed product without access to Kismet's codebase, production data or staff tools.
+
+## Continuous checks
+
+Use the [host evidence checklist](../../../release/operators/README.md) for each candidate. The Operator eval contracts workflow builds both ZIPs from the tested commit and records their hashes. Its scheduled and manual discovery job covers anonymous OAuth discovery only. Check the Claude plugin and connector separately. Keep the public website pin on the last approved Operators release until the next release asset is available. Never use a passing package check as an authenticated scan result.
