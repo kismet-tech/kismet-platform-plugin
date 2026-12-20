@@ -21,7 +21,7 @@ def main():
         ["git", "archive", "--format=zip", sha + ":plugins/kismet-operators"], cwd=ROOT
     )
     with ZipFile(io.BytesIO(data)) as source:
-        ignored = {".mcp.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json", ".sync"}
+        ignored = {".mcp.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json", ".sync", "README.md"}
         payload_prefixes = ("skills/", "references/", "assets/")
         unexpected = [name for name in source.namelist() if not name.endswith("/")
                       and name not in ignored and not name.startswith(payload_prefixes)]
@@ -37,7 +37,9 @@ def main():
     endpoint = {"type": "http", "url": "https://kismet.travel/user-mcp"}
     if mcp != {"mcpServers": {"kismet-operators": endpoint}}:
         raise ValueError("Review OAuth and endpoint changes before building")
-    overlay = json.loads((ROOT / "release/operators/openai.json").read_text())
+    overlay = json.loads(subprocess.check_output(
+        ["git", "show", sha + ":release/operators/openai.json"], cwd=ROOT
+    ))
     interface = {**codex["interface"], **overlay["interface"]}
     if len(interface["shortDescription"]) > 30:
         raise ValueError("The directory subtitle exceeds 30 characters")
@@ -48,6 +50,7 @@ def main():
     manifest["extensions"] = {"com.openai": {**overlay, "interface": interface}}
     server = {"type": "streamable-http", "url": endpoint["url"], "extensions": {"com.openai": {
         "auth": {"type": "oauth", "client": {"mode": "dcr"},
+                 "resource": endpoint["url"], "baseScopes": ["user:mcp"], "defaultScopes": [],
                  "authorizationUrl": "https://kismet.travel/api/oauth/authorize",
                  "tokenUrl": "https://kismet.travel/api/oauth/token",
                  "registrationUrl": "https://kismet.travel/api/oauth/register"}
