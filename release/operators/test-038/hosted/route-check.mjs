@@ -55,8 +55,12 @@ export function createRouteCheck({ issuer, resource, scope, clients, verify, acc
     redirects.add(redirectUri)
     pins.set(clientId, redirectUri)
   }
-  const fresh = (p) =>
-    Number.isSafeInteger(p.expiresAt) && p.expiresAt > Math.floor(Date.now() / 1000)
+  // The verified assertion uses epoch seconds. Never accept a browser transaction's
+  // millisecond deadline or a full OAuth grant lifetime as assertion freshness.
+  const fresh = (p) => {
+    const now = Math.floor(Date.now() / 1000)
+    return Number.isSafeInteger(p.expiresAt) && p.expiresAt > now && p.expiresAt <= now + 60
+  }
   return async function getVerifiedContext(extra) {
     try {
       const verified = await verify(extra)

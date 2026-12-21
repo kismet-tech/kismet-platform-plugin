@@ -21,6 +21,10 @@ The coding companion owns this loopback port. Native Codex and ChatGPT are outsi
 4. Pass the returned policy to the signed human assertion verifier in the service. Its verify and accept ports for createRouteCheck must validate the server evidence on every call, atomically consume one-use approval, reject stale assertions and resolve current access for the exact sandbox. Deny replays across restarts. Pass only the verified service context to registerAppTools. Do not forward the manager bearer to the publisher. Use a separate workload identity for private ingress.
 5. Keep the established service check for current installation, role, release, grant and collection. The public named profile is the seven reviewed Smart Cards operations. The generic dispatcher, saved agent links, provider credentials and broader registry are excluded.
 
+## Verified context boundary
+
+The browser consent transaction uses milliseconds. The hook must independently verify the signed human assertion and return the earlier of assertion and active grant expiry in epoch seconds. The route gate allows at most 60 seconds remaining. Never use the browser transaction expiry for access. The resolver checks the active grant and places the authorized actor in the request-local context. Application handlers must use that actor and fail closed on missing context.
+
 ## Acceptance
 
 From the parent TEST folder with its dependencies available, run `node --test hosted/*.test.mjs`. The registration and policy suites use synthetic evidence. The paired SDK test opens two in-memory clients, verifies zero names before authorization, four before installation and seven after, then proves independent revocation and removal. It exercises no real browser, host or OAuth service.

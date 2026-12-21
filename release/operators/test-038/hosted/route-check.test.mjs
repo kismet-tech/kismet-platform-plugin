@@ -126,3 +126,30 @@ test('configuration pinned independently of later edits', async () => {
   mutable[0].redirectUri = 'https://other.invalid/changed'
   assert.equal(await gate(), one)
 })
+
+test('reject browser milliseconds and long grant lifetimes before checking access', async () => {
+  for (const expiresAt of [Date.now() + 30_000, Math.floor(Date.now() / 1000) + 300]) {
+    let called = false
+    const check = make({
+      verify: () => ({ ...proof(), expiresAt }),
+      accept: () => {
+        called = true
+        return true
+      },
+    })
+    assert.equal(await check(), null)
+    assert.equal(called, false)
+  }
+})
+
+test('preserve the authorized actor resolved by the verified context hook', async () => {
+  const actor = Object.freeze({ synthetic: true })
+  const check = make({
+    verify: () => ({ ...proof(), context: {} }),
+    accept: async (p) => {
+      p.context.actor = actor
+      return true
+    },
+  })
+  assert.equal((await check()).actor, actor)
+})
