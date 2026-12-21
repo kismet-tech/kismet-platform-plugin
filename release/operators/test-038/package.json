@@ -1,0 +1,1 @@
+{"name":"kismet-operators-local-test","private":true,"license":"UNLICENSED","version":"0.3.8","type":"module","dependencies":{"@modelcontextprotocol/sdk":"1.29.0","ajv":"8.18.0"},"devDependencies":{"esbuild":"0.24.2"}}
