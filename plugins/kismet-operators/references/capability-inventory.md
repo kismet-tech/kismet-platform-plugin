@@ -1,6 +1,6 @@
 # Kismet Platform MCP capability inventory
 
-Generated from authenticated runtime discovery on 2026-07-12. The deployed server at `https://mcp.kismet.travel/user-mcp` is the contract of record for plugin routing; repository registries are implementation evidence, not sufficient proof of the deployed surface.
+This inventory records authenticated discovery on 2026-07-12. Use the installed Kismet for Operators connection at `https://kismet.travel/user-mcp` and check the current workspace’s available tools and inputs before promising any action. The historical list below may differ from your access.
 
 ## Summary
 

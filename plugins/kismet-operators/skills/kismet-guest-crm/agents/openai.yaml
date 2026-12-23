@@ -5,7 +5,7 @@ interface:
 dependencies:
   tools:
     - type: "mcp"
-      value: "kismet-platform"
+      value: "kismet-operators"
       description: "Authenticated Kismet guest CRM/CDP"
       transport: "streamable_http"
-      url: "https://mcp.kismet.travel/user-mcp"
+      url: "https://kismet.travel/user-mcp"

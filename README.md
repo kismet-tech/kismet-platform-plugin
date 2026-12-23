@@ -19,6 +19,10 @@ New to Kismet? [Check signup availability](https://kismet.travel/create).
 If access is by invitation, the signup page offers a demo.
 Your role and enabled features determine the actions available for each collection.
 
+### Who changes the website?
+
+Use **Kismet for Operators** to choose what guests see in an existing part of your site. For example, pick the homes in a Line and update its description. Use **Kismet Developer** with a coding agent to build a new component or change how the layout works on phones. [See how to split a request between the two](plugins/kismet-operators/README.md#what-can-i-change-on-my-website).
+
 ## What you get
 
 - **The Kismet connection**, configured automatically. Sign in

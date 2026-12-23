@@ -38,6 +38,10 @@ Explicit tactics override the broad demand orchestrator. Example: “raise this 
 
 Platform names alone do not imply paid media. “Improve Google visibility,” “grow ChatGPT traffic,” or “understand Meta referrals” remain organic/source questions unless the user names ads, spend, campaigns, paid targeting, or audiences.
 
+## Website requests
+
+Route requests to change what an existing page features to [catalog management](../skills/kismet-manage-catalog/SKILL.md). Check the connected theme controls before promising a placement or style change. If a request also needs custom layout or behavior, offer a coding-agent brief for that part. Keep [booking integration](../skills/install-kismet-booking-sdk/SKILL.md) for installation, staging and integration checks.
+
 ## Skill contracts
 
 ### Traffic and performance

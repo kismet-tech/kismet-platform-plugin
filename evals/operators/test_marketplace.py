@@ -74,6 +74,16 @@ class MarketplaceTest(unittest.TestCase):
                 self.assertIsInstance(data['description'], str)
                 self.assertTrue(data['description'].strip())
 
+    def test_skill_mcp_dependencies_use_operator_connection(self):
+        servers = json.loads((PLUGIN / '.mcp.json').read_text())['mcpServers']
+        for path in (PLUGIN / 'skills').glob('*/agents/openai.yaml'):
+            config = yaml.safe_load(path.read_text())
+            for tool in config.get('dependencies', {}).get('tools', []):
+                if tool['type'] == 'mcp':
+                    with self.subTest(skill=path.parents[1].name):
+                        self.assertEqual(tool['value'], NAME)
+                        self.assertEqual(tool['url'], servers[NAME]['url'])
+
     def test_exported_listing(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive = Path(tmp) / 'candidate.zip'
