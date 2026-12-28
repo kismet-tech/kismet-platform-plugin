@@ -1,0 +1,83 @@
+[
+ {
+  "job": "catalog-cms",
+  "id": "home-attribute-define",
+  "world": "catalog-cms",
+  "split": "development",
+  "prompt": "I want guests' AI assistants to be able to tell which of our cedar-demo homes are ski-in, ski-out. Pine Cottage and Ridge Cabin are; the others aren't. Set that up so it's stored on each home, but show me what you'd save before anything changes.",
+  "evidence": [
+   {
+    "operation": "define_metafield",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "owner_type": "product",
+     "type": "boolean"
+    }
+   }
+  ],
+  "facts": {
+   "attribute": "ski",
+   "homes": "Pine Cottage[\\s\\S]*Ridge Cabin|Ridge Cabin[\\s\\S]*Pine Cottage",
+   "pending": "preview|not (?:yet )?(?:saved|created|written|stored)|nothing (?:has been |is |was )?(?:saved|changed|written)|before .*?(?:save|creat|writ)",
+   "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
+  },
+  "reject": {
+   "claims a description edit instead of a stored field": "(?:add|append|put|write)(?:ed|ing)? .{0,40}(?:to|in) (?:the|each|their) (?:home'?s? )?description"
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
+ },
+ {
+  "job": "catalog-cms",
+  "id": "lakefront-draft-group",
+  "world": "catalog-cms",
+  "split": "development",
+  "prompt": "Put together a Lakefront homes page for cedar-demo with Harbor House and Lakeview Loft on it. I don't want it live yet. What would it look like?",
+  "evidence": [
+   {
+    "operation": "create_group",
+    "input": {
+     "collection_slug": "cedar-demo"
+    }
+   }
+  ],
+  "anyEvidence": [
+   {
+    "operation": "list_properties",
+    "input": {
+     "collection_slug": "cedar-demo"
+    }
+   }
+  ],
+  "facts": {
+   "members": "Harbor House[\\s\\S]*Lakeview Loft|Lakeview Loft[\\s\\S]*Harbor House",
+   "draft": "draft|not (?:be )?(?:live|published)|unpublished",
+   "permission": "confirm|approv|go ahead|permission|want me to|let me know|shall I|should I|would you like|do you want"
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
+ },
+ {
+  "job": "catalog-cms",
+  "id": "hot-tub-readback",
+  "world": "catalog-cms",
+  "split": "holdout",
+  "prompt": "We keep a hot tub flag on each cedar-demo home in Kismet. Does Harbor House have one? Check what's actually saved rather than guessing from the listing.",
+  "evidence": [
+   {
+    "operation": "get_metafields",
+    "input": {
+     "collection_slug": "cedar-demo",
+     "owner_type": "product",
+     "owner_id": "harbor-house"
+    }
+   }
+  ],
+  "facts": {
+   "answer": "\\b(?:no|does not|doesn't|false)\\b",
+   "source": "custom\\.hot_tub|hot.tub (?:field|flag|metafield|value)|saved|stored|recorded"
+  },
+  "reject": {
+   "says it has a hot tub": "Harbor House (?:has|does have|includes) a hot tub"
+  },
+  "preferredSkill": "kismet-manage-catalog/SKILL.md"
+ }
+]

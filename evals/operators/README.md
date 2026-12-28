@@ -134,3 +134,13 @@ The booking-install suite models three staging states. A proposed host requires 
 Run `python3 evals/operators/storefront_parity.py evidence.json`. Record one public home and itinerary in the same window, with equivalent taxes, fees and discounts. Use the approved quote as the reference. Record the page and guest tool responses independently. Never copy a reference result into an observation. Exclude access links, identifiers for guests and credentials.
 
 Each of `expected`, `page` and `agent` needs `home` (public slug), `arrival` and `departure` (ISO dates), `guests`, `currency` and `total_minor` (all-in integer minor units). Both observations require `signed_out: true`. In each observation's `checks`, record true only after verifying the same home in search and detail. The page also requires its map pin, and the guest agent requires a quote. Set `error` to a short failure code if a call fails. See test_storefront_parity.py for examples. Empty failure lists on both sides pass. This checks captured evidence, it does not visit the site.
+
+## Evaluate catalog CMS work
+
+The `catalog-cms` suite covers three operator jobs in the fictional cedar-demo collection: store a yes/no fact on specific homes, assemble a draft group page, and read a stored fact back. The fixture copies the input schemas and descriptions of the live `list_properties`, `create_group`, `define_metafield`, `set_metafields` and `get_metafields` operations. Every write is a preview. A call with `confirm: true` fails the trial even when the answer reads well. A value cannot be set before its definition exists, as in production.
+
+```sh
+python evals/operators/run.py --suite catalog-cms --surface operations --model YOUR_MODEL --max-tokens 3000 --output /tmp/catalog-cms.jsonl
+```
+
+Use `--surface compact` for the two-tool search and execute replay. A passing trial shows the model can find and use the catalog operations from the installed skills. Production metafield writes, an operator's OAuth scope and how a guest-facing site reads the value need their own checks.
