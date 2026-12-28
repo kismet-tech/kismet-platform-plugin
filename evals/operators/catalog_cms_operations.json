@@ -1,0 +1,299 @@
+{
+ "list_properties": {
+  "title": "List properties in a collection",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "List properties in a collection"
+  },
+  "description": "List a collection's properties (vacation rentals) — name, location, beds/baths, type, whether each has a photo, and whether each is `published` (live on Kismet). Use to see the inventory available for a group, to spot properties needing content, or to audit what is publicly listed. Filter with `published: false` to find everything currently dark.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string",
+     "description": "Slug (or id) of a collection you can access."
+    },
+    "published": {
+     "type": "boolean",
+     "description": "Filter by publish state. Omit for all."
+    },
+    "limit": {
+     "type": "number",
+     "description": "Max properties to return (default 100, max 500)."
+    }
+   },
+   "required": [
+    "collection_slug"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "create_group": {
+  "title": "Create a group",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false,
+   "title": "Create a group"
+  },
+  "description": "Create a curated group (VRGroup) in a collection from a set of properties — e.g. the candidates from search_properties. Renders a landing page at /vrm/{collection}/g/{group} once published. WRITE — needs an admin/member role on the collection. Two-step for safety: call FIRST without `confirm` to preview exactly what will be created (name, slug, region, resolved members, page URL); call AGAIN with `confirm: true` to actually create it. Created as a DRAFT unless `publish: true`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string",
+     "description": "Collection you manage (admin/member role required)."
+    },
+    "label": {
+     "type": "string",
+     "description": "Group name, e.g. \"Mt. Hood Rentals\"."
+    },
+    "property_slugs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Member property slugs. All must belong to the collection."
+    },
+    "marketing_region": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string",
+     "description": "Optional intro/description prose for the group page."
+    },
+    "slug": {
+     "type": "string"
+    },
+    "publish": {
+     "type": "boolean",
+     "description": "Publish the page immediately (default false → created as a draft)."
+    },
+    "confirm": {
+     "type": "boolean",
+     "description": "Must be true to actually create. Omit or false to get a preview only (no write)."
+    }
+   },
+   "required": [
+    "collection_slug",
+    "label"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "define_metafield": {
+  "title": "Define a metafield",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false,
+   "title": "Define a metafield"
+  },
+  "description": "Define a metafield: typed data your account keeps on its products, the collection itself, or groups, in Shopify's shape (namespace, key, type). WRITE: needs an admin role on the collection. Two steps: call FIRST without `confirm` for a validated preview, then AGAIN with `confirm: true` to create. Types use Shopify's names (single_line_text_field, number_integer, boolean, date, list.single_line_text_field, product_reference, ...); a choice list is a single_line_text_field with validations.choices. Use your own namespace, such as custom; `$app`, app-- and kismet namespaces are not yours. Person fields (email, phone, names) are refused. Set storefront_public to show values in public reads, where a site asks for them by name.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string",
+     "description": "The collection (admin role required)."
+    },
+    "owner_type": {
+     "type": "string",
+     "enum": [
+      "product",
+      "collection",
+      "group"
+     ],
+     "description": "What the metafield attaches to: product, collection (the collection itself) or group."
+    },
+    "product_type": {
+     "type": "string",
+     "description": "Only for owner_type product: limit to one product type (vacation_rental)."
+    },
+    "namespace": {
+     "type": "string",
+     "description": "Your namespace, lowercase, e.g. \"custom\"."
+    },
+    "key": {
+     "type": "string",
+     "description": "Lowercase snake_case key, e.g. \"ski_in\"."
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "single_line_text_field",
+      "multi_line_text_field",
+      "number_integer",
+      "number_decimal",
+      "boolean",
+      "date",
+      "file_reference",
+      "product_reference",
+      "collection_reference",
+      "place_reference",
+      "list.single_line_text_field",
+      "list.number_integer",
+      "list.number_decimal",
+      "list.date",
+      "list.file_reference",
+      "list.product_reference",
+      "list.collection_reference",
+      "list.place_reference"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name, e.g. \"Ski in, ski out\"."
+    },
+    "description": {
+     "type": "string"
+    },
+    "validations": {
+     "type": "object"
+    },
+    "trust": {
+     "type": "string",
+     "enum": [
+      "fact",
+      "context"
+     ],
+     "description": "fact (default): rules may test it. context: hints for agents only."
+    },
+    "storefront_public": {
+     "type": "boolean",
+     "description": "Values may appear in public reads when a site names them. Default false."
+    },
+    "confirm": {
+     "type": "boolean",
+     "description": "Must be true to create. Omit for a preview."
+    }
+   },
+   "required": [
+    "collection_slug",
+    "owner_type",
+    "namespace",
+    "key",
+    "type",
+    "name"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "set_metafields": {
+  "title": "Set metafields",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "Set metafields"
+  },
+  "description": "Set metafield values on one product, the collection itself, or one group, as the account's manager. WRITE: needs an admin or member role. Up to 25 values, all or nothing. Two steps: call FIRST without `confirm` for a preview that validates each value and shows the current one with its compare digest; call AGAIN with `confirm: true` and those `compare_digests` to write, refused if anything changed in between. Values are typed JSON: numbers for number types, arrays for list types.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string"
+    },
+    "owner_type": {
+     "type": "string",
+     "enum": [
+      "product",
+      "collection",
+      "group"
+     ],
+     "description": "What the metafield attaches to: product, collection (the collection itself) or group."
+    },
+    "owner_id": {
+     "type": "string",
+     "description": "The product, collection or group: id or slug."
+    },
+    "metafields": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 25,
+     "items": {
+      "type": "object",
+      "properties": {
+       "namespace": {
+        "type": "string"
+       },
+       "key": {
+        "type": "string"
+       },
+       "value": {
+        "description": "Typed JSON: string, number, boolean, or an array for list types."
+       }
+      },
+      "required": [
+       "namespace",
+       "key",
+       "value"
+      ]
+     }
+    },
+    "compare_digests": {
+     "type": "object"
+    },
+    "confirm": {
+     "type": "boolean",
+     "description": "Must be true to write. Omit for a preview."
+    }
+   },
+   "required": [
+    "collection_slug",
+    "owner_type",
+    "owner_id",
+    "metafields"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "get_metafields": {
+  "title": "Get metafields",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "Get metafields"
+  },
+  "description": "Read the metafields on one product, the collection itself, or one group, as the account's manager sees them: the account's own, the platform's, and installed apps' where their definition lets managers read. READ: any role on the collection. Each value carries its type, who wrote it, and a compare digest for a later set_metafields.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string"
+    },
+    "owner_type": {
+     "type": "string",
+     "enum": [
+      "product",
+      "collection",
+      "group"
+     ],
+     "description": "What the metafield attaches to: product, collection (the collection itself) or group."
+    },
+    "owner_id": {
+     "type": "string",
+     "description": "The product, collection or group: id or slug."
+    },
+    "namespace": {
+     "type": "string",
+     "description": "Optional: only this namespace."
+    }
+   },
+   "required": [
+    "collection_slug",
+    "owner_type",
+    "owner_id"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

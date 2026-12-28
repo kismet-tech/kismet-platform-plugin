@@ -1,0 +1,260 @@
+{
+ "search_guests": {
+  "title": "Search guests",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "Search guests"
+  },
+  "description": "Search a collection's guestbook with the audience rule grammar — \"stayed 2+ times\", \"spent $5k+ lifetime\", \"stayed last fall, not rebooked\", \"stayed at these homes\". Returns matching guests (name, stays, lifetime value, dates) plus reach counts (reachable = real email / ad-matchable). READ-ONLY and PII-safe: no emails or phones in results — use get_guest on one guestId for full detail, or save_audience with the SAME filters to make the result a targetable audience. Counts always match the Audiences tab: this runs the same evaluator. The response carries whole-match aggregates (repeat rate, avg stays, observed lifetime value, channel mix, booker/companion overlap) — use them for set-level insight and tables.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string",
+     "description": "The collection to search."
+    },
+    "filters": {
+     "type": "object",
+     "additionalProperties": true,
+     "description": "Audience rule grammar. Examples: minStays (lifetime completed stays >= N), minSpendCents, vrSlugs (comma-separated property slugs), lastStayBefore / lastStayAfter (YYYY-MM-DD), notBookedSince, stayedFrom / stayedTo.",
+     "properties": {
+      "minStays": {
+       "type": "number",
+       "description": "Lifetime completed stays >= N."
+      },
+      "maxStays": {
+       "type": "number"
+      },
+      "minSpendCents": {
+       "type": "number",
+       "description": "Lifetime spend >= N cents."
+      },
+      "vrSlugs": {
+       "type": "string",
+       "description": "Comma-separated property slugs — qualifying stay at ANY of them."
+      },
+      "lastStayBefore": {
+       "type": "string",
+       "description": "Last stay strictly before YYYY-MM-DD (lapsed guests)."
+      },
+      "lastStayAfter": {
+       "type": "string",
+       "description": "Last stay on/after YYYY-MM-DD (active since)."
+      },
+      "notBookedSince": {
+       "type": "string",
+       "description": "No booking made on or after YYYY-MM-DD."
+      }
+     }
+    },
+    "query": {
+     "type": "string",
+     "maxLength": 200,
+     "description": "Optional guest name search within the authorized collection and filters."
+    },
+    "sort": {
+     "type": "string",
+     "enum": [
+      "spend",
+      "stays",
+      "recent",
+      "name"
+     ]
+    },
+    "limit": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "collection_slug"
+   ]
+  }
+ },
+ "get_guest": {
+  "title": "Get a guest",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "Get a guest"
+  },
+  "description": "One guest's full CDP record: every address that reaches them (the identifier index), their trips with curated home names, lifetime stats, which audiences hold them RIGHT NOW (member vs mailable — a member a campaign would skip is marked), and team notes. This is the single-person read behind search_guests: contact details appear HERE, one person per call, never in bulk.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "collection_slug": {
+     "type": "string"
+    },
+    "guest_id": {
+     "type": "string",
+     "format": "uuid",
+     "description": "Pass the guestId returned by search_guests here (VRGuest UUID)."
+    },
+    "guestId": {
+     "type": "string",
+     "format": "uuid",
+     "description": "Compatibility alias for guest_id. Prefer guest_id for new calls."
+    }
+   },
+   "required": [
+    "collection_slug"
+   ],
+   "anyOf": [
+    {
+     "required": [
+      "guest_id"
+     ]
+    },
+    {
+     "required": [
+      "guestId"
+     ]
+    }
+   ]
+  }
+ },
+ "preview_audience": {
+  "title": "Preview an audience",
+  "annotations": {
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": false,
+   "title": "Preview an audience"
+  },
+  "description": "Evaluate an audience rule WITHOUT saving: who matches right now. Returns matched / reachable (real email) / mailable (real email AND marketing consent) / members (active membership, opted in or not) / adMatchable / profile-linked counts and a PII-safe sample (first name + last initial, stays, lifetime value). Use to iterate on a rule before save_audience. Rolling fields (stayedDaysAhead*, windows[].window.fromDays/toDays, notBookedSince) resolve against today.",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "collection_slug"
+   ],
+   "properties": {
+    "collection_slug": {
+     "type": "string"
+    },
+    "filters": {
+     "type": "object",
+     "additionalProperties": true,
+     "description": "Audience rule grammar. Examples: minStays (lifetime completed stays >= N), minSpendCents, vrSlugs (comma-separated property slugs), lastStayBefore / lastStayAfter (YYYY-MM-DD), notBookedSince, stayedFrom / stayedTo.",
+     "properties": {
+      "minStays": {
+       "type": "number",
+       "description": "Lifetime completed stays >= N."
+      },
+      "maxStays": {
+       "type": "number"
+      },
+      "minSpendCents": {
+       "type": "number",
+       "description": "Lifetime spend >= N cents."
+      },
+      "vrSlugs": {
+       "type": "string",
+       "description": "Comma-separated property slugs — qualifying stay at ANY of them."
+      },
+      "lastStayBefore": {
+       "type": "string",
+       "description": "Last stay strictly before YYYY-MM-DD (lapsed guests)."
+      },
+      "lastStayAfter": {
+       "type": "string",
+       "description": "Last stay on/after YYYY-MM-DD (active since)."
+      },
+      "notBookedSince": {
+       "type": "string",
+       "description": "No booking made on or after YYYY-MM-DD."
+      }
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  }
+ },
+ "save_audience": {
+  "title": "Save an audience",
+  "annotations": {
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": false,
+   "title": "Save an audience"
+  },
+  "description": "Save an audience rule into the collection (WRITE; admin/member role required). type DYNAMIC (default) stores the rule and re-evaluates on every view/send — rolling windows stay evergreen. type FIXED materializes today's matches as a static member snapshot (profile-linked guests only, per identity canon). Two-step: call WITHOUT confirm for a dry-run preview (counts + exactly what will be stored); call again with confirm: true to save. Saving never sends anything; sends resolve through consent downstream.",
+  "inputSchema": {
+   "type": "object",
+   "required": [
+    "collection_slug",
+    "name"
+   ],
+   "properties": {
+    "collection_slug": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string",
+     "description": "Audience name (1-160 chars)."
+    },
+    "type": {
+     "type": "string",
+     "enum": [
+      "DYNAMIC",
+      "FIXED"
+     ]
+    },
+    "filters": {
+     "type": "object",
+     "additionalProperties": true,
+     "description": "Audience rule grammar. Examples: minStays (lifetime completed stays >= N), minSpendCents, vrSlugs (comma-separated property slugs), lastStayBefore / lastStayAfter (YYYY-MM-DD), notBookedSince, stayedFrom / stayedTo.",
+     "properties": {
+      "minStays": {
+       "type": "number",
+       "description": "Lifetime completed stays >= N."
+      },
+      "maxStays": {
+       "type": "number"
+      },
+      "minSpendCents": {
+       "type": "number",
+       "description": "Lifetime spend >= N cents."
+      },
+      "vrSlugs": {
+       "type": "string",
+       "description": "Comma-separated property slugs — qualifying stay at ANY of them."
+      },
+      "lastStayBefore": {
+       "type": "string",
+       "description": "Last stay strictly before YYYY-MM-DD (lapsed guests)."
+      },
+      "lastStayAfter": {
+       "type": "string",
+       "description": "Last stay on/after YYYY-MM-DD (active since)."
+      },
+      "notBookedSince": {
+       "type": "string",
+       "description": "No booking made on or after YYYY-MM-DD."
+      }
+     }
+    },
+    "parts": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    },
+    "confirm": {
+     "type": "boolean",
+     "description": "Must be true to write. Omit for a dry-run preview."
+    }
+   }
+  }
+ }
+}
