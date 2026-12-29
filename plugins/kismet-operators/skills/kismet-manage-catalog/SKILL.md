@@ -1,6 +1,6 @@
 ---
 name: kismet-manage-catalog
-description: Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
+description: Set up and manage Universal Catalog in Kismet for Operators. Audit rental facts and preview AI Meta descriptions or manage overrides. Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
 ---
 
 # Kismet Catalog Management
@@ -10,7 +10,11 @@ Use **Catalog → Lines** in directions. A Line is the same catalog selection ol
 Use the Kismet User MCP as the source of truth. Read [references/workflow.md](references/workflow.md) before a catalog write.
 Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).
 
-## Workflow
+## Universal Catalog
+
+For a new collection, inventory audit, field correction or Line review, read [Universal Catalog setup and management](references/universal-catalog.md). For channel descriptions and overrides, read [Meta description workflow](references/meta-descriptions.md). Check which actions the authenticated tools advertise before proposing a write. These catalog edits use an action and signed preview, separate from the group and branding confirmation flow below.
+
+## Lines and branding
 
 For a Line landing page, nearby guide or promotion, follow [the landing page recipe](references/line-landing-page.md) first. Check the installed operations. A candidate search cannot tell you what is already saved. A guide save on an already published Line can change what guests see.
 
