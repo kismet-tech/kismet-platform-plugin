@@ -1,7 +1,7 @@
 interface:
   display_name: "Kismet Catalog Manager"
-  short_description: "Curate and publish Kismet property catalogs"
-  default_prompt: "Use $kismet-manage-catalog to review and improve my Kismet collection catalog."
+  short_description: "Set up Universal Catalog and manage rental copy"
+  default_prompt: "Use $kismet-manage-catalog to audit my Universal Catalog, check rental facts and show me proposed improvements before saving."
 dependencies:
   tools:
     - type: "mcp"
