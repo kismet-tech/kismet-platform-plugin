@@ -24,17 +24,24 @@ def review(product, task="enrich"):
                 key = spec["identifier"]
                 if key.split(".")[:-1] != [namespace]:
                     raise ValueError("Field outside selected pack")
+                fact = {k: spec[k] for k in ("identifier", "label", "value", "unit", "type")}
+                question = spec.get("question")
                 if key in fields:
-                    if fields[key] != spec:
+                    previous, prompt = fields[key]
+                    # JSON comparison keeps false distinct from 0, including inside lists.
+                    if json.dumps(previous, sort_keys=True) != json.dumps(fact, sort_keys=True):
                         raise ValueError("Conflicting field definitions")
-                    continue
-                fields[key] = spec
-                if spec["value"] is not None:
-                    result["facts"].append({k: spec[k] for k in ("identifier", "label", "value", "unit", "type")})
-                elif spec.get("question"):
-                    result["questions"].append({"identifier": key, "question": spec["question"]})
-                else:
-                    result["unknown"].append(key)
+                    if prompt and question and prompt != question:
+                        raise ValueError("Conflicting field questions")
+                    question = prompt or question
+                fields[key] = (fact, question)
+    for key, (fact, question) in fields.items():
+        if fact["value"] is not None:
+            result["facts"].append(fact)
+        elif question:
+            result["questions"].append({"identifier": key, "question": question})
+        else:
+            result["unknown"].append(key)
     return result
 
 
