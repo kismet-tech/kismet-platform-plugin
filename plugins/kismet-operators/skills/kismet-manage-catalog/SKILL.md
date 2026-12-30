@@ -1,20 +1,21 @@
 ---
 name: kismet-manage-catalog
-description: Set up and manage Universal Catalog in Kismet for Operators. Audit rental facts and preview AI Meta descriptions or manage overrides. Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
+description: Set up and manage Universal Catalog in Kismet for Operators. Audit any bookable product, discover pack guidance, enrich listings with the manager’s AI, prepare channel drafts and preserve overrides. Manage Kismet collections, Lines, properties, FAQs, SEO and publishing. Use for landing pages, nearby places, maps, things to do, seasonal promotions, story tiles, catalog audits, property discovery, collection identity and branding (name, logo, colors, public contact, HQ address), or publishing and unpublishing Lines through the authenticated User MCP.
 ---
 
 # Kismet Catalog Management
 
-Use **Catalog → Lines** in directions. A Line is the same catalog selection older prompts call a Group or property group. Use `list_groups` and `get_group` to look it up. Keep Group IDs, `group_slug`, tool names and enum values unchanged. Ad groups are separate.
+Start with the operator’s job and the product names they use. Use the Kismet User MCP for authorized inventory. Follow [shared routing and approvals](../../references/routing-architecture.md).
 
-Use the Kismet User MCP as the source of truth. Read [references/workflow.md](references/workflow.md) before a catalog write.
-Follow the shared precedence, handoff, and approval rules in [../../references/routing-architecture.md](../../references/routing-architecture.md).
+## Manage a bookable product
 
-## Universal Catalog
+Read [Universal Catalog](references/universal-catalog.md) for inventory, product comparisons, new product types and field ownership. Discover the installed pack for each product before choosing fields. Use [partner enrichment](references/partner-enrichment.md) for private drafts, manager questions and recurring improvements. Use [destination review](references/destinations.md) for an exact channel preview or a withdrawal. Read [the write workflow](references/workflow.md) before changing anything.
 
-For a new collection, inventory audit, field correction or Line review, read [Universal Catalog setup and management](references/universal-catalog.md). For channel descriptions and overrides, read [Meta description workflow](references/meta-descriptions.md). Check which actions the authenticated tools advertise before proposing a write. These catalog edits use an action and signed preview, separate from the group and branding confirmation flow below.
+Keep tenant and product boundaries when a selection mixes types. Explain what can be drafted, saved or distributed in the connected host. A missing capability leaves a private proposal. Never substitute another type’s operation.
 
 ## Lines and branding
+
+Use **Catalog → Lines** in directions. A Line is the catalog selection older prompts call a Group or property group. Keep the underlying tool names, Group IDs, `group_slug` and enum values unchanged. Ad groups are separate.
 
 For a Line landing page, nearby guide or promotion, follow [the landing page recipe](references/line-landing-page.md) first. Check the installed operations. A candidate search cannot tell you what is already saved. A guide save on an already published Line can change what guests see.
 
@@ -23,7 +24,7 @@ For a Line landing page, nearby guide or promotion, follow [the landing page rec
 3. Inspect current state with `list_groups`, `get_group`, `list_properties`, and `get_property`.
 4. Use `search_properties` to rank candidates before proposing Line membership.
 5. Explain the proposed change, including collection, Line, affected properties, publication state, and SEO/content implications.
-6. Call the relevant write tool without `confirm` and present its preview.
+6. For these Line and branding actions, call the relevant write tool without `confirm` and present its preview.
 7. Call again with `confirm: true` only after the user explicitly approves that preview.
 8. Report the result and return `manageUrl` when available.
 

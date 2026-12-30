@@ -1,5 +1,9 @@
 # Catalog contracts
 
+For catalog edits, follow the connected tool’s exact preview and confirmation schema. The Line and property conventions below apply only to those operations. Pack guidance confers no edit or distribution rights. Read [Universal Catalog](universal-catalog.md) to route product work.
+
+## Existing property and Line operations
+
 - Hierarchy: Collection → Line (`VRGroup`) → Property (`VacationRental`).
 - Reads: `list_my_collections`, `describe_schema`, `get_guide`, `list_groups`, `get_group`, `list_properties`, `get_property`, `search_properties`.
 - Writes: `create_group`, `update_group`, `set_group_properties`, `set_group_faqs`.
