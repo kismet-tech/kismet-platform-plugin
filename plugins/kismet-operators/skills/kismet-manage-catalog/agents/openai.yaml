@@ -1,11 +1,11 @@
 interface:
   display_name: "Kismet Catalog Manager"
-  short_description: "Set up Universal Catalog and manage rental copy"
-  default_prompt: "Use $kismet-manage-catalog to audit my Universal Catalog, check rental facts and show me proposed improvements before saving."
+  short_description: "Review and improve bookable products"
+  default_prompt: "Use $kismet-manage-catalog to audit my Universal Catalog, use each product’s own fields and show me proposed improvements before saving."
 dependencies:
   tools:
     - type: "mcp"
-      value: "kismet-platform"
+      value: "kismet-operators"
       description: "Authenticated Kismet manager operations"
       transport: "streamable_http"
-      url: "https://mcp.kismet.travel/user-mcp"
+      url: "https://kismet.travel/user-mcp"

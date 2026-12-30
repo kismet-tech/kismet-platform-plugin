@@ -14,7 +14,7 @@ Every operational skill follows this state machine:
 4. **Propose** — explain evidence, scope, assumptions, tradeoffs, and the exact intended effect.
 5. **Preview** — call consequential tools without confirmation and surface the server preview.
 6. **Approve** — obtain explicit approval for the exact preview. Approval for analysis is not approval to mutate.
-7. **Confirm** — send `confirm: true` only for the approved payload.
+7. **Confirm** — follow the advertised confirmation schema for the exact approved payload. Catalog edits use a signed preview.
 8. **Verify** — re-read state or inspect returned durable state; report partial failures clearly.
 
 Skills may stop after any read-only stage. They must not skip directly from intent to confirmation.
@@ -25,7 +25,7 @@ Use the first matching rule. When a request contains multiple independent jobs, 
 
 1. **Published report requested** → server-hosted booking-performance/report skill (`#41 Skills & Reports`).
 2. **Demand/revenue outcome with no predetermined tactic** → stimulate demand orchestrator.
-3. **Catalog** → use [Publish a home](../skills/kismet-publish-a-home/SKILL.md) for single-home setup, launch and public verification. Route broader property, Line, FAQ and collection changes to catalog management.
+3. **Catalog** → for product facts, pack guidance, catalog enrichment and channel copy, start with [catalog management](../skills/kismet-manage-catalog/SKILL.md). Use [Publish a home](../skills/kismet-publish-a-home/SKILL.md) for single-home setup, launch and public verification. Route broader property, Line, FAQ and collection changes to catalog management.
 4. **Traffic, attribution, funnel, journey, pricing exposure, booking, or performance question** → traffic and performance.
 5. **Member newsletter, email content, scheduling, or campaign results** → Insiders email.
 6. **Named paid channel, campaign, budget, creative, search terms, or audience** → advertising and audiences.
@@ -69,6 +69,8 @@ Platform names alone do not imply paid media. “Improve Google visibility,” �
 - Catalog conversion issue → catalog.
 
 ### Catalog management
+
+- Start with the bookable product and its installed packs. A product description for a named channel stays here. Buying traffic or changing ads goes to advertising. Use only the operations supported for this type.
 
 **Positive triggers**
 
