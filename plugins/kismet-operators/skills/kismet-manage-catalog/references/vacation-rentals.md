@@ -2,6 +2,12 @@
 
 Use only for an identified vacation rental and the advertised operations below.
 
+## Choose the description
+
+Clarify whether the operator wants the full property listing or a separate Meta catalog description. Keep the edits and approvals separate. For the full listing, read the home and check the dictionary for the `description` field. For Meta, follow [Meta descriptions](meta-descriptions.md) and check the linked catalog. When the connector offers only search and execute, search by exact operation name for its schema before using execute.
+
+If editing is disabled, return a private draft. A collection administrator can review `catalog_edit` under **MCP Endpoints → Platform → Configure tools → Other tools**. It covers more than descriptions. Never change this permission as part of editing copy.
+
 ## Start with the inventory
 
 Use `list_my_collections` to resolve the operator, role and exact collection slug. If two match, ask which one. Check `get_guide` topic `operator-catalog`. For a single home also read `publish-a-home`. Use only actions in the connected tool schemas. If a collection has no imported homes, identify the missing inventory connection for the operator. Never manufacture a listing to populate a feed.
