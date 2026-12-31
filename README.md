@@ -11,6 +11,14 @@ plugins:
 Both plugins work in Claude and Codex. Lovable connects directly to the same
 Developer MCP because it does not install repository-backed plugin bundles.
 
+## Other MCP clients
+
+Use [Developer MCP](https://developers.kismet.travel/mcp/) for public recipes
+and fixture plans. For collection work, [Operators](https://kismet.travel/docs/operators)
+requires a supported manager sign-in for each assistant. Keep credentials out
+of prompts and configuration examples. See the [remote registry review](release/registry/)
+for the two candidate listings and release checks.
+
 ## Kismet for Operators
 
 Put your guestbook to work. See who comes back every summer, where they love to stay, and who hasn’t booked this year. Build an audience of past guests and invite them back with a targeted email campaign. Reach new guests with ads and see which campaigns led to reservations. Build direct booking into your website so travelers can reserve a stay and AI travel assistants can find your properties and rates.

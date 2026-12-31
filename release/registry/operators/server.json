@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "travel.kismet/operators",
+  "title": "Kismet for Operators",
+  "description": "Review rental listings, audiences and campaigns in Kismet. Manager sign-in required.",
+  "version": "1.0.0",
+  "websiteUrl": "https://kismet.travel/docs/operators",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://kismet.travel/user-mcp"
+    }
+  ]
+}
