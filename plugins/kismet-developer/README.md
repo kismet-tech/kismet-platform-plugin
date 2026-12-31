@@ -1,8 +1,20 @@
 # Kismet Developer
 
-Build branded sites and applications on Kismet's Developer API, TypeScript SDK, and Fixtures.
+Build hotel and vacation rental websites with the [Kismet TypeScript SDK](https://developers.kismet.travel/sdk/),
+[REST API](https://developers.kismet.travel/api/) or [Fixtures for existing sites](https://developers.kismet.travel/fixtures/).
 
 The plugin connects to the public, build-time Developer MCP. It can read canonical operation references, select and apply integration recipes, inspect Fixture coverage, explain stable API problems, and validate supplied source or configuration before promotion. It does not fetch guest or booking data at runtime and it never stores a Kismet credential.
+
+## From search to checkout
+
+Start with the [booking integration guide](https://developers.kismet.travel/guides/checkout-integration/).
+Keep the property, dates and party size together when a guest moves from search
+results to checkout. Use a TEST installation to rehearse a booking request.
+A sandbox receipt cannot confirm a live reservation.
+
+For a site serving guest assistants, [publish discovery links for your collection](https://developers.kismet.travel/sdk/agent-discoverability/).
+Use the collection’s published endpoints for guests. The [Developer MCP](https://developers.kismet.travel/mcp/)
+helps the coding agent build the site.
 
 ## Start here
 
@@ -26,8 +38,8 @@ codex plugin add kismet-developer@kismet-platform
 ```
 
 Open a new task after installation and ask Codex to use Kismet Developer to
-plan or validate an integration. The build-time MCP is public and read-only;
-no Kismet credential is required to install or use the plugin.
+plan or validate an integration. Public documentation and planning require no
+credential. Sign in with the required role to manage a collection.
 
 ## Install in Claude
 
