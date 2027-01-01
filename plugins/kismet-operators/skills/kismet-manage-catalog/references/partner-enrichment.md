@@ -2,6 +2,10 @@
 
 Use this workflow when the manager asks you to improve a collection, fill missing information, prepare listings for multiple destinations or resume after an inventory refresh. Do the creative work here in their assistant. Keep private drafts in the manager’s approved workspace. A draft in chat has no effect on Kismet.
 
+## Check for private authoring
+
+Discover the connected tools. If the manager requests private catalog work and the session exposes `catalog_enrichment`, follow [private enrichment](private-enrichment.md) after establishing scope. Check that the manager wants proposals saved before you submit them. Keep a review-only request read-only. If the tool is missing, follow the local draft workflow below. A managed subscription is optional and requires a separate decision.
+
 ## Start with the manager’s intent
 
 Establish the authorized collection, Line or selection, guest audience, voice, languages and intended uses. Reuse existing brand guidance and decisions where available. Choose the smallest useful unit of work, such as new products, recently changed photos or unanswered questions. For a first run, show a representative sample before drafting the full catalog.
